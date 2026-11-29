@@ -1,0 +1,13 @@
+{
+  "baseline": "13ed1842",
+  "updated": "2026-11-29",
+  "title": "仓库项目记忆与文档整理",
+  "status": "review",
+  "summary": "建立意图、决策和任务入口，归档历史报告，生成并校验进度索引",
+  "verification": "干净检出验证 42 份文档链接、任务记录与失败拦截。GitHub Project memory 检查通过（运行 46280520664）",
+  "next": "取得 PR #41 合入批准后复核 main 上的同一套记录",
+  "decisions": [
+    "D-004"
+  ],
+  "reference": "https://github.com/skylar-deepmind/LexiCue/pull/41"
+}

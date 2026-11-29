@@ -72,7 +72,7 @@ The prepared runtime contains `NOTICE.md` and the full engine licenses.
 Gemma weights are downloaded separately and are subject to
 [Google's Gemma terms](https://ai.google.dev/gemma/terms). See
 [the pinned catalog](src-tauri/native/gemma/models.json) and
-[validation status](docs/embedded-gemma.md).
+[validation status](docs/implementation/gemma/embedded-gemma.md).
 
 ## Edge Read Aloud compatible client
 

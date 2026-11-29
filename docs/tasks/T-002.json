@@ -1,0 +1,13 @@
+{
+  "baseline": "e1ca7d18",
+  "updated": "2026-11-29",
+  "title": "新版官网与在线体验预览",
+  "status": "preview",
+  "summary": "双端首屏、独立功能动效、语言偏好和阅读返回修复",
+  "verification": "本地浏览器已验语言持久化、双主题和模拟手机单次返回",
+  "next": "确认上线范围后整理可重建的预览源码与素材",
+  "decisions": [
+    "D-003"
+  ],
+  "detail": "T-002-site-preview.md"
+}

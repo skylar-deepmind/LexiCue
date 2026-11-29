@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/lexicue-icon.png" width="88" alt="LexiCue"></p>
+<p align="center"><img src="sites/public/lexicue-icon.png" width="88" alt="LexiCue"></p>
 <h1 align="center">LexiCue</h1>
 <p align="center"><strong>Read what you love. Remember the words.</strong></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a></p>
@@ -13,7 +13,7 @@
 
 <p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/download/"><strong>Download free</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/">Open the workspace</a> · <a href="DISTRIBUTION.md">Installation guide</a></p>
 
-[![Bring your English materials](docs/media/current/en/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/)
+[![Bring your English materials](sites/public/media/current/en/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/)
 
 ## Learn English from your own materials
 
@@ -32,19 +32,19 @@ Bring English articles, books or subtitles. Understand a word or passage when yo
 
 ### Read and understand
 
-[![Read and understand](docs/media/current/en/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/reading/)
+[![Read and understand](sites/public/media/current/en/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/reading/)
 
 Select a word for dictionary lookup, or select a passage for its meaning. Read the definition beside the original text. Includes the offline Everyday & General Wiktionary pack (60.69 MB of dictionary data). Manage optional Extended Reading and Specialist Reference packs in Settings.
 
 ### Save with context
 
-[![Save with context](docs/media/current/en/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/vocabulary/)
+[![Save with context](sites/public/media/current/en/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/vocabulary/)
 
 Save words or passages with their original sentence, its translation and the available dictionary reference. Add your own explanation or note; a dictionary reference does not confirm the meaning in this sentence.
 
 ### Recall on re-encounter
 
-[![Recall on re-encounter](docs/media/current/en/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/review/)
+[![Recall on re-encounter](sites/public/media/current/en/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/review/)
 
 Previously saved expressions are highlighted in later reading. Open the earlier sentences and notes, then return to their sources.
 
@@ -92,7 +92,7 @@ npm test
 cd src-tauri && cargo test
 ```
 
-[Marketing / README / Website / Video](marketing/README.md)
+[Marketing / README / Website / Video](sites/README.md)
 
 ## License
 

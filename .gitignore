@@ -23,9 +23,6 @@ deploy/backups/
 
 # Local development artifacts
 assets
-# The published browser demo includes its generated JavaScript, CSS and workers.
-!docs/_demo/assets/
-!docs/_demo/assets/**
 scripts/cache
 __pycache__/
 
@@ -41,13 +38,13 @@ __pycache__/
 *.sw?
 todo.md
 
-# Large local promotional renders; lightweight README assets live in docs/media.
+# Large local promotional renders; lightweight README assets live in sites/public/media.
 output/marketing/
 
 # Local design experiments, collected research and operating drafts.
 /design-previews/
 /docs/research/
-/marketing/PATREON-MEMBERSHIP.md
+/sites/PATREON-MEMBERSHIP.md
 
 # Machine-specific execution plans and generated verification artifacts.
 # Required, portable regression fixtures live beside their tests.

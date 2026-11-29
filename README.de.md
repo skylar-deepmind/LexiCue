@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/lexicue-icon.png" width="88" alt="LexiCue"></p>
+<p align="center"><img src="sites/public/lexicue-icon.png" width="88" alt="LexiCue"></p>
 <h1 align="center">LexiCue</h1>
 <p align="center"><strong>Lies, was du liebst. Behalte die Wörter.</strong></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a></p>
@@ -13,7 +13,7 @@
 
 <p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/de/download/"><strong>Kostenlos herunterladen</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/de/">Arbeitsbereich öffnen</a> · <a href="DISTRIBUTION.md">Installationsanleitung</a></p>
 
-[![Deine englischen Materialien importieren](docs/media/current/de/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/de/)
+[![Deine englischen Materialien importieren](sites/public/media/current/de/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/de/)
 
 ## Englisch mit eigenen Materialien lesen
 
@@ -32,19 +32,19 @@ Bringe englische Artikel, Bücher oder Untertitel mit. Schlage nur nach, wenn du
 
 ### Lesen und verstehen
 
-[![Lesen und verstehen](docs/media/current/de/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/de/guide/reading/)
+[![Lesen und verstehen](sites/public/media/current/de/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/de/guide/reading/)
 
 Wähle ein Wort für die Wörterbuchsuche oder eine Passage für ihre Bedeutung. Der Originaltext bleibt sichtbar. Das Offline-Paket Alltag & Allgemeinwissen von Wiktionary ist enthalten (60,69 MB Wörterbuchdaten). Optionale Lektüre- und Fachpakete verwaltest du in den Einstellungen.
 
 ### Mit Kontext speichern
 
-[![Mit Kontext speichern](docs/media/current/de/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/de/guide/vocabulary/)
+[![Mit Kontext speichern](sites/public/media/current/de/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/de/guide/vocabulary/)
 
 Speichere Wörter oder Passagen mit Originalsatz, Satzübersetzung und verfügbarer Wörterbuchreferenz. Ergänze eine eigene Erklärung oder Notiz; die Referenz bestätigt keine Bedeutung für diesen Satz.
 
 ### Beim Wiedersehen erinnern
 
-[![Beim Wiedersehen erinnern](docs/media/current/de/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/de/guide/review/)
+[![Beim Wiedersehen erinnern](sites/public/media/current/de/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/de/guide/review/)
 
 Gespeicherte Ausdrücke werden beim späteren Lesen hervorgehoben. Öffne frühere Sätze und Notizen und kehre zu ihrer Quelle zurück.
 
@@ -92,7 +92,7 @@ npm test
 cd src-tauri && cargo test
 ```
 
-[Marketing / README / Website / Video](marketing/README.md)
+[Marketing / README / Website / Video](sites/README.md)
 
 ## Lizenz
 

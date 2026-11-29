@@ -15,8 +15,7 @@
     ]
   },
   "ignorePatterns": [
-    "docs/_marketing/**",
-    "docs/_demo/**",
-    "marketing/dist-video-revised/**"
+    "sites/dist/**",
+    "sites/dist-video-revised/**"
   ]
 }

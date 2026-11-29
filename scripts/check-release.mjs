@@ -31,7 +31,7 @@ if (proxyUrl && !hasGradleProxy) {
   }
 }
 if (!env.LEXICUE_SYNC_ENDPOINT?.startsWith('https://')) {
-  throw new Error('Set LEXICUE_SYNC_ENDPOINT to the same HTTPS endpoint configured in Actions. See docs/local-build-validation.md.');
+  throw new Error('Set LEXICUE_SYNC_ENDPOINT to the same HTTPS endpoint configured in Actions. See docs/development/local-build-validation.md.');
 }
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
@@ -42,7 +42,7 @@ function run(command, args, cwd = root) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 function required(path, message) {
-  if (!existsSync(path)) throw new Error(`${message}: ${path}. See docs/local-build-validation.md.`);
+  if (!existsSync(path)) throw new Error(`${message}: ${path}. See docs/development/local-build-validation.md.`);
 }
 env.ANDROID_HOME ||= process.platform === 'darwin'
   ? join(homedir(), 'Library/Android/sdk')
@@ -54,7 +54,7 @@ env.ANDROID_SDK_ROOT = env.ANDROID_HOME;
 env.NDK_HOME = join(env.ANDROID_HOME, 'ndk', toolchain.ndkVersion);
 if (process.platform === 'darwin') {
   const java = spawnSync('/usr/libexec/java_home', ['-v', String(toolchain.javaMajor)], { encoding: 'utf8' });
-  if (java.status !== 0) throw new Error(`Java ${toolchain.javaMajor} is required. See docs/local-build-validation.md.`);
+  if (java.status !== 0) throw new Error(`Java ${toolchain.javaMajor} is required. See docs/development/local-build-validation.md.`);
   env.JAVA_HOME = java.stdout.trim();
 }
 required(join(env.NDK_HOME, 'source.properties'), `Install Android NDK ${toolchain.ndkVersion}`);
