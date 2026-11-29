@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/lexicue-icon.png" width="88" alt="LexiCue"></p>
+<p align="center"><img src="sites/public/lexicue-icon.png" width="88" alt="LexiCue"></p>
 <h1 align="center">LexiCue</h1>
 <p align="center"><strong>好きなものを読んで、使える言葉を覚える。</strong></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a></p>
@@ -13,7 +13,7 @@
 
 <p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/ja/download/"><strong>無料でダウンロード</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/ja/">ワークスペースを開く</a> · <a href="DISTRIBUTION.md">インストールガイド</a></p>
 
-[![自分の英語素材を取り込む](docs/media/current/ja/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/)
+[![自分の英語素材を取り込む](sites/public/media/current/ja/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/)
 
 ## 自分の素材で英語を読む
 
@@ -32,19 +32,19 @@
 
 ### 読書と理解
 
-[![読書と理解](docs/media/current/ja/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/reading/)
+[![読書と理解](sites/public/media/current/ja/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/reading/)
 
 単語を選んで辞書を引くか、文章の一部を選んで意味を確認。原文を見ながら読めます。 オフラインのWiktionary「日常・一般知識」を内蔵（辞書データ60.69 MB）。設定から発展的な読書・専門用語パックを管理できます。
 
 ### 文脈を保存
 
-[![文脈を保存](docs/media/current/ja/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/vocabulary/)
+[![文脈を保存](sites/public/media/current/ja/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/vocabulary/)
 
 単語や表現とともに、元の文、文の訳、利用可能な辞書の参照を保存します。自分の説明やメモを添えられます。辞書の参照は、この文の意味を確定するものではありません。
 
 ### 再会して思い出す
 
-[![再会して思い出す](docs/media/current/ja/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/review/)
+[![再会して思い出す](sites/public/media/current/ja/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/review/)
 
 保存済みの表現が後の読書で強調表示されます。以前の文とメモを開き、元の素材に戻れます。
 
@@ -92,7 +92,7 @@ npm test
 cd src-tauri && cargo test
 ```
 
-[Marketing / README / Website / Video](marketing/README.md)
+[Marketing / README / Website / Video](sites/README.md)
 
 ## ライセンス
 

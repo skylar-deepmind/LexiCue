@@ -7,7 +7,8 @@
 - 英语学习是当前产品范围。核心流程是导入材料、按需理解、保存语境、重逢回顾。支持中文界面和释义，保留旧非英语资料的查看、备份和导出。新增功能按核心流程、可靠性、数据保护和无障碍衡量。见 [产品规则](../AGENTS.md#product-scope-and-minimalist-design)。
 - 阅读和收藏的设计来源与历史验收见 [双端交接](implementation/approved-ui.md)。较新的改动以相应 PR 和目标版本为准，例如 [确认导入后立即在首页落卡（#35）](https://github.com/skylar-deepmind/LexiCue/pull/35) 和 [手机查词时保持正文选词可见（#36）](https://github.com/skylar-deepmind/LexiCue/pull/36)。
 - 局域网同步的配对范围是 Mac 与 iPhone。正文、收藏等学习资料及封面、原音频、已保留的导入原件可在两端同步，旧云同步维持停用。整份材料的删除会跨端应用，保留已收藏的语境。见 [同步实施与验证](implementation/lan-device-sync-v1.md#16-材料附件与整份删除)。
-- 对外说明和下载入口见 [中文 README](../README.zh-CN.md) 与 [安装指南](../DISTRIBUTION.md)。网站和四语 README 的内容来源与检查见 [Marketing 工作流](../marketing/README.md)。
+- 对外说明和下载入口见 [中文 README](../README.zh-CN.md) 与 [安装指南](../DISTRIBUTION.md)。网站和四语 README 的内容来源与检查见 [Marketing 工作流](../sites/README.md)。
+- 官网源码和公开素材位于 `sites/`。Marketing 工作流构建 `sites/dist/` 并将其发布到 GitHub Pages。项目进度、意图和决策记录继续放在 `docs/`。
 
 ## 最近完成的开发与验证
 

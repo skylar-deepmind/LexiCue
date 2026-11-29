@@ -2,11 +2,22 @@ name: Marketing
 on:
   push:
     branches: [main]
-    paths: ['marketing/**', 'docs/**', 'README*.md', 'package*.json', 'src/components/**', 'src/index.css', 'src/i18n/**', '.github/workflows/marketing.yml']
+    paths: &site-paths
+      - 'sites/**'
+      - 'README*.md'
+      - 'package*.json'
+      - 'tsconfig*.json'
+      - 'src/**'
+      - 'public/**'
+      - '.github/workflows/marketing.yml'
   pull_request:
-    paths: ['marketing/**', 'docs/**', 'README*.md', 'package*.json', 'src/components/**', 'src/index.css', 'src/i18n/**', '.github/workflows/marketing.yml']
+    paths: *site-paths
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: marketing-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   content-and-build:
     runs-on: ubuntu-latest
@@ -19,13 +30,31 @@ jobs:
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            marketing/package-lock.json
+            sites/package-lock.json
       - run: npm ci
       - run: npm ci
-        working-directory: marketing
+        working-directory: sites
       - run: npm run build
-        working-directory: marketing
+        working-directory: sites
       - run: npm run check
-        working-directory: marketing
+        working-directory: sites
       - run: npm test
-        working-directory: marketing
+        working-directory: sites
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: sites/dist
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: content-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

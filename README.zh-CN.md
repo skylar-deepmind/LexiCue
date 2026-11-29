@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/lexicue-icon.png" width="88" alt="LexiCue"></p>
+<p align="center"><img src="sites/public/lexicue-icon.png" width="88" alt="LexiCue"></p>
 <h1 align="center">LexiCue</h1>
 <p align="center"><strong>读你喜欢的内容，记住真正会用的词。</strong></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a></p>
@@ -13,7 +13,7 @@
 
 <p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/zh/download/"><strong>免费下载</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/zh/">打开工作区</a> · <a href="DISTRIBUTION.md">安装指南</a></p>
 
-[![带来自己的英文材料](docs/media/current/zh/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/)
+[![带来自己的英文材料](sites/public/media/current/zh/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/)
 
 ## 用自己的材料读英语
 
@@ -32,19 +32,19 @@
 
 ### 阅读与理解
 
-[![阅读与理解](docs/media/current/zh/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/reading/)
+[![阅读与理解](sites/public/media/current/zh/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/reading/)
 
 点选单词查词，或选择一段表达查看含义；释义与原文同时可见。 内置离线 Wiktionary「日常通识」包，词典数据约 60.69 MB；可在设置中管理「进阶阅读」和「专业参考」扩展包。
 
 ### 保存语境
 
-[![保存语境](docs/media/current/zh/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/vocabulary/)
+[![保存语境](sites/public/media/current/zh/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/vocabulary/)
 
 保存单词或一段表达，同时保留原句、句子译文与可用的词典参考。可填写自己的解释或注释；词典参考不等于确认本句含义。
 
 ### 重遇回顾
 
-[![重遇回顾](docs/media/current/zh/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/review/)
+[![重遇回顾](sites/public/media/current/zh/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/review/)
 
 收藏过的表达会在后续阅读中高亮。打开过去的原句和注释，随时返回当时的材料。
 
@@ -92,7 +92,7 @@ npm test
 cd src-tauri && cargo test
 ```
 
-[Marketing / README / Website / Video](marketing/README.md)
+[Marketing / README / Website / Video](sites/README.md)
 
 ## 许可证
 
