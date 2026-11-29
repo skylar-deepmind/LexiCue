@@ -1,13 +1,13 @@
 {
   "baseline": "13ed1842",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "仓库项目记忆与文档整理",
-  "status": "review",
+  "status": "done",
   "summary": "建立意图、决策和任务入口，归档历史报告，生成并校验进度索引",
-  "verification": "干净检出验证 42 份文档链接、任务记录与失败拦截。GitHub Project memory 检查通过（运行 46280520664）",
-  "next": "取得 PR #41 合入批准后复核 main 上的同一套记录",
+  "verification": "PR #41 合入 213ad1f0。主分支 Project memory 检查通过，干净检出验证 42 份文档链接和任务更新",
+  "next": "后续任务沿用项目记忆记录流程",
   "decisions": [
     "D-004"
   ],
-  "reference": "https://github.com/skylar-deepmind/LexiCue/pull/41"
+  "reference": "https://github.com/skylar-deepmind/LexiCue/actions/runs/46281463136"
 }

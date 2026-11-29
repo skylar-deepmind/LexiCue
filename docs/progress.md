@@ -8,15 +8,15 @@
 
 | 任务 | 状态 | 更新日期 | 验证 | 下一步 |
 | --- | --- | --- | --- | --- |
-| [T-001 官网目录与 GitHub Pages 迁移](tasks/T-001.json) | 待合入 | 2026-11-29 | 本地四语页面、在线体验与 PR 构建通过。切换 Pages 来源后现有入口返回 200 [证据](https://github.com/skylar-deepmind/LexiCue/pull/41) | 获批合入 PR #41 后核验首次 Actions 部署 |
+| [T-001 官网目录与 GitHub Pages 迁移](tasks/T-001.json) | 已完成 | 2026-11-30 | PR #41 合入 213ad1f0。Pages 从 sites/dist 部署成功，线上抽查 7 份文件与工件相同，公开在线体验可打开样例 [证据](https://github.com/skylar-deepmind/LexiCue/actions/runs/46281463100) | 后续官网改动沿用同一发布流程 |
+| [T-003 仓库项目记忆与文档整理](tasks/T-003.json) | 已完成 | 2026-11-30 | PR #41 合入 213ad1f0。主分支 Project memory 检查通过，干净检出验证 42 份文档链接和任务更新 [证据](https://github.com/skylar-deepmind/LexiCue/actions/runs/46281463136) | 后续任务沿用项目记忆记录流程 |
 | [T-002 新版官网与在线体验预览](tasks/T-002-site-preview.md) | 本地已验 | 2026-11-29 | 本地浏览器已验语言持久化、双主题和模拟手机单次返回 | 确认上线范围后整理可重建的预览源码与素材 |
-| [T-003 仓库项目记忆与文档整理](tasks/T-003.json) | 待合入 | 2026-11-29 | 干净检出验证 42 份文档链接、任务记录与失败拦截。GitHub Project memory 检查通过（运行 46280520664） [证据](https://github.com/skylar-deepmind/LexiCue/pull/41) | 取得 PR #41 合入批准后复核 main 上的同一套记录 |
 
 <!-- END PROJECT TASKS -->
 
 ## 已有应用基线
 
-- 仓库交接基线为 `e1ca7d18`，日常设备的已知安装记录仍按具体回执核对。2026-11-27 的 Mac 和 iPhone 回执对应 `2898e94d`。当时 Android 按确认跳过，补装状态待核。
+- 官网与文档交接基线为 `213ad1f0`，日常设备的已知安装记录仍按具体回执核对。2026-11-27 的 Mac 和 iPhone 回执对应 `2898e94d`。当时 Android 按确认跳过，补装状态待核。
 - 上次交接的应用测试、安装记录、公开发行和 TestFlight 状态均保留在 [2026-11-28 交接归档](archive/2026-11-28-handoff.md)。复跑入口见 [开发检查](development/testing.md)。
 
 ## 更新方式
