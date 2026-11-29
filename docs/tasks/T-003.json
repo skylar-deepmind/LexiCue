@@ -4,8 +4,8 @@
   "title": "仓库项目记忆与文档整理",
   "status": "review",
   "summary": "建立意图、决策和任务入口，归档历史报告，生成并校验进度索引",
-  "verification": "干净检出验证 42 份 Markdown 文档的链接、记录新增与更新、失效链接和过期索引拦截",
-  "next": "检查 PR #41 的项目记忆 CI，获批后合入 main",
+  "verification": "干净检出验证 42 份文档链接、任务记录与失败拦截。GitHub Project memory 检查通过（运行 46280520664）",
+  "next": "取得 PR #41 合入批准后复核 main 上的同一套记录",
   "decisions": [
     "D-004"
   ],
