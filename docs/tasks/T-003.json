@@ -1,0 +1,13 @@
+{
+  "baseline": "13ed1842",
+  "updated": "2026-11-29",
+  "title": "仓库项目记忆与文档整理",
+  "status": "review",
+  "summary": "建立意图、决策和任务入口，归档历史报告，生成并校验进度索引",
+  "verification": "干净检出验证 42 份 Markdown 文档的链接、记录新增与更新、失效链接和过期索引拦截",
+  "next": "检查 PR #41 的项目记忆 CI，获批后合入 main",
+  "decisions": [
+    "D-004"
+  ],
+  "reference": "https://github.com/skylar-deepmind/LexiCue/pull/41"
+}

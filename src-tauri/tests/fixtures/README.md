@@ -94,7 +94,7 @@ successfully. Inspect saved score/native reports to distinguish quality misses
 from a runtime failure. E2B's three final v2 runs currently score 68.75%
 precision, 80% required recall, 70% informal recall and 100% source boundaries;
 this does not meet every practical target. Artifacts and limitations live in
-`docs/english-phrase-quality-implementation-2026-10-06.md`.
+`docs/archive/phrase-quality-2026-10-06/english-phrase-quality-implementation-2026-10-06.md`.
 
 
 E4B's one unchanged-pipeline v2 comparison scored 82.93% precision, 82.5%
@@ -106,4 +106,4 @@ The native test succeeded; the runner's quality assertion exited 1 solely for
 explicitly accepts some inaccuracy, so these are reference goals, not mandatory
 release blockers. Installed application now selects E4B, retaining E2B.
 Detailed raw results and `model-comparison.json` are saved under
-`docs/phrase-quality-results-2026-10-06/`.
+`docs/archive/phrase-quality-2026-10-06/phrase-quality-results-2026-10-06/`.

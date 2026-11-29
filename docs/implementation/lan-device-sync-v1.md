@@ -296,6 +296,6 @@ Mac 监听，iPhone 发起连接。两端都会发送本地更改并接收对方
 - 「删除材料」同步移除整份材料及其字幕、封面和音频。共享附件在最后一份材料解除引用后清理。收藏仍可查看已保存的原句、译文、释义和笔记。实现见 [材料命令](../../src-tauri/src/commands/materials.rs) 和 [附件回归](../../src-tauri/src/commands/library_attachments/tests.rs)。
 - 完整备份可带附件，恢复继续兼容旧 JSON 学习备份。实现见 [完整归档](../../src-tauri/src/commands/library_attachments/backup.rs) 和 [备份命令](../../src-tauri/src/commands/export.rs)。
 
-从仓库根目录运行 `cargo test --manifest-path src-tauri/Cargo.toml --locked --features lan-sync --lib library_attachments`（Mac 双库），以及 `node scripts/ui-device-sync.mjs`（见 [浏览器依赖和测试数据说明](../development-testing.md)）。真机复验使用签名的隔离构建和独立测试资料，沿用有效配对或按第 15 节配对。从任一端导入含封面与原音的材料，检查另一端能离线播放。分别从两端删除各自的测试材料，再核对对端材料和附件以及保留的收藏。
+从仓库根目录运行 `cargo test --manifest-path src-tauri/Cargo.toml --locked --features lan-sync --lib library_attachments`（Mac 双库），以及 `node scripts/ui-device-sync.mjs`（见 [浏览器依赖和测试数据说明](../development/testing.md)）。真机复验使用签名的隔离构建和独立测试资料，沿用有效配对或按第 15 节配对。从任一端导入含封面与原音的材料，检查另一端能离线播放。分别从两端删除各自的测试材料，再核对对端材料和附件以及保留的收藏。
 
 PR #38 的签名验收版在真实 Mac 与 iPhone 上验证了离线原音、两端发起删除及收藏保留。双库回归通过中断传输、共享附件和完整备份恢复，默认和 midnight 主题的桌面及手机同步设置检查通过。签名验收版与日常安装的记录各自保存在主 Git common dir 下的 `lexicue-workflow/reports/lan-full-library/`，日常安装基线另见 [项目交接](../progress.md)。

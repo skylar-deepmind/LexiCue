@@ -1,0 +1,38 @@
+name: Project memory
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'AGENTS.md'
+      - 'DISTRIBUTION.md'
+      - 'THIRD-PARTY-NOTICES.md'
+      - 'src-tauri/tests/fixtures/README.md'
+      - 'scripts/project-memory.mjs'
+      - '.github/workflows/project-memory.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'AGENTS.md'
+      - 'DISTRIBUTION.md'
+      - 'THIRD-PARTY-NOTICES.md'
+      - 'src-tauri/tests/fixtures/README.md'
+      - 'scripts/project-memory.mjs'
+      - '.github/workflows/project-memory.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/project-memory.mjs check
+      - name: Summarize repository tasks
+        run: node scripts/project-memory.mjs summary >> "$GITHUB_STEP_SUMMARY"

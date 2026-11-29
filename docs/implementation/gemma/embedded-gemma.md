@@ -114,7 +114,7 @@ LiteRT E2B/E4B 的可用内存预检分别为 2.6/4.4 GB；GPU 失败后 CPU 分
 | Windows x64 | 固定库与构建脚本已接入 Actions | Windows 原生构建、无外部服务安装、E2B/E4B 和 GPU/CPU 待验收 |
 
 原生业务测试使用独立临时词典 fixture，不读写用户数据库或学习记录，不使用云端回退。
-英语提取测试记录如下，完整机器可读结果见 `gemma-native-validation.json`。
+英语提取测试记录如下，完整机器可读结果见 [gemma-native-validation.json](gemma-native-validation.json)。
 
 | 配置 | 引擎加载 | 含校验加载请求 | 首个有效预览 | 三句提取总耗时 | 峰值进程 RSS |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -149,7 +149,7 @@ UI 检查由 `scripts/gemma-ui-smoke.mjs` 使用 fixture 执行，覆盖默认�
 桌面和手机尺寸、普通/悬停/选中/禁用/键盘焦点及删除对话框。
 它不替代原生下载、导入或真实设备操作验收。
 
-历史 Ollama 12B 的记录保留在 `gemma4-validation.md`，不能作为内置 E2B/E4B 的证据。
+历史 Ollama 12B 的记录保留在 [Gemma 4 历史验收](../../archive/gemma4-validation.md)，不能作为内置 E2B/E4B 的证据。
 
 2026-10-06 修复安装包签名导致的首批失败：旧安装包的同条件加载检查稳定复现
 `different Team IDs`，修复后的 `.app` 通过同一检查和严格签名验证。

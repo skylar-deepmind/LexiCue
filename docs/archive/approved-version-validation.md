@@ -36,4 +36,4 @@ backup, historical viewing/export and restore protection remain available.
 
 Run the portable release checks with `npm run check:release:tests`; run
 `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check` and strict Clippy
-as described in [development-testing.md](development-testing.md).
+as described in [development-testing.md](../development/testing.md).

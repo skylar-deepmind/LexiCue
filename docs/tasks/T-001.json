@@ -1,0 +1,13 @@
+{
+  "baseline": "e1ca7d18",
+  "updated": "2026-11-29",
+  "title": "官网目录与 GitHub Pages 迁移",
+  "status": "review",
+  "summary": "官网源码与公开素材迁到 sites，GitHub Pages 从 Actions 工件发布",
+  "verification": "本地四语页面、在线体验与 PR 构建通过。切换 Pages 来源后现有入口返回 200",
+  "next": "获批合入 PR #41 后核验首次 Actions 部署",
+  "decisions": [
+    "D-002"
+  ],
+  "reference": "https://github.com/skylar-deepmind/LexiCue/pull/41"
+}
