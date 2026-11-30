@@ -9,5 +9,6 @@
   "decisions": [
     "D-003"
   ],
-  "detail": "T-002-site-preview.md"
+  "detail": "T-002-site-preview.md",
+  "reference": "https://github.com/skylar-deepmind/LexiCue/pull/43"
 }
