@@ -1494,6 +1494,47 @@
       "web_unreadable": "暂时无法读取这页，可打开网页后复制正文，再回来粘贴。",
       "content_alignment": "无法可靠整理这份混合内容，原输入已保留。请调整后重新粘贴。"
     },
+    "youtubeIssue": {
+      "tools": "查看所需工具",
+      "runtime": "Deno 2.3+ 或 Node.js 22+",
+      "path": "将工具加入系统 PATH，再重开 LexiCue。",
+      "changeLink": "换个链接",
+      "checkAgain": "安装后重试",
+      "setup": {
+        "title": "需要配置 YouTube 导入",
+        "body": "请安装或更新所需工具。"
+      },
+      "ffmpeg": {
+        "title": "需要 FFmpeg",
+        "body": "这条链接的字幕需要 FFmpeg 转换。"
+      },
+      "noSubtitles": {
+        "title": "没有可用的英文字幕",
+        "body": "请试试带英文字幕的视频。"
+      },
+      "connection": {
+        "title": "无法连接 YouTube",
+        "body": "请检查网络连接。"
+      },
+      "timeout": {
+        "title": "YouTube 导入超时"
+      },
+      "rateLimit": {
+        "title": "YouTube 请求受限",
+        "body": "请稍后再试。"
+      },
+      "tooLarge": {
+        "title": "字幕文件过大",
+        "body": "请试试较短的视频。"
+      },
+      "invalidLink": {
+        "title": "链接无效",
+        "body": "请复制完整的 YouTube 视频链接。"
+      },
+      "download": {
+        "title": "无法获取 YouTube 字幕"
+      }
+    },
     "importDialog": {
       "eyebrow": "从这里，开始阅读",
       "title": "带一份想读的内容来",
@@ -1525,7 +1566,6 @@
       "importMore": "继续导入",
       "translationProgress": "已翻译 {{done}} / {{total}} 句",
       "linkTitle": "从剪贴板导入链接",
-      "youtubeToolsRequired": "导入 YouTube 内容需要在这台电脑上安装兼容版本的 yt-dlp、FFmpeg，以及 Deno 或 Node。",
       "clipboardEmpty": "剪贴板为空。请复制一条链接后重试。",
       "clipboardFailed": "无法读取剪贴板。请允许访问剪贴板后重试。",
       "invalidLink": "请复制一条完整的网页或 YouTube 视频链接。",

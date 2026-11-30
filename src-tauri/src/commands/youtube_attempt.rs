@@ -15,6 +15,7 @@ pub(super) enum Failure {
     NoSubtitles,
     ToolMissing,
     ToolIncompatible,
+    FfmpegRequired,
     ToolFailed,
     InvalidMetadata,
     MetadataTooLarge,
@@ -35,6 +36,8 @@ impl Failure {
             Self::RateLimited => "material_youtube_rate_limited",
             Self::NoSubtitles => "material_youtube_no_subtitles",
             Self::ToolMissing | Self::ToolIncompatible => "material_youtube_tool_missing",
+            Self::FfmpegRequired => "material_youtube_ffmpeg_required",
+            Self::ConnectionInterrupted => "material_youtube_connection",
             Self::TooLarge => "material_too_large",
             _ => "material_download_failed",
         }
@@ -364,6 +367,9 @@ fn classify_stderr(line: &str) -> Option<Failure> {
             "unexpected eof",
             "network is unreachable",
             "temporary failure in name resolution",
+            "could not resolve host",
+            "nodename nor servname provided",
+            "getaddrinfo failed",
         ]
         .iter()
         .any(|text| line.contains(text)) =>
@@ -373,7 +379,6 @@ fn classify_stderr(line: &str) -> Option<Failure> {
         _ if [
             "no such option",
             "no supported javascript runtime",
-            "challenge solving failed",
             "no javascript runtime",
             "ffmpeg not found",
             "ffprobe not found",
@@ -383,6 +388,7 @@ fn classify_stderr(line: &str) -> Option<Failure> {
         {
             Some(Failure::ToolIncompatible)
         }
+        _ if line.contains("challenge solving failed") => Some(Failure::ToolFailed),
         _ => None,
     }
 }
@@ -409,4 +415,31 @@ pub(super) fn version_number(output: &[u8]) -> Option<&str> {
             .then_some(number)
         })
         .next()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn youtube_diagnostics_distinguish_connection_and_configuration() {
+        assert_eq!(
+            classify_stderr("ERROR: [youtube] could not resolve host")
+                .unwrap()
+                .code(),
+            "material_youtube_connection"
+        );
+        assert_eq!(
+            classify_stderr("WARNING: no supported JavaScript runtime")
+                .unwrap()
+                .code(),
+            "material_youtube_tool_missing"
+        );
+        assert_eq!(
+            classify_stderr("WARNING: challenge solving failed")
+                .unwrap()
+                .code(),
+            "material_download_failed"
+        );
+    }
 }

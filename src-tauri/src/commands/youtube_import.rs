@@ -250,7 +250,7 @@ async fn download_caption(
             "srt"
         }
         CaptionFormat::WebVtt => {
-            let ffmpeg = tools.ffmpeg.as_ref().map_err(|failure| *failure)?;
+            let ffmpeg = tools.ffmpeg.as_ref().map_err(|_| Failure::FfmpegRequired)?;
             command
                 .args(["--sub-format", "vtt", "--ffmpeg-location"])
                 .arg(&ffmpeg.path)
@@ -440,6 +440,7 @@ async fn fetch(
         * 1000.)
         .round() as i64;
     let mut selected = Err(Failure::NoSubtitles);
+    let mut ffmpeg_required = false;
     for track in tracks.into_iter().flatten() {
         let field = if track.kind == "manual" {
             "subtitles"
@@ -495,6 +496,9 @@ async fn fetch(
                             result => return result,
                         }
                     }
+                    if tools.ffmpeg.is_err() && !use_subrip && !has_format("vtt") {
+                        return Err(Failure::InvalidSubtitles);
+                    }
                     load(if use_subrip {
                         CaptionFormat::SubRip
                     } else {
@@ -504,6 +508,8 @@ async fn fetch(
                 },
             )
             .await;
+        // Keep looking for a direct subtitle track before asking for FFmpeg.
+        ffmpeg_required |= matches!(selected, Err(Failure::FfmpegRequired));
         if matches!(
             selected,
             Ok(_)
@@ -515,7 +521,12 @@ async fn fetch(
             break;
         }
     }
-    let (caption, content, mut source) = selected?;
+    let (caption, content, mut source) = match selected {
+        Err(Failure::InvalidSubtitles | Failure::NoSubtitles) if ffmpeg_required => {
+            return Err(Failure::FfmpegRequired);
+        }
+        result => result?,
+    };
     progress(ImportDownload::Captions);
 
     // The cover uses its own YouTube image endpoint. Request optional pieces
@@ -596,7 +607,9 @@ pub async fn fetch_import_youtube(
     let deadline = started + IMPORT_LIMIT - Duration::from_secs(2);
     let trace = Trace::new(deadline);
     let result = registered_import(&state, job, &url, IMPORT_LIMIT, async {
-        let tools = Tools::find(&trace).await.map_err(Failure::code)?;
+        let tools = Tools::find(&trace)
+            .await
+            .map_err(|_| Failure::ToolMissing.code())?;
         let cover = async {
             timeout_at(
                 deadline,

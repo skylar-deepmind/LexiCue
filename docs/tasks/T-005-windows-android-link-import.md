@@ -28,3 +28,10 @@
 - 前端 651 项和 Rust YouTube 回归 18 项通过。另有 1 项需要实时外部工具的既有测试按默认设置跳过。PR 的 Linux 构建和项目记忆检查通过。 [PR #49](https://github.com/skylar-deepmind/LexiCue/pull/49)
 - Windows 修正版 x64 安装包 SHA-256 为 `1a8dfb6bf00132f72847f80f4b387487ca70fbe0eb790c01340df31dfd60a42e`。在 Parallels 的独立 Windows 11 交互账户，用解包后与工件哈希相同的应用运行。系统剪贴板读入真实 YouTube 链接，测试 PATH 中可找到 yt-dlp 与 Node，FFmpeg 和 ffprobe 均未配置。字幕预览、保存和打开阅读页全部通过，日志确认字幕与封面成功。使用临时测试网络转发与独立 Windows 资料库。 [Windows x64 候选包](https://github.com/skylar-deepmind/LexiCue/actions/runs/46351491905/artifacts/15346343903)
 - Android 分发候选来自同一应用提交。SHA-256 为 `19a171eda7f6be64a2a5e2eb33f058830cf46314224358140d2b2e1b593b5786`。核对签名、`com.lexicue.app` 0.4.7（4007）、QuickJS 与 Python 依赖资源。OnePlus 设备验收使用上述隔离包。 [Android 签名候选包](https://github.com/skylar-deepmind/LexiCue/actions/runs/46351492018/artifacts/15346927958)
+
+## 第三轮 YouTube 导入提示
+
+- 单条 YouTube 链接导入失败时显示简洁弹窗。桌面工具缺失或无法运行时，可以展开按平台列出的工具清单。Windows 先尝试直接字幕，只有可用字幕需要 WebVTT 转换而 FFmpeg 不可用时才单独提示。连接失败、超时、限流和无英文字幕各自显示对应操作。
+- Android 区分没有英文轨道与已有轨道获取失败。使用内置版本同版 yt-dlp 验证异常映射与轨道状态，共 5 项通过。
+- 浏览器以 macOS、Windows 和 Android 平台设置验证错误分流、重试保留同一链接、更换链接重读剪贴板、键盘展开及焦点恢复。默认与 Midnight 主题、320 px 移动视口和四语通过。前端 651 项、生产构建和 macOS Rust YouTube 回归 20 项通过，1 项既有实时测试跳过。
+- 上一轮 OnePlus／Parallels 实测对应上述同源候选包。本轮提示通过浏览器模拟和原生模块检查，尚未以新安装包复测。

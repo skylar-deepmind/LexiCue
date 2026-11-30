@@ -27,6 +27,18 @@
 }
 .lc-import-modal .lc-import-primary { background:var(--lc-import-primary-bg); border-color:var(--lc-import-primary-bg); color:var(--on-accent); }
 .lc-import-modal .lc-import-primary:hover:not(:disabled), .lc-import-modal .lc-import-primary:active:not(:disabled) { background:var(--lc-import-primary-hover); border-color:var(--lc-import-primary-hover); color:var(--on-accent); }
+.overlay-panel.lc-youtube-issue { width:min(100%, 28rem); }
+.lc-youtube-close { position:absolute; inset-block-start:12px; inset-inline-end:12px; z-index:1; }
+.lc-youtube-issue-body { min-height:0; overflow:auto; overscroll-behavior:contain; display:grid; gap:12px; padding:24px 24px 4px; }
+.lc-youtube-issue-icon { width:40px; height:40px; display:grid; place-items:center; border-radius:12px; background:var(--accent-50); color:var(--accent-700); }
+.lc-youtube-issue-body h2 { color:var(--text-strong); font-size:1.125rem; line-height:1.4; font-weight:550; }
+.lc-youtube-issue-body p { margin-top:5px; color:var(--text-body); font-size:.875rem; line-height:1.55; }
+.lc-youtube-tools { color:var(--text-body); font-size:.875rem; }
+.lc-youtube-tools summary { width:fit-content; min-height:44px; padding-block:11px; color:var(--accent-700); cursor:pointer; }
+.lc-youtube-tools summary:hover { text-decoration:underline; }
+.lc-youtube-tools summary:focus-visible { outline:2px solid var(--approved-focus); outline-offset:2px; border-radius:4px; }
+.lc-youtube-tools ul { list-style:disc; padding-inline-start:20px; }
+.lc-youtube-issue-actions { display:flex; flex:none; justify-content:flex-end; padding:16px 24px 24px; }
 .lc-import-back { margin-bottom:16px; }
 .lc-import-drop { display:flex; flex-direction:column; align-items:center; gap:16px; padding:32px 16px; border:1px dashed var(--text-muted); border-radius:16px; background:var(--surface-muted); text-align:center; }
 .lc-import-drop > svg { color:var(--accent-700); }

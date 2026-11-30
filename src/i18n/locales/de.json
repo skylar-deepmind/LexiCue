@@ -1512,6 +1512,47 @@
       "web_unreadable": "This page could not be read. Open it, copy the article text and paste it here.",
       "content_alignment": "This mixed content could not be prepared reliably. The input is preserved; adjust it and paste again."
     },
+    "youtubeIssue": {
+      "tools": "Benötigte Programme anzeigen",
+      "runtime": "Deno ab 2.3 oder Node.js ab 22",
+      "path": "Füge die Programme zum System-PATH hinzu und starte LexiCue neu.",
+      "changeLink": "Anderen Link verwenden",
+      "checkAgain": "Nach Einrichtung erneut versuchen",
+      "setup": {
+        "title": "YouTube-Import einrichten",
+        "body": "Installiere oder aktualisiere die benötigten Programme."
+      },
+      "ffmpeg": {
+        "title": "FFmpeg erforderlich",
+        "body": "FFmpeg wandelt die Untertitel dieses Videos um."
+      },
+      "noSubtitles": {
+        "title": "Keine englischen Untertitel verfügbar",
+        "body": "Probiere ein Video mit englischen Untertiteln."
+      },
+      "connection": {
+        "title": "Keine Verbindung zu YouTube",
+        "body": "Prüfe deine Internetverbindung."
+      },
+      "timeout": {
+        "title": "Zeitlimit für den YouTube-Import erreicht"
+      },
+      "rateLimit": {
+        "title": "YouTube begrenzt die Anfragen",
+        "body": "Versuche es in einem Moment erneut."
+      },
+      "tooLarge": {
+        "title": "Untertiteldatei zu groß",
+        "body": "Probiere ein kürzeres Video."
+      },
+      "invalidLink": {
+        "title": "Ungültiger Link",
+        "body": "Kopiere den vollständigen Link zum YouTube-Video."
+      },
+      "download": {
+        "title": "YouTube-Untertitel konnten nicht geladen werden"
+      }
+    },
     "importDialog": {
       "eyebrow": "DEINE NÄCHSTE LEKTÜRE",
       "title": "Etwas zum Lesen mitbringen",
@@ -1543,7 +1584,6 @@
       "importMore": "Weitere importieren",
       "translationProgress": "{{done}} / {{total}} Sätze übersetzt",
       "linkTitle": "Link aus der Zwischenablage importieren",
-      "youtubeToolsRequired": "Für den YouTube-Import sind kompatible Versionen von yt-dlp, FFmpeg sowie Deno oder Node auf diesem Computer erforderlich.",
       "clipboardEmpty": "Die Zwischenablage ist leer. Kopiere einen Link und versuche es erneut.",
       "clipboardFailed": "Die Zwischenablage konnte nicht gelesen werden. Erlaube den Zugriff und versuche es erneut.",
       "invalidLink": "Kopiere einen vollständigen Link zu einer Webseite oder einem YouTube-Video.",

@@ -32,6 +32,7 @@ case " $* " in
     [ SCENARIO = no_subtitles ] && tracks='"subtitles":{}'
     case SCENARIO in
       json3_*) tracks='"automatic_captions":{"en-orig":[{"ext":"vtt"},{"ext":"json3"}]}';;
+      mixed_formats) tracks='"subtitles":{"en":[{"ext":"vtt"}]},"automatic_captions":{"en-orig":[{"ext":"json3"}]}';;
     esac
     if [ SCENARIO = timeout ] && [ "$(grep -c '^metadata$' "$root/requests")" -eq 1 ]; then
       echo 'ERROR: Read operation timed out' >&2
@@ -183,6 +184,33 @@ async fn direct_subrip_keeps_captions_available_when_ffmpeg_cannot_start() {
     assert_eq!(result.source.cues[0].text, "We saw the harbor.");
     assert!(result.source.audio.is_none());
     assert_eq!(fixture.requests(), ["metadata", "caption-en"]);
+}
+
+#[tokio::test]
+async fn ffmpeg_prompt_only_when_no_direct_alternative_can_be_used() {
+    let mut fixture = Fixture::new("mixed_formats");
+    fixture.tools.ffmpeg = Err(Failure::Timeout);
+    let result = fixture
+        .fetch(Duration::from_secs(10), |_| {}, async {
+            Ok("cover".into())
+        })
+        .await
+        .unwrap();
+    assert_eq!(result.source.subtitle_kind, "original");
+    assert_eq!(fixture.requests(), ["metadata", "caption-en-orig-json3"]);
+
+    let mut fixture = Fixture::new("vtt_only");
+    fixture.tools.ffmpeg = Err(Failure::Timeout);
+    let result = fixture
+        .fetch(Duration::from_secs(10), |_| {}, async {
+            panic!("cover should not be requested")
+        })
+        .await;
+    assert_eq!(
+        result.err().unwrap().code(),
+        "material_youtube_ffmpeg_required"
+    );
+    assert_eq!(fixture.requests(), ["metadata"]);
 }
 
 #[tokio::test]

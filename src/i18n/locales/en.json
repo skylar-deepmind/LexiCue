@@ -1512,6 +1512,47 @@
       "web_unreadable": "This page could not be read. Open it, copy the article text and paste it here.",
       "content_alignment": "This mixed content could not be prepared reliably. The input is preserved; adjust it and paste again."
     },
+    "youtubeIssue": {
+      "tools": "View required tools",
+      "runtime": "Deno 2.3+ or Node.js 22+",
+      "path": "Add the tools to your system PATH, then reopen LexiCue.",
+      "changeLink": "Use another link",
+      "checkAgain": "Retry after setup",
+      "setup": {
+        "title": "YouTube import needs setup",
+        "body": "Install or update the required tools."
+      },
+      "ffmpeg": {
+        "title": "FFmpeg required",
+        "body": "This link’s captions need FFmpeg for conversion."
+      },
+      "noSubtitles": {
+        "title": "No English captions available",
+        "body": "Try a video with English captions."
+      },
+      "connection": {
+        "title": "Couldn’t connect to YouTube",
+        "body": "Check your internet connection."
+      },
+      "timeout": {
+        "title": "YouTube import timed out"
+      },
+      "rateLimit": {
+        "title": "YouTube is limiting requests",
+        "body": "Try again in a moment."
+      },
+      "tooLarge": {
+        "title": "Caption file too large",
+        "body": "Try a shorter video."
+      },
+      "invalidLink": {
+        "title": "Invalid link",
+        "body": "Copy the full YouTube video link."
+      },
+      "download": {
+        "title": "Couldn’t get YouTube captions"
+      }
+    },
     "importDialog": {
       "eyebrow": "YOUR NEXT READ",
       "title": "Bring something to read",
@@ -1543,7 +1584,6 @@
       "importMore": "Import more",
       "translationProgress": "Translated {{done}} / {{total}} sentences",
       "linkTitle": "Import link from clipboard",
-      "youtubeToolsRequired": "YouTube import needs compatible versions of yt-dlp, FFmpeg and Deno or Node on this computer.",
       "clipboardEmpty": "The clipboard is empty. Copy a link and try again.",
       "clipboardFailed": "Could not read the clipboard. Allow clipboard access and try again.",
       "invalidLink": "Copy a complete webpage or YouTube video link.",
