@@ -3,9 +3,9 @@
   "updated": "2026-11-30",
   "title": "Windows 与 Android 最新版适配",
   "summary": "Windows 与 Android 均支持直接分析公开网页和 YouTube 链接。Android 内置英文字幕下载运行时。",
-  "status": "active",
-  "verification": "前端 651 项通过，原生 YouTube 回归 18 项通过。Android ARM64 隔离包已安装到 OnePlus，Windows 真实导入发现 FFmpeg 探测超时并加入字幕回退。",
-  "next": "在 OnePlus 和 Parallels 的 Windows 11 复测完整字幕导入，再核对候选工件。",
+  "status": "review",
+  "verification": "OnePlus 8 Pro 实测人工与原始自动字幕，Parallels Windows 11 实测无 FFmpeg 回退，两端均走完剪贴板、预览、保存和阅读。Windows 安装包和 Android 签名 APK 已核对。",
+  "next": "等待将 codex/windows-android-link-import 合入 main 的明确批准，再按流程原位更新日常版。",
   "detail": "T-005-windows-android-link-import.md",
   "reference": "https://github.com/skylar-deepmind/LexiCue/pull/49"
 }
