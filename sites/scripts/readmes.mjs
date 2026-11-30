@@ -1,9 +1,19 @@
-import {writeFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {copy,locales,features,siteUrl,repoUrl,macReleaseUrl,windowsAndroidReleaseUrl} from '../src/catalogue.mjs';
 const root=resolve(import.meta.dirname,'../..');
+const media='sites/public/media/readme';
+const {source}=JSON.parse(await readFile(resolve(root,media,'manifest.json'),'utf8'));
+const screenshotSource=`[${source.slice(0,8)}](${repoUrl}/commit/${source})`;
+const demos=[
+ {scene:'import',guide:'files',feature:0},
+ {scene:'lookup',guide:'reading',feature:1},
+ {scene:'saved',guide:'vocabulary',feature:3},
+ {scene:'recall',guide:'review',feature:4},
+];
 const files={en:'README.md',zh:'README.zh-CN.md',ja:'README.ja.md',de:'README.de.md'};
 for(const locale of locales){const c=copy[locale],r=c.readme;
+ const home=siteUrl+(locale==='en'?'':locale+'/');
  const md=`<p align="center"><img src="sites/public/lexicue-icon.png" width="88" alt="LexiCue"></p>
 <h1 align="center">LexiCue</h1>
 <p align="center"><strong>${c.tag}</strong></p>
@@ -17,9 +27,9 @@ for(const locale of locales){const c=copy[locale],r=c.readme;
   <a href="${siteUrl}${locale==='en'?'':locale+'/'}#feature-languages"><img alt="Interface: English, Japanese, German, Chinese" src="https://img.shields.io/badge/interface-EN%20%7C%20JA%20%7C%20DE%20%7C%20ZH-526177?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="${siteUrl}${locale==='en'?'':locale+'/'}download/"><strong>${c.download}</strong></a> · <a href="${siteUrl}${locale==='en'?'':locale+'/'}experience/">${c.features}</a> · <a href="DISTRIBUTION.md">${c.installGuide}</a></p>
+<p align="center"><a href="${home}download/"><strong>${c.download}</strong></a> · <a href="${home}experience/">${r.workspace}</a> · <a href="DISTRIBUTION.md">${c.installGuide}</a></p>
 
-[![${c.titles[0]}](sites/public/media/current/${locale}/materials-ocean-desktop.webp)](${siteUrl}${locale==='en'?'':locale+'/'})
+[![${c.titles[0]}](${media}/${locale}/materials-desktop.webp)](${home})
 
 ## ${r.heading}
 
@@ -27,19 +37,17 @@ ${c.intro}
 
 > ${c.releaseNote}
 
-## ${r.quick}
-
-${c.steps.map((s,i)=>`${i+1}. **${s}** — ${c.stepDescriptions[i]}`).join('\n')}
-
 ## ${r.demos}
 
-${['lookup','saved','recall'].map((scene,i)=>`### ${r.demoLinks[i]}\n\n[![${r.demoLinks[i]}](sites/public/media/current/${locale}/${scene}-ocean-desktop.webp)](${siteUrl}${locale==='en'?'':locale+'/'}guide/${['reading','vocabulary','review'][i]}/)\n\n${c.descriptions[[1,3,4][i]]}`).join('\n\n')}
+${r.capture} ${screenshotSource}
+
+${demos.map(({scene,guide,feature},i)=>`### ${r.demoLinks[i]}\n\n[![${r.demoLinks[i]}](${media}/${locale}/${scene}-desktop.webp)](${home}guide/${guide}/)\n\n${c.descriptions[feature]}${scene==='lookup'?`\n\n[${r.mobileLookup}](${media}/${locale}/lookup-mobile.webp)`:''}`).join('\n\n')}
 
 > ${r.limitations}
 
 ## ${r.all}
 
-${features.map(f=>`- **[${c.titles[f.index]}](${siteUrl}${locale==='en'?'':locale+'/'}guide/${({import:'files',lookup:'reading',phrases:'reading',collect:'vocabulary',review:'review',progress:'insights',baseline:'files',languages:'settings',privacy:'faq',sync:'settings'})[f.id]}/)** — ${c.descriptions[f.index]}`).join('\n')}
+${features.filter(feature=>!demos.some(demo=>demo.feature===feature.index)).map(f=>`- **[${c.titles[f.index]}](${home}guide/${({phrases:'reading',progress:'insights',baseline:'files',languages:'settings',privacy:'faq',sync:'settings'})[f.id]}/)** — ${c.descriptions[f.index]}`).join('\n')}
 
 ## ${r.install}
 

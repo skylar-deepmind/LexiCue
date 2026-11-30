@@ -11,9 +11,9 @@
   <a href="https://skylar-deepmind.github.io/LexiCue/ja/#feature-languages"><img alt="Interface: English, Japanese, German, Chinese" src="https://img.shields.io/badge/interface-EN%20%7C%20JA%20%7C%20DE%20%7C%20ZH-526177?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/ja/download/"><strong>無料でダウンロード</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/ja/experience/">ワークスペースを開く</a> · <a href="DISTRIBUTION.md">インストールガイド</a></p>
+<p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/ja/download/"><strong>無料でダウンロード</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/ja/experience/">ブラウザで試す</a> · <a href="DISTRIBUTION.md">インストールガイド</a></p>
 
-[![自分の英語素材を取り込む](sites/public/media/current/ja/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/)
+[![自分の英語素材を取り込む](sites/public/media/readme/ja/materials-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/)
 
 ## 自分の素材で英語を読む
 
@@ -21,47 +21,46 @@
 
 > macOS v0.4.7 には新しい読書ワークスペースが含まれます。iOS ベータ版は TestFlight で配布しています。
 
-## シンプルな学習の流れ
-
-1. **取り込む** — 読みたい英語の素材を用意。
-2. **必要なときに調べる** — 単語検索・翻訳・聴読を必要に応じて。
-3. **文脈を保存** — 元の文、意味、自分のメモを残す。
-4. **再会して思い出す** — 新しい読書から、以前の出会いへ。
-
 ## 学習の流れを見る
 
-### 読書と理解
+スクリーンショットは現在の開発版を、サンプル素材とデスクトップ・スマートフォンのブラウザ表示で撮影したものです。 [7a0fdc79](https://github.com/skylar-deepmind/LexiCue/commit/7a0fdc79658537c978a0c5510e56b5f04c20e96b)
 
-[![読書と理解](sites/public/media/current/ja/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/reading/)
+### 素材の取り込みとプレビュー
 
-単語を選んで辞書を引くか、文章の一部を選んで意味を確認。原文を見ながら読めます。 オフラインのWiktionary「日常・一般知識」を内蔵（辞書データ60.69 MB）。設定から発展的な読書・専門用語パックを管理できます。
+[![素材の取り込みとプレビュー](sites/public/media/readme/ja/import-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/files/)
 
-### 文脈を保存
+PDF、DOCX、EPUB、Markdown、TXT、SRT、VTT に対応し、ZIP から複数の素材をまとめて取り込めます。英語の本文を貼り付けたり、Webページや YouTube のリンクから取得したりして、内容をプレビューしてから保存できます。
 
-[![文脈を保存](sites/public/media/current/ja/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/vocabulary/)
+### 原文のそばで辞書を引く
 
-単語や表現とともに、元の文、文の訳、利用可能な辞書の参照を保存します。自分の説明やメモを添えられます。辞書の参照は、この文の意味を確定するものではありません。
+[![原文のそばで辞書を引く](sites/public/media/readme/ja/lookup-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/reading/)
 
-### 再会して思い出す
+単語をタップすると原文のそばに辞書カードが開きます。発音ボタンは見出し語の隣にあり、語義は品詞別、関連する表現は該当する語義の下に並びます。スマートフォンでも選んだ単語がカードの上に見えます。Wiktionary のオフライン辞書を内蔵し、設定から追加パックも管理できます。
 
-[![再会して思い出す](sites/public/media/current/ja/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/review/)
+[スマートフォンの辞書カードを見る](sites/public/media/readme/ja/lookup-mobile.webp)
 
-保存済みの表現が後の読書で強調表示されます。以前の文とメモを開き、元の素材に戻れます。
+### 保存した例文と出典を開く
 
-> README の画面はサンプルデータです。オンラインは現在のデスクトップ・モバイル画面と一時的なデモデータを使います。実際の端末ペアリングやネイティブ更新サービスには接続せず、ファイル・クリップボード・読み上げはブラウザの機能と必要な許可を使います。
+[![保存した例文と出典を開く](sites/public/media/readme/ja/saved-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/vocabulary/)
+
+2列の保存一覧で表現を選ぶと、元の文、利用できる訳文と出典を確認できます。自分の説明やメモを添え、出典から元の記事に戻れます。
+
+### 別の記事で同じ単語に出会う
+
+[![別の記事で同じ単語に出会う](sites/public/media/readme/ja/recall-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/ja/guide/review/)
+
+『A Call Before Dinner』の “She made time to call her sister” で time をタップし、保存した例文を開きます。前に『A Walk by the Sea』で保存した “I finally made time for a walk by the sea” が出典とともに表示されます。
+
+> ブラウザ体験ではサンプルを使った読書、辞書検索、保存ができます。端末のペアリングと新規翻訳の生成はインストール版で利用できます。
 
 ## 主な機能
 
-- **[自分の英語素材を取り込む](https://skylar-deepmind.github.io/LexiCue/ja/guide/files/)** — PDF、DOCX、EPUB、Markdown、TXT、SRT、VTTに対応。英語の本文、WebページやYouTubeのリンクも貼り付け、抽出内容を確認して取り込めます。
-- **[読みながら単語を調べる](https://skylar-deepmind.github.io/LexiCue/ja/guide/reading/)** — 単語を選んで辞書を引くか、文章の一部を選んで意味を確認。原文を見ながら読めます。 オフラインのWiktionary「日常・一般知識」を内蔵（辞書データ60.69 MB）。設定から発展的な読書・専門用語パックを管理できます。
-- **[必要なときに翻訳・聴読する](https://skylar-deepmind.github.io/LexiCue/ja/guide/reading/)** — 中国語訳の表示を切り替え、聴読モードに入れます。元の音声があれば再生でき、読み上げと翻訳には対応サービスが必要です。
-- **[意味を文脈と一緒に保存する](https://skylar-deepmind.github.io/LexiCue/ja/guide/vocabulary/)** — 単語や表現とともに、元の文、文の訳、利用可能な辞書の参照を保存します。自分の説明やメモを添えられます。辞書の参照は、この文の意味を確定するものではありません。
-- **[また出会ったときに思い出す](https://skylar-deepmind.github.io/LexiCue/ja/guide/review/)** — 保存済みの表現が後の読書で強調表示されます。以前の文とメモを開き、元の素材に戻れます。
+- **[必要なときに翻訳・聴読する](https://skylar-deepmind.github.io/LexiCue/ja/guide/reading/)** — 必要に応じて中国語訳を表示できます。読み上げ中の文は強調表示され、一時停止、再開、速度変更が可能です。素材に元の音声があれば、その音声を再生できます。
 - **[前回の位置から読み続ける](https://skylar-deepmind.github.io/LexiCue/ja/guide/insights/)** — 素材を開き直すと、前回の読書位置に戻ります。設定や保存した出典から戻ると、検索、ページ、スクロール位置、展開した例文と辞書の状態も復元します。
 - **[読む素材を整理する](https://skylar-deepmind.github.io/LexiCue/ja/guide/files/)** — 読んでいる素材だけをデスクに置き、ライブラリ全体は検索、タグ、並べ替え、ページで探せます。保存した表現と例文は別々にページ分け。素材を削除しても、保存した原文、意味、メモは残ります。
 - **[4つの表示言語と5つのテーマ](https://skylar-deepmind.github.io/LexiCue/ja/guide/settings/)** — 学習対象は英語です。表示言語は英語・中国語・日本語・ドイツ語。5つのテーマと読書画面の文字サイズを選べます。
-- **[データを自分の手元に](https://skylar-deepmind.github.io/LexiCue/ja/guide/faq/)** — 素材と保存した文脈は端末内に保管。設定からバックアップを入出力でき、以前の学習記録は履歴に残ります。
-- **[Mac と iPhone で続きを](https://skylar-deepmind.github.io/LexiCue/ja/guide/settings/)** — 設定の「デバイス同期」で Mac 1台と iPhone 1台をペアリング。期限付きQRコードを読み取り、両端末でコードを照合します。接続可能な間、素材・文脈・メモ・タグ・読書位置をローカルネットワークで交換します。
+- **[データを自分の手元に](https://skylar-deepmind.github.io/LexiCue/ja/guide/faq/)** — 設定からローカルバックアップをエクスポート、復元できます。現在の開発版では完全バックアップに保存済みの添付ファイルも含められます。過去の学習記録は履歴で確認できます。
+- **[Mac と iPhone で続きを](https://skylar-deepmind.github.io/LexiCue/ja/guide/settings/)** — 設定の「デバイス同期」で QR コードを読み取り、両端末で確認コードを照合します。ペアリング済みの Mac と iPhone は、同じローカルネットワークで素材、保存した文脈、メモ、タグ、読書位置を交換します。現在の開発版では表紙、保持した元ファイル、元の音声も転送できます。
 
 ## ダウンロードとインストール
 
@@ -74,7 +73,7 @@ macOS v0.4.7 では、Apple Silicon と Intel 向けの公証済み DMG をダ�
 
 ## プライバシーと任意の接続
 
-素材、保存した文脈、ローカル辞書は端末に残ります。WebページやYouTubeの取得、オンライン辞書、翻訳、読み上げは通信する場合があります。任意のクラウドサービスには、その操作に必要な文章が送られます。Mac–iPhone 同期はローカルネットワークで資料を直接交換し、元のメディアと端末設定は各端末に残ります。
+読書素材、保存した文脈、ローカル辞書は端末に保存します。Webページや YouTube の取り込み、オンライン辞書、翻訳、読み上げを利用する際には通信が発生することがあります。ペアリングした Apple 端末はローカルネットワーク内で直接データを交換します。端末の設定、モデル、認証情報は各端末に保存します。
 
 ## プロジェクトを支援
 

@@ -11,9 +11,9 @@
   <a href="https://skylar-deepmind.github.io/LexiCue/#feature-languages"><img alt="Interface: English, Japanese, German, Chinese" src="https://img.shields.io/badge/interface-EN%20%7C%20JA%20%7C%20DE%20%7C%20ZH-526177?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/download/"><strong>Download free</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/experience/">Open the workspace</a> · <a href="DISTRIBUTION.md">Installation guide</a></p>
+<p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/download/"><strong>Download free</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/experience/">Online experience</a> · <a href="DISTRIBUTION.md">Installation guide</a></p>
 
-[![Bring your English materials](sites/public/media/current/en/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/)
+[![Bring your English materials](sites/public/media/readme/en/materials-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/)
 
 ## Learn English from your own materials
 
@@ -21,47 +21,46 @@ Bring English articles, books or subtitles. Understand a word or passage when yo
 
 > The macOS v0.4.7 release includes the new reading workspace. iOS testing is distributed through TestFlight.
 
-## A simple learning loop
-
-1. **Import** — Choose English material you want to read.
-2. **Understand** — Look up or translate only when needed.
-3. **Save with context** — Keep the sentence, meaning and your note.
-4. **Recall on re-encounter** — Reconnect today’s reading with earlier encounters.
-
 ## See the workflow
 
-### Read and understand
+Screenshots show the current development build with sample materials in desktop and mobile browser viewports. [7a0fdc79](https://github.com/skylar-deepmind/LexiCue/commit/7a0fdc79658537c978a0c5510e56b5f04c20e96b)
 
-[![Read and understand](sites/public/media/current/en/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/reading/)
+### Import and preview
 
-Select a word for dictionary lookup, or select a passage for its meaning. Read the definition beside the original text. Includes the offline Everyday & General Wiktionary pack (60.69 MB of dictionary data). Manage optional Extended Reading and Specialist Reference packs in Settings.
+[![Import and preview](sites/public/media/readme/en/import-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/files/)
 
-### Save with context
+Import PDF, DOCX, EPUB, Markdown, TXT, SRT and VTT, or bring several materials in a ZIP. Paste English text or import a webpage or YouTube link, then review the extracted preview before saving.
 
-[![Save with context](sites/public/media/current/en/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/vocabulary/)
+### A word card next to the text
 
-Save words or passages with their original sentence, its translation and the available dictionary reference. Add your own explanation or note; a dictionary reference does not confirm the meaning in this sentence.
+[![A word card next to the text](sites/public/media/readme/en/lookup-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/reading/)
 
-### Recall on re-encounter
+Tap a word to open its card beside the text, with pronunciation next to the headword and all meanings grouped by part of speech. Related phrases sit under their meanings. On a phone, the selected word stays visible above the card. An offline Wiktionary pack is included, and optional packs are available in Settings.
 
-[![Recall on re-encounter](sites/public/media/current/en/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/review/)
+[See the word card on mobile](sites/public/media/readme/en/lookup-mobile.webp)
 
-Previously saved expressions are highlighted in later reading. Open the earlier sentences and notes, then return to their sources.
+### Saved sentences and sources
 
-> README screenshots use sample data. The online workspace reuses the current desktop and mobile views with temporary demo data. Real device pairing and native update services are not connected; files, clipboard and speech use browser capabilities and applicable permissions.
+[![Saved sentences and sources](sites/public/media/readme/en/saved-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/vocabulary/)
+
+Open a saved expression in the two-column archive to see the original sentence, available translation and source. Add a personal explanation or note, and jump back to the article from its source.
+
+### The same word in a new article
+
+[![The same word in a new article](sites/public/media/readme/en/recall-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/guide/review/)
+
+In A Call Before Dinner, tap time in “She made time to call her sister” and open your saved examples. The earlier sentence “I finally made time for a walk by the sea” is there with its source.
+
+> The online experience supports reading, lookups and saving with sample data. Pairing devices and generating new translations are available in the installed app.
 
 ## Features
 
-- **[Bring your English materials](https://skylar-deepmind.github.io/LexiCue/guide/files/)** — Import PDF, DOCX, EPUB, Markdown, TXT, SRT or VTT. Paste English text, a webpage link or a YouTube link, then check the extracted content before importing.
-- **[Look up words as you read](https://skylar-deepmind.github.io/LexiCue/guide/reading/)** — Select a word for dictionary lookup, or select a passage for its meaning. Read the definition beside the original text. Includes the offline Everyday & General Wiktionary pack (60.69 MB of dictionary data). Manage optional Extended Reading and Specialist Reference packs in Settings.
-- **[Understand a passage when you need it](https://skylar-deepmind.github.io/LexiCue/guide/reading/)** — Show or hide Chinese translations and enter listening mode. Source playback is used when available; speech and missing translations need their online services.
-- **[Save the meaning and its context](https://skylar-deepmind.github.io/LexiCue/guide/vocabulary/)** — Save words or passages with their original sentence, its translation and the available dictionary reference. Add your own explanation or note; a dictionary reference does not confirm the meaning in this sentence.
-- **[Recall it when you meet it again](https://skylar-deepmind.github.io/LexiCue/guide/review/)** — Previously saved expressions are highlighted in later reading. Open the earlier sentences and notes, then return to their sources.
+- **[Understand a passage when you need it](https://skylar-deepmind.github.io/LexiCue/guide/reading/)** — Show Chinese translations when needed. Listen sentence by sentence with the current line highlighted, and pause, resume or change speed. Play the original audio when the material includes it.
 - **[Pick up where you left off](https://skylar-deepmind.github.io/LexiCue/guide/insights/)** — Reopen a material at its reading position. After visiting Settings or a saved source, return with your search, page, expanded contexts and lookup state restored.
 - **[Keep your reading desk in order](https://skylar-deepmind.github.io/LexiCue/guide/files/)** — Keep a few active materials on the desk. Search, filter by tag, sort and page through the full library. Saved expressions and their contexts are paged separately; deleting a material keeps saved sentences, meanings and notes.
 - **[Four interface languages, five themes](https://skylar-deepmind.github.io/LexiCue/guide/settings/)** — Learn English with an English, Chinese, Japanese or German interface. Choose ocean, sage, amber, twilight or midnight, and adjust text size in the reader.
-- **[Keep control of your data](https://skylar-deepmind.github.io/LexiCue/guide/faq/)** — Materials and saved contexts live locally. Export or restore a backup in Settings; older learning records remain available in History.
-- **[Continue between Mac and iPhone](https://skylar-deepmind.github.io/LexiCue/guide/settings/)** — Pair one Mac and one iPhone in Settings → Device sync. Scan the temporary QR code and compare the code on both devices. Reachable paired apps exchange materials, saved contexts, notes, tags and reading positions on the local network.
+- **[Keep control of your data](https://skylar-deepmind.github.io/LexiCue/guide/faq/)** — Export or restore a local backup in Settings. Current builds can include saved attachments in a full backup. Older learning records remain available in History.
+- **[Continue between Mac and iPhone](https://skylar-deepmind.github.io/LexiCue/guide/settings/)** — Pair a Mac and iPhone in Settings → Device sync by scanning the temporary QR code and comparing the verification code. Paired apps on the same local network exchange materials, saved contexts, notes, tags and reading positions. Current source builds also transfer covers, retained import originals and original audio.
 
 ## Download & install
 
@@ -74,7 +73,7 @@ Check the release notes and platform installation guide before installing. No pu
 
 ## Privacy & optional connections
 
-Materials, saved contexts and local dictionary data stay on your device. Webpage and YouTube imports, online dictionaries, translation and speech may make network requests. Optional cloud services receive the text needed for that action. Mac–iPhone sync transfers learning records directly over the local network; original media and device preferences stay on each device.
+Your reading library, saved contexts and local dictionaries live on your devices. Explicitly requested web and YouTube imports, online dictionaries, translation and speech can make network requests. Paired Apple devices exchange library data directly over the local network. Device settings, models and credentials are stored separately on each device.
 
 ## Support the project
 

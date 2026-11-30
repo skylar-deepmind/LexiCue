@@ -1,0 +1,126 @@
+{
+  "source": "7a0fdc79658537c978a0c5510e56b5f04c20e96b",
+  "scope": "Current app components in the browser workspace, using original sample material and glossary.",
+  "images": [
+    {
+      "path": "en/materials-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "en/import-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "en/lookup-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "en/saved-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "en/recall-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "en/lookup-mobile.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "path": "zh/materials-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "zh/import-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "zh/lookup-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "zh/saved-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "zh/recall-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "zh/lookup-mobile.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "path": "ja/materials-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "ja/import-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "ja/lookup-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "ja/saved-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "ja/recall-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "ja/lookup-mobile.webp",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "path": "de/materials-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "de/import-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "de/lookup-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "de/saved-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "de/recall-desktop.webp",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "path": "de/lookup-mobile.webp",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}

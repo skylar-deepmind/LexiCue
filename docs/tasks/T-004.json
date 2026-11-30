@@ -1,0 +1,9 @@
+{
+  "baseline": "7a0fdc796585",
+  "updated": "2026-11-30",
+  "title": "四语 README 同步当前产品界面",
+  "status": "review",
+  "summary": "更新简中、英、日、德的导入、词卡、收藏、重遇和平台说明，统一引用 24 张当前界面截图",
+  "verification": "从 main 7a0fdc79 构建后在桌面与手机浏览器视口验收，四语截图来源、链接及网站构建检查通过",
+  "next": "取得合入批准后核验 GitHub README 上的文案和图片"
+}

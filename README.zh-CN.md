@@ -11,9 +11,9 @@
   <a href="https://skylar-deepmind.github.io/LexiCue/zh/#feature-languages"><img alt="Interface: English, Japanese, German, Chinese" src="https://img.shields.io/badge/interface-EN%20%7C%20JA%20%7C%20DE%20%7C%20ZH-526177?style=flat-square"></a>
 </p>
 
-<p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/zh/download/"><strong>免费下载</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/zh/experience/">打开工作区</a> · <a href="DISTRIBUTION.md">安装指南</a></p>
+<p align="center"><a href="https://skylar-deepmind.github.io/LexiCue/zh/download/"><strong>免费下载</strong></a> · <a href="https://skylar-deepmind.github.io/LexiCue/zh/experience/">在线体验</a> · <a href="DISTRIBUTION.md">安装指南</a></p>
 
-[![带来自己的英文材料](sites/public/media/current/zh/materials-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/)
+[![带来自己的英文材料](sites/public/media/readme/zh/materials-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/)
 
 ## 用自己的材料读英语
 
@@ -21,47 +21,46 @@
 
 > macOS v0.4.7 包含新版阅读工作区。iOS 测试版通过 TestFlight 分发。
 
-## 简单的学习闭环
-
-1. **导入材料** — 带来自己想读的英文内容。
-2. **按需理解** — 需要时查词、看译文或听读。
-3. **保存语境** — 留下原句、释义和自己的注释。
-4. **重遇回顾** — 让今天的阅读唤起过去的相遇。
-
 ## 看看实际学习流程
 
-### 阅读与理解
+截图来自当前开发版，使用样例材料和桌面、手机浏览器视口。 [7a0fdc79](https://github.com/skylar-deepmind/LexiCue/commit/7a0fdc79658537c978a0c5510e56b5f04c20e96b)
 
-[![阅读与理解](sites/public/media/current/zh/lookup-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/reading/)
+### 导入并预览材料
 
-点选单词查词，或选择一段表达查看含义；释义与原文同时可见。 内置离线 Wiktionary「日常通识」包，词典数据约 60.69 MB；可在设置中管理「进阶阅读」和「专业参考」扩展包。
+[![导入并预览材料](sites/public/media/readme/zh/import-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/files/)
 
-### 保存语境
+支持 PDF、DOCX、EPUB、Markdown、TXT、SRT、VTT，也可用 ZIP 批量导入材料。粘贴英文正文，或导入网页、YouTube 链接，预览提取内容后再保存。
 
-[![保存语境](sites/public/media/current/zh/saved-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/vocabulary/)
+### 在原文旁查词
 
-保存单词或一段表达，同时保留原句、句子译文与可用的词典参考。可填写自己的解释或注释；词典参考不等于确认本句含义。
+[![在原文旁查词](sites/public/media/readme/zh/lookup-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/reading/)
 
-### 重遇回顾
+点词即查，发音按钮紧挨词头，释义按词性分组，常见搭配列在对应释义下。手机弹出词卡时，选中的词仍留在浮窗上方。内置离线 Wiktionary「日常通识」包，设置里可管理扩展包。
 
-[![重遇回顾](sites/public/media/current/zh/recall-ocean-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/review/)
+[查看手机版词卡](sites/public/media/readme/zh/lookup-mobile.webp)
 
-收藏过的表达会在后续阅读中高亮。打开过去的原句和注释，随时返回当时的材料。
+### 查看收藏的例句和出处
 
-> README 截图使用样例数据。在线工作区复用当前桌面与手机版界面，使用临时演示数据。不连接真实设备配对与原生更新服务；文件、剪贴板和朗读使用浏览器能力及相应授权。
+[![查看收藏的例句和出处](sites/public/media/readme/zh/saved-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/vocabulary/)
+
+在双栏收藏中选择一个词条，即可查看原句、已有译文和出处。可以补上自己的解释或笔记，点出处回到原文。
+
+### 在另一篇文章里再次遇见
+
+[![在另一篇文章里再次遇见](sites/public/media/readme/zh/recall-desktop.webp)](https://skylar-deepmind.github.io/LexiCue/zh/guide/review/)
+
+在《A Call Before Dinner》读到 “She made time to call her sister” 时，点 time 打开已保存的例句，就能看到上次在《A Walk by the Sea》收藏的 “I finally made time for a walk by the sea”。
+
+> 在线体验可用样例阅读、查词与收藏。设备配对和生成新译文在安装版中使用。
 
 ## 特色功能
 
-- **[带来自己的英文材料](https://skylar-deepmind.github.io/LexiCue/zh/guide/files/)** — 支持 PDF、DOCX、EPUB、Markdown、TXT、SRT、VTT，也可粘贴英文正文、网页链接或 YouTube 链接，检查提取的内容后导入。
-- **[读到不懂的词，随手查](https://skylar-deepmind.github.io/LexiCue/zh/guide/reading/)** — 点选单词查词，或选择一段表达查看含义；释义与原文同时可见。 内置离线 Wiktionary「日常通识」包，词典数据约 60.69 MB；可在设置中管理「进阶阅读」和「专业参考」扩展包。
-- **[需要时再翻译与听读](https://skylar-deepmind.github.io/LexiCue/zh/guide/reading/)** — 按需显示或隐藏中文译文，进入听读模式；有来源音频时可播放来源。朗读和翻译需相应服务可用。
-- **[把理解连同语境一起保存](https://skylar-deepmind.github.io/LexiCue/zh/guide/vocabulary/)** — 保存单词或一段表达，同时保留原句、句子译文与可用的词典参考。可填写自己的解释或注释；词典参考不等于确认本句含义。
-- **[下次遇见，想起上一次](https://skylar-deepmind.github.io/LexiCue/zh/guide/review/)** — 收藏过的表达会在后续阅读中高亮。打开过去的原句和注释，随时返回当时的材料。
+- **[需要时再翻译与听读](https://skylar-deepmind.github.io/LexiCue/zh/guide/reading/)** — 按需显示中文译文。逐句听读时高亮正在播放的句子，可暂停、继续或调速。材料带有原音频时，可以播放原声。
 - **[从上次读到的地方继续](https://skylar-deepmind.github.io/LexiCue/zh/guide/insights/)** — 再次打开材料时接着读。从设置或收藏来源返回时，保留搜索、页码、滚动位置、展开例句和查词状态。
 - **[整理自己的阅读桌面](https://skylar-deepmind.github.io/LexiCue/zh/guide/files/)** — 桌面只摆正在读的材料；完整材料库支持搜索、标签、排序和分页。已保存词条及例句分别分页。删除材料仍保留已保存的原句、释义和笔记。
 - **[四种界面语言，五种主题](https://skylar-deepmind.github.io/LexiCue/zh/guide/settings/)** — 学习目标为英语；界面可选中文、英语、日语、德语，支持海湾蓝、鼠尾草绿、琥珀暖光、暮光紫、深夜墨色五种主题，阅读中可调字号。
-- **[学习资料留在自己手里](https://skylar-deepmind.github.io/LexiCue/zh/guide/faq/)** — 材料与语境收藏保存在本地，可在设置中导出与恢复备份；旧学习记录保留在“历史记录”中。
-- **[在 Mac 与 iPhone 之间接续](https://skylar-deepmind.github.io/LexiCue/zh/guide/settings/)** — 在“设置 → 设备同步”中配对一台 Mac 和一台 iPhone：扫描临时二维码，在两端核对验证码。连接可达时，材料、语境收藏、注释、标签和阅读位置通过局域网交换。
+- **[学习资料留在自己手里](https://skylar-deepmind.github.io/LexiCue/zh/guide/faq/)** — 在设置里导出或恢复本地备份。当前开发版的完整备份可包含已保存的附件，旧学习记录可在「历史记录」中查看。
+- **[在 Mac 与 iPhone 之间接续](https://skylar-deepmind.github.io/LexiCue/zh/guide/settings/)** — 在「设置 → 设备同步」中扫码配对 Mac 和 iPhone，再在两端核对验证码。配对后可通过局域网交换材料、语境收藏、注释、标签和阅读位置。当前开发版也能传输封面、已保留的导入原件和原音频。
 
 ## 下载与安装
 
@@ -74,7 +73,7 @@ macOS v0.4.7 提供 Apple Silicon 和 Intel 的公证 DMG。Windows 与 Android 
 
 ## 隐私与可选联网
 
-材料、语境收藏与本地词典数据保存在设备上。网页与 YouTube 导入、在线词典、翻译和朗读可能发起联网请求；可选云服务会接收本次操作所需的文本。Mac–iPhone 同步通过局域网直接交换学习资料，媒体原件与设备偏好各自留机。
+阅读材料、语境收藏与本地词典保存在设备上。主动使用网页或 YouTube 导入、在线词典、翻译和朗读时，可能发起网络请求。配对的 Apple 设备通过局域网直接交换资料。设备设置、模型和凭据各自保存在本机。
 
 ## 支持项目
 
