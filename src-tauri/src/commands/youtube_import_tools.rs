@@ -18,6 +18,18 @@ pub(super) struct Tools {
 }
 
 impl Tool {
+    #[cfg(windows)]
+    fn paths(name: &str) -> impl Iterator<Item = PathBuf> {
+        let paths = std::env::var_os("PATH").unwrap_or_default();
+        let executable = format!("{name}.exe");
+        std::env::split_paths(&paths)
+            .filter(|path| path.is_absolute())
+            .map(|path| path.join(&executable))
+            .collect::<Vec<_>>()
+            .into_iter()
+    }
+
+    #[cfg(target_os = "macos")]
     fn paths(name: &str) -> impl Iterator<Item = PathBuf> + '_ {
         let home = std::env::var_os("HOME").map(PathBuf::from);
         let user_paths = home
@@ -116,8 +128,9 @@ impl Tools {
         let mut runtime = std::ffi::OsString::from(self.runtime);
         runtime.push(":");
         runtime.push(&self.js.path);
+        #[cfg(target_os = "macos")]
+        command.env("PATH", "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin");
         command
-            .env("PATH", "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
             .current_dir(directory)
             .args([
                 "--ignore-config",
@@ -144,7 +157,7 @@ impl Tools {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 impl Tools {
     pub(super) fn fixture(path: PathBuf, ffprobe: Result<PathBuf, Failure>) -> Self {
         let tool = |path| Tool { path };

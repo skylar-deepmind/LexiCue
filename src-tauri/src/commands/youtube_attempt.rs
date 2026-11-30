@@ -162,14 +162,63 @@ impl Drop for Attempt<'_> {
 
 // yt-dlp can start a JS runtime or ffmpeg. End the entire process group when
 // the deadline, an early 429, or import cancellation drops the attempt.
+#[cfg(unix)]
 struct ProcessGroup(Option<i32>);
 
+#[cfg(unix)]
 impl Drop for ProcessGroup {
     fn drop(&mut self) {
         if let Some(pid) = self.0 {
             // The child was created as a group leader, so -pid targets only its group.
             unsafe { libc::kill(-pid, libc::SIGKILL) };
         }
+    }
+}
+
+#[cfg(windows)]
+mod windows_job {
+    use super::Failure;
+    use std::{
+        mem,
+        os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle},
+        ptr,
+    };
+    use tokio::process::Child;
+    use windows_sys::Win32::System::JobObjects::{
+        AssignProcessToJobObject, CreateJobObjectW, JobObjectExtendedLimitInformation,
+        SetInformationJobObject, JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
+        JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+    };
+
+    pub(super) fn create() -> Result<OwnedHandle, Failure> {
+        // No name or security attributes. The child must not inherit the handle.
+        let handle = unsafe { CreateJobObjectW(ptr::null(), ptr::null()) };
+        if handle.is_null() {
+            return Err(Failure::ToolFailed);
+        }
+        let job = unsafe { OwnedHandle::from_raw_handle(handle) };
+        let mut limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        let configured = unsafe {
+            SetInformationJobObject(
+                job.as_raw_handle(),
+                JobObjectExtendedLimitInformation,
+                ptr::from_ref(&limits).cast(),
+                mem::size_of_val(&limits) as u32,
+            )
+        };
+        if configured == 0 {
+            return Err(Failure::ToolFailed);
+        }
+        Ok(job)
+    }
+
+    pub(super) fn attach(job: &OwnedHandle, child: &Child) -> Result<(), Failure> {
+        let process = child.raw_handle().ok_or(Failure::ToolFailed)?;
+        if unsafe { AssignProcessToJobObject(job.as_raw_handle(), process) } == 0 {
+            return Err(Failure::ToolFailed);
+        }
+        Ok(())
     }
 }
 
@@ -183,14 +232,22 @@ pub(super) async fn run_tool(
     stdout_limit: usize,
     progress: impl Fn(&str),
 ) -> Result<ToolOutput, Failure> {
+    #[cfg(unix)]
+    command.process_group(0);
+    #[cfg(windows)]
+    let job = windows_job::create()?;
+    #[cfg(windows)]
+    command.creation_flags(windows_sys::Win32::System::Threading::CREATE_NO_WINDOW);
     let mut child = command
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .kill_on_drop(true)
-        .process_group(0)
         .spawn()
         .map_err(|_| Failure::ToolMissing)?;
+    #[cfg(windows)]
+    windows_job::attach(&job, &child)?;
+    #[cfg(unix)]
     let mut group = ProcessGroup(child.id().map(|pid| pid as i32));
     let stdout = child.stdout.take().ok_or(Failure::ToolFailed)?;
     let stderr = child.stderr.take().ok_or(Failure::ToolFailed)?;
@@ -229,7 +286,10 @@ pub(super) async fn run_tool(
     };
     let (issue, stdout) = tokio::try_join!(read_stderr, read_stdout)?;
     let status = child.wait().await.map_err(|_| Failure::ToolFailed)?;
-    group.0 = None;
+    #[cfg(unix)]
+    {
+        group.0 = None;
+    }
     if !status.success() {
         return Err(issue.unwrap_or(Failure::ToolFailed));
     }

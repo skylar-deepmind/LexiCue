@@ -1525,7 +1525,7 @@
       "importMore": "続けて取り込む",
       "translationProgress": "{{done}} / {{total}} 文を翻訳済み",
       "linkTitle": "クリップボードからリンクを読み込む",
-      "youtubeToolsRequired": "YouTube の取り込みには、この Mac に対応バージョンの yt-dlp、FFmpeg、および Deno または Node が必要です。",
+      "youtubeToolsRequired": "YouTube の取り込みには、対応バージョンの yt-dlp、FFmpeg、および Deno または Node が必要です。",
       "clipboardEmpty": "クリップボードは空です。リンクをコピーしてやり直してください。",
       "clipboardFailed": "クリップボードを読み取れません。アクセスを許可してやり直してください。",
       "invalidLink": "ウェブページか YouTube 動画の完全なリンクをコピーしてください。",

@@ -713,7 +713,7 @@ pub(super) fn take_attachment(
     Ok(Some((stage, attachment)))
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 #[path = "youtube_import/tests.rs"]
 mod recovery_tests;
 

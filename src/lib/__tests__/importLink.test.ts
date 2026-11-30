@@ -2,9 +2,25 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('@tauri-apps/api/core', () => ({ isTauri: () => true }));
 vi.mock('@tauri-apps/plugin-clipboard-manager', () => ({ readText: vi.fn() }));
 import { readText } from '@tauri-apps/plugin-clipboard-manager';
-import { classifyImportLink, inspectImportLink, readImportClipboard } from '../importLink';
+import { classifyImportLink, inspectImportLink, readImportClipboard, supportsLinkImport, supportsYouTubeLinkImport } from '../importLink';
 
 describe('clipboard import boundary', () => {
+  it.each([
+    ['Windows NT 10.0', 0, true, true],
+    ['Linux; Android 16', 5, true, false],
+    ['Macintosh; Intel Mac OS X', 0, true, true],
+    ['Macintosh; Intel Mac OS X', 5, false, false],
+    ['iPhone; CPU iPhone OS', 5, false, false],
+    ['X11; Linux x86_64', 0, false, false],
+  ])('selects available link import paths for %s with %i touch points', (userAgent, maxTouchPoints, webpage, youtube) => {
+    vi.stubGlobal('navigator', { userAgent, maxTouchPoints });
+    try {
+      expect(supportsLinkImport()).toBe(webpage);
+      expect(supportsYouTubeLinkImport()).toBe(youtube);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it('routes explicit webpage and YouTube links separately and does not submit pasted prose', () => {
     expect(classifyImportLink(' https://example.org/article#section ')).toEqual({ kind: 'webpage', url: 'https://example.org/article#section' });
     expect(classifyImportLink('www.youtube.com/watch?v=abcdefghijk')).toEqual({ kind: 'youtube', url: 'https://www.youtube.com/watch?v=abcdefghijk' });

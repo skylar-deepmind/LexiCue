@@ -1,7 +1,7 @@
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { useEffect, useState } from 'react';
 import { allocatedCover } from '../lib/materialCover';
-import { supportsMacLinkImport } from '../lib/importLink';
+import { supportsYouTubeLinkImport } from '../lib/importLink';
 
 const covers = new Map<string, string>();
 const pending = new Map<string, Promise<string | null>>();
@@ -13,7 +13,7 @@ function loadCover(videoId: string): Promise<string | null> {
   const existing = pending.get(videoId);
   if (existing) return existing;
   const request = invoke<string | null>('material_youtube_artwork', { videoId })
-    .then(image => image ?? (supportsMacLinkImport() ? invoke<string>('youtube_cover', { videoId }) : null))
+    .then(image => image ?? (supportsYouTubeLinkImport() ? invoke<string>('youtube_cover', { videoId }) : null))
     .then(image => {
       if (image) {
         if (covers.size >= 24) covers.delete(covers.keys().next().value!);

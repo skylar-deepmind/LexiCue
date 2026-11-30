@@ -12,6 +12,7 @@
 | [T-002 新版官网与在线体验上线](tasks/T-002-site-preview.md) | 已完成 | 2026-11-30 | PR #43 合入 e04ec770。Pages 成功部署，线上 9 份响应与工件一致，首页、下载、在线体验和指南均已复测 [证据](https://github.com/skylar-deepmind/LexiCue/actions/runs/46329185596) | 后续官网更新沿用 sites 构建和公开网址验收 |
 | [T-003 仓库项目记忆与文档整理](tasks/T-003.json) | 已完成 | 2026-11-30 | PR #41 合入 213ad1f0。主分支 Project memory 检查通过，干净检出验证 42 份文档链接和任务更新 [证据](https://github.com/skylar-deepmind/LexiCue/actions/runs/46281463136) | 后续任务沿用项目记忆记录流程 |
 | [T-004 四语 README 同步当前产品界面](tasks/T-004.json) | 已完成 | 2026-11-30 | PR #46 合入 93e26b83。GitHub main 的四份 README 和 24 张截图均与合入文件逐字节一致，项目记忆检查通过 [证据](https://github.com/skylar-deepmind/LexiCue/pull/46) | 后续版本按截图来源提交和各平台公开版本核对 README |
+| [T-005 Windows 与 Android 最新版适配](tasks/T-005-windows-android-link-import.md) | 进行中 | 2026-11-30 | 正在验证双端入口、原生导入和同一提交的安装包。 | 构建候选安装包并在隔离环境复测。 |
 
 <!-- END PROJECT TASKS -->
 

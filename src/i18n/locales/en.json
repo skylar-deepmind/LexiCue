@@ -1543,7 +1543,7 @@
       "importMore": "Import more",
       "translationProgress": "Translated {{done}} / {{total}} sentences",
       "linkTitle": "Import link from clipboard",
-      "youtubeToolsRequired": "YouTube import needs compatible versions of yt-dlp, FFmpeg and Deno or Node on this Mac.",
+      "youtubeToolsRequired": "YouTube import needs compatible versions of yt-dlp, FFmpeg and Deno or Node on this computer.",
       "clipboardEmpty": "The clipboard is empty. Copy a link and try again.",
       "clipboardFailed": "Could not read the clipboard. Allow clipboard access and try again.",
       "invalidLink": "Copy a complete webpage or YouTube video link.",
