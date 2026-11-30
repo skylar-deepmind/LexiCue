@@ -28,6 +28,7 @@ case " $* " in
   *' --dump-single-json '*)
     record metadata
     tracks='"subtitles":{"en":[{"ext":"vtt"}]},"automatic_captions":{"en-orig":[{"ext":"vtt"}]}'
+    [ SCENARIO = without_ffmpeg ] && tracks='"subtitles":{"en":[{"ext":"srt"}]}'
     [ SCENARIO = no_subtitles ] && tracks='"subtitles":{}'
     case SCENARIO in
       json3_*) tracks='"automatic_captions":{"en-orig":[{"ext":"vtt"},{"ext":"json3"}]}';;
@@ -166,6 +167,22 @@ esac
         let trace = Trace::new(Instant::now() + limit);
         fetch(VIDEO, &self.stage, &trace, &self.tools, progress, cover).await
     }
+}
+
+#[tokio::test]
+async fn direct_subrip_keeps_captions_available_when_ffmpeg_cannot_start() {
+    let mut fixture = Fixture::new("without_ffmpeg");
+    fixture.tools.ffmpeg = Err(Failure::Timeout);
+    let result = fixture
+        .fetch(Duration::from_secs(10), |_| {}, async {
+            Ok("cover".into())
+        })
+        .await
+        .unwrap();
+    assert_eq!(result.source.subtitle_kind, "manual");
+    assert_eq!(result.source.cues[0].text, "We saw the harbor.");
+    assert!(result.source.audio.is_none());
+    assert_eq!(fixture.requests(), ["metadata", "caption-en"]);
 }
 
 #[tokio::test]
@@ -493,7 +510,7 @@ async fn real_downloader_recovers_after_one_http_503_with_exact_audio_bytes() {
         }
         paths
     });
-    fixture.tools.ffmpeg.path = ffmpeg.into();
+    fixture.tools.ffmpeg.as_mut().unwrap().path = ffmpeg.into();
     fixture.tools.ffprobe.as_mut().unwrap().path = "/opt/homebrew/bin/ffprobe".into();
     let result = fixture
         .fetch(Duration::from_secs(15), |_| {}, async {

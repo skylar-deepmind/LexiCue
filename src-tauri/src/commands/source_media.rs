@@ -62,7 +62,11 @@ pub struct YoutubeSource {
     pub audio: Option<AudioTrack>,
 }
 impl YoutubeSource {
-    #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
+    #[cfg(any(
+        windows,
+        target_os = "android",
+        all(target_os = "macos", not(feature = "apple-store"))
+    ))]
     pub(super) fn from_imported_captions(
         video: &str,
         title: String,

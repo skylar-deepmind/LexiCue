@@ -17,7 +17,7 @@ pub(super) struct Tool {
 
 pub(super) struct Tools {
     pub(super) ytdlp: Tool,
-    pub(super) ffmpeg: Tool,
+    pub(super) ffmpeg: Result<Tool, Failure>,
     pub(super) ffprobe: Result<Tool, Failure>,
     runtime: &'static str,
     js: Tool,
@@ -120,9 +120,11 @@ impl Tools {
             }
         );
         let (runtime, js) = js?;
+        #[cfg(target_os = "macos")]
+        let ffmpeg = Ok(ffmpeg?);
         Ok(Self {
             ytdlp: ytdlp?,
-            ffmpeg: ffmpeg?,
+            ffmpeg,
             ffprobe,
             runtime,
             js,
@@ -169,7 +171,7 @@ impl Tools {
         let tool = |path| Tool { path };
         Self {
             ytdlp: tool(path.clone()),
-            ffmpeg: tool(path.clone()),
+            ffmpeg: Ok(tool(path.clone())),
             ffprobe: ffprobe.map(tool),
             runtime: "deno",
             js: tool(path),

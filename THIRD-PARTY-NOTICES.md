@@ -97,3 +97,12 @@ license files in the generated `pdfjs/` assets.
 Optional online dictionary excerpts from Wiktionary via FreeDictionaryAPI.com
 retain CC BY-SA 4.0 attribution, the original entry link and adaptation notice.
 See the online dictionary attribution in [README.md](README.md#online-dictionary-content-attribution).
+
+## Android YouTube captions
+
+- [Chaquopy](https://github.com/chaquo/chaquopy) 17.2.0 embeds CPython 3.12 (MIT and Python Software Foundation license).
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) 2026.11.23 uses the upstream Python wheel (Unlicense). [yt-dlp-ejs](https://github.com/yt-dlp/ejs) 0.8.0 supplies the local JavaScript components (Unlicense, MIT, and ISC).
+- [QuickJS-NG](https://github.com/quickjs-ng/quickjs) 0.18.0 supplies the ARM64 executable (MIT). Its license and the notices for statically linked [musl](https://musl.libc.org/) 1.2.6 are bundled in `assets/youtube-captions`.
+
+The Python runtime and package distributions retain their own notices.
+LexiCue uses these components for requested public English subtitles on Android.

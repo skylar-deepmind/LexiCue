@@ -20,6 +20,8 @@ pub mod tags;
 pub mod updater;
 pub mod words;
 pub mod youtube;
+#[cfg(target_os = "android")]
+pub mod youtube_android;
 #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
 mod youtube_attempt;
 #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]

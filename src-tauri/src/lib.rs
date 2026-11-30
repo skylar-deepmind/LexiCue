@@ -28,7 +28,10 @@ fn take_opened_documents(state: tauri::State<'_, OpenedDocuments>) -> Vec<String
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    #[cfg(target_os = "android")]
+    let builder = builder.plugin(commands::youtube_android::plugin());
+    builder
         .manage(OpenedDocuments::default())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
@@ -198,6 +201,8 @@ pub fn run() {
             commands::youtube_cover::youtube_cover,
             #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
             commands::youtube_import::fetch_import_youtube,
+            #[cfg(target_os = "android")]
+            commands::youtube_android::fetch_import_youtube,
             #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
             commands::youtube_import::discard_youtube_import_audio,
             commands::example::example_recall_contexts,

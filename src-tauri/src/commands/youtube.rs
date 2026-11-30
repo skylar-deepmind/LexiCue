@@ -7,6 +7,39 @@ pub(super) fn is_valid_video_id(id: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
+#[cfg(any(
+    windows,
+    target_os = "android",
+    all(target_os = "macos", not(feature = "apple-store"))
+))]
+pub(super) fn video_id(value: &str) -> Option<String> {
+    let url = reqwest::Url::parse(value).ok()?;
+    if !matches!(url.scheme(), "https" | "http")
+        || !url.username().is_empty()
+        || url.password().is_some()
+        || url.port().is_some()
+    {
+        return None;
+    }
+    let path = url.path().trim_end_matches('/');
+    let id = match url.host_str()? {
+        "youtu.be" | "www.youtu.be" => path.strip_prefix('/')?.to_owned(),
+        "youtube.com" | "www.youtube.com" | "m.youtube.com" | "music.youtube.com" => {
+            if path == "/watch" {
+                url.query_pairs()
+                    .find(|(name, _)| name == "v")?
+                    .1
+                    .into_owned()
+            } else {
+                let (kind, id) = path.strip_prefix('/')?.split_once('/')?;
+                matches!(kind, "shorts" | "embed" | "live").then(|| id.to_owned())?
+            }
+        }
+        _ => return None,
+    };
+    is_valid_video_id(&id).then_some(id)
+}
+
 pub(super) fn parse_ts(raw: &str) -> Option<i64> {
     let raw = raw.trim();
     let comma = raw.find(['.', ','])?;

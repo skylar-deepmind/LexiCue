@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('@tauri-apps/api/core', () => ({ isTauri: () => true }));
 vi.mock('@tauri-apps/plugin-clipboard-manager', () => ({ readText: vi.fn() }));
 import { readText } from '@tauri-apps/plugin-clipboard-manager';
-import { classifyImportLink, inspectImportLink, readImportClipboard, supportsLinkImport, supportsYouTubeLinkImport } from '../importLink';
+import { classifyImportLink, inspectImportLink, readImportClipboard, supportsLinkImport, supportsDesktopYouTubeImport } from '../importLink';
 
 describe('clipboard import boundary', () => {
   it.each([
@@ -12,11 +12,11 @@ describe('clipboard import boundary', () => {
     ['Macintosh; Intel Mac OS X', 5, false, false],
     ['iPhone; CPU iPhone OS', 5, false, false],
     ['X11; Linux x86_64', 0, false, false],
-  ])('selects available link import paths for %s with %i touch points', (userAgent, maxTouchPoints, webpage, youtube) => {
+  ])('selects available link import paths for %s with %i touch points', (userAgent, maxTouchPoints, links, desktopYouTube) => {
     vi.stubGlobal('navigator', { userAgent, maxTouchPoints });
     try {
-      expect(supportsLinkImport()).toBe(webpage);
-      expect(supportsYouTubeLinkImport()).toBe(youtube);
+      expect(supportsLinkImport()).toBe(links);
+      expect(supportsDesktopYouTubeImport()).toBe(desktopYouTube);
     } finally {
       vi.unstubAllGlobals();
     }

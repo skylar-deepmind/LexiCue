@@ -12,7 +12,7 @@
 | [T-002 新版官网与在线体验上线](tasks/T-002-site-preview.md) | 已完成 | 2026-11-30 | PR #43 合入 e04ec770。Pages 成功部署，线上 9 份响应与工件一致，首页、下载、在线体验和指南均已复测 [证据](https://github.com/skylar-deepmind/LexiCue/actions/runs/46329185596) | 后续官网更新沿用 sites 构建和公开网址验收 |
 | [T-003 仓库项目记忆与文档整理](tasks/T-003.json) | 已完成 | 2026-11-30 | PR #41 合入 213ad1f0。主分支 Project memory 检查通过，干净检出验证 42 份文档链接和任务更新 [证据](https://github.com/skylar-deepmind/LexiCue/actions/runs/46281463136) | 后续任务沿用项目记忆记录流程 |
 | [T-004 四语 README 同步当前产品界面](tasks/T-004.json) | 已完成 | 2026-11-30 | PR #46 合入 93e26b83。GitHub main 的四份 README 和 24 张截图均与合入文件逐字节一致，项目记忆检查通过 [证据](https://github.com/skylar-deepmind/LexiCue/pull/46) | 后续版本按截图来源提交和各平台公开版本核对 README |
-| [T-005 Windows 与 Android 最新版适配](tasks/T-005-windows-android-link-import.md) | 待合入 | 2026-11-30 | Windows x64 安装包、Android 签名 APK 与自动检查通过。Android 签名 APK 在模拟器复测公开网页导入和 YouTube 提示。Windows 工具已在虚拟机验证，完整应用的联网导入待验。 [证据](https://github.com/skylar-deepmind/LexiCue/pull/49) | 在交互式 Windows 复测网页与 YouTube，合入获批后核验 OnePlus 原位更新。 |
+| [T-005 Windows 与 Android 最新版适配](tasks/T-005-windows-android-link-import.md) | 进行中 | 2026-11-30 | 前端 651 项通过，原生 YouTube 回归 18 项通过。Android ARM64 隔离包已安装到 OnePlus，Windows 真实导入发现 FFmpeg 探测超时并加入字幕回退。 [证据](https://github.com/skylar-deepmind/LexiCue/pull/49) | 在 OnePlus 和 Parallels 的 Windows 11 复测完整字幕导入，再核对候选工件。 |
 
 <!-- END PROJECT TASKS -->
 

@@ -5,7 +5,7 @@ import i18n from '../i18n';
 import { prepareContent, prepareYouTube } from '../lib/contentImport';
 import type { YoutubeSource } from '../lib/sourceMedia';
 import { clipboardTitle } from '../lib/clipboardContent';
-import { classifyImportLink, readImportClipboard, supportsYouTubeLinkImport } from '../lib/importLink';
+import { classifyImportLink, readImportClipboard } from '../lib/importLink';
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
 import { materialPackageCover, readMaterialPackage } from '../lib/materialPackage';
@@ -203,7 +203,7 @@ function abandonPreparation() {
 
 function discardYouTubeAudio(items: ImportItem[]) {
     for (const item of items) {
-        if (item.kind === 'youtube') {
+        if (item.kind === 'youtube' && !/Android/i.test(navigator.userAgent)) {
             void invoke('discard_youtube_import_audio', { operationId: item.id }).catch(() => {});
         }
     }
@@ -348,10 +348,6 @@ export const useImportStore = create<{
             const link = classifyImportLink(value ?? '');
             if ('error' in link) {
                 useFeedbackStore.getState().show(i18n.t(`materials.importDialog.${link.error}`), 'error', undefined, undefined, 'top');
-                return;
-            }
-            if (link.kind === 'youtube' && !supportsYouTubeLinkImport()) {
-                useFeedbackStore.getState().show(i18n.t('materials.importDialog.videoLinkUnsupported'), 'error', undefined, undefined, 'top');
                 return;
             }
             await get().fromContent(link.kind, link.url);

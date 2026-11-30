@@ -7,12 +7,12 @@ import { inspectClipboardContent } from './clipboardContent';
 export type ImportLinkError = 'clipboardEmpty' | 'invalidLink' | 'unsupportedLink';
 export type ImportLink = { url: string; error?: undefined } | { url: string; error: ImportLinkError };
 
-export function supportsYouTubeLinkImport(): boolean {
+export function supportsDesktopYouTubeImport(): boolean {
   return isTauri() && !isAppleStoreBuild && !isMobilePlatform() && /Macintosh|Windows NT/i.test(navigator.userAgent);
 }
 
 export function supportsLinkImport(): boolean {
-  return supportsYouTubeLinkImport() || (isTauri() && /Android/i.test(navigator.userAgent));
+  return supportsDesktopYouTubeImport() || (isTauri() && /Android/i.test(navigator.userAgent));
 }
 
 export function classifyImportLink(value: string): { kind: 'webpage' | 'youtube'; url: string } | { error: string } {
