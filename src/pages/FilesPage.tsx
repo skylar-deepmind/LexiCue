@@ -23,7 +23,7 @@ import { useReadingDeskStore } from '../stores/readingDeskStore';
 import { useFileStore } from '../stores/fileStore';
 import { useImportStore } from '../stores/importStore';
 import { importLinkFrom, openImportFrom } from '../components/importFocus';
-import { supportsMacLinkImport } from '../lib/importLink';
+import { supportsLinkImport } from '../lib/importLink';
 import { matchesMaterial, readingPosition } from '../lib/readingDesk';
 import { materialCover } from '../lib/materialCover';
 import { visitState } from '../lib/pageNavigation';
@@ -181,7 +181,7 @@ function MaterialDesk() {
     {wallTag !== null ? <PosterWall key={wallTag} files={wallFiles} title={tagName} identity={wallTag} entrance={wallEntrance?.tag === wallTag ? wallEntrance : null} onBack={returnToTags} onOpen={(file, node) => open(file, node, 'wall')}/> : <>
       <header className="approved-home-header">
         <button className="approved-brand" aria-label={t(theme === 'midnight' ? 'approved.light' : 'approved.dark')} aria-pressed={theme === 'midnight'} onClick={() => setTheme(current => current === 'midnight' ? 'sage' : 'midnight')}><span className="approved-wordmark" aria-hidden="true"/></button>
-        <div>{supportsMacLinkImport() && <button type="button" className="approved-icon"
+        <div>{supportsLinkImport() && <button type="button" className="approved-icon"
           aria-label={t('materials.importDialog.linkTitle')} title={t('materials.importDialog.linkTitle')}
           aria-haspopup="dialog" aria-busy={readingLink} aria-disabled={picking || importing || readingLink}
           onClick={event => importLinkFrom(event.currentTarget)}><Link2 size={23} aria-hidden="true" /></button>}

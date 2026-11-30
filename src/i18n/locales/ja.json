@@ -1494,6 +1494,57 @@
       "web_unreadable": "This page could not be read. Open it, copy the article text and paste it here.",
       "content_alignment": "This mixed content could not be prepared reliably. The input is preserved; adjust it and paste again."
     },
+    "youtubeIssue": {
+      "installGuide": "インストール手順を見る",
+      "installMac": "「ターミナル」を開き、下のコマンドを貼り付けて実行してください。",
+      "installWindows": "PowerShell を開き、下のコマンドを一つずつ実行してください。",
+      "helpMac": "Homebrew がない場合",
+      "helpWindows": "WinGet が見つからない場合",
+      "copyLabel": "コマンドをコピー",
+      "copyCommand": "コマンド {{command}} をコピー",
+      "copied": "コマンドをコピーしました",
+      "copyFailed": "コピーできませんでした。コマンドを選択して手動でコピーしてください。",
+      "helpFailed": "インストールガイドを開けませんでした。",
+      "runtimeWindows": "Node.js 22 以降があれば、Deno は省略できます。",
+      "finishMac": "実行が終わったら「設定後に再試行」を選んでください。",
+      "finishWindows": "実行が終わったら「設定後に再試行」を選んでください。ツールが見つからない場合は LexiCue を開き直し、動画リンクをもう一度コピーしてください。",
+      "changeLink": "別のリンクを使う",
+      "checkAgain": "設定後に再試行",
+      "setup": {
+        "title": "YouTube の取り込みには設定が必要です",
+        "body": "必要なツールをインストールまたは更新してください。"
+      },
+      "ffmpeg": {
+        "title": "FFmpeg が必要です",
+        "body": "このリンクの字幕を変換するには FFmpeg が必要です。"
+      },
+      "noSubtitles": {
+        "title": "利用できる英語字幕がありません",
+        "body": "英語字幕のある動画をお試しください。"
+      },
+      "connection": {
+        "title": "YouTube に接続できません",
+        "body": "ネットワーク接続を確認してください。"
+      },
+      "timeout": {
+        "title": "YouTube の取り込みがタイムアウトしました"
+      },
+      "rateLimit": {
+        "title": "YouTube へのリクエストが制限されています",
+        "body": "しばらくしてからお試しください。"
+      },
+      "tooLarge": {
+        "title": "字幕ファイルが大きすぎます",
+        "body": "短い動画をお試しください。"
+      },
+      "invalidLink": {
+        "title": "無効なリンクです",
+        "body": "YouTube 動画のリンクをすべてコピーしてください。"
+      },
+      "download": {
+        "title": "YouTube の字幕を取得できません"
+      }
+    },
     "importDialog": {
       "eyebrow": "次に読みたいものを",
       "title": "読みたい内容を取り込む",
@@ -1525,7 +1576,6 @@
       "importMore": "続けて取り込む",
       "translationProgress": "{{done}} / {{total}} 文を翻訳済み",
       "linkTitle": "クリップボードからリンクを読み込む",
-      "youtubeToolsRequired": "YouTube の取り込みには、この Mac に対応バージョンの yt-dlp、FFmpeg、および Deno または Node が必要です。",
       "clipboardEmpty": "クリップボードは空です。リンクをコピーしてやり直してください。",
       "clipboardFailed": "クリップボードを読み取れません。アクセスを許可してやり直してください。",
       "invalidLink": "ウェブページか YouTube 動画の完全なリンクをコピーしてください。",

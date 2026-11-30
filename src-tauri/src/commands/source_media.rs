@@ -62,7 +62,11 @@ pub struct YoutubeSource {
     pub audio: Option<AudioTrack>,
 }
 impl YoutubeSource {
-    #[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+    #[cfg(any(
+        windows,
+        target_os = "android",
+        all(target_os = "macos", not(feature = "apple-store"))
+    ))]
     pub(super) fn from_imported_captions(
         video: &str,
         title: String,
@@ -229,7 +233,7 @@ impl MediaRef {
         Ok(())
     }
 }
-#[cfg(any(test, all(target_os = "macos", not(feature = "apple-store"))))]
+#[cfg(any(test, windows, all(target_os = "macos", not(feature = "apple-store"))))]
 pub(super) fn english_audio(metadata: &serde_json::Value) -> Option<AudioTrack> {
     let formats = metadata["formats"].as_array()?;
     let audio: Vec<_> = formats
@@ -778,7 +782,7 @@ pub(super) struct LocalAttachment {
 }
 
 impl LocalAttachment {
-    #[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+    #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
     pub(super) fn youtube(
         source: &YoutubeSource,
         path: &Path,

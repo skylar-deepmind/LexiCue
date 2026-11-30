@@ -5,19 +5,37 @@ use std::{
 };
 use tokio::process::Command;
 
+// The first FFmpeg launch on Windows can take much longer than later probes.
+#[cfg(windows)]
+const PROBE_LIMIT: Duration = Duration::from_secs(45);
+#[cfg(target_os = "macos")]
+const PROBE_LIMIT: Duration = Duration::from_secs(4);
+
 pub(super) struct Tool {
     pub(super) path: PathBuf,
 }
 
 pub(super) struct Tools {
     pub(super) ytdlp: Tool,
-    pub(super) ffmpeg: Tool,
+    pub(super) ffmpeg: Result<Tool, Failure>,
     pub(super) ffprobe: Result<Tool, Failure>,
     runtime: &'static str,
     js: Tool,
 }
 
 impl Tool {
+    #[cfg(windows)]
+    fn paths(name: &str) -> impl Iterator<Item = PathBuf> {
+        let paths = std::env::var_os("PATH").unwrap_or_default();
+        let executable = format!("{name}.exe");
+        std::env::split_paths(&paths)
+            .filter(|path| path.is_absolute())
+            .map(|path| path.join(&executable))
+            .collect::<Vec<_>>()
+            .into_iter()
+    }
+
+    #[cfg(target_os = "macos")]
     fn paths(name: &str) -> impl Iterator<Item = PathBuf> + '_ {
         let home = std::env::var_os("HOME").map(PathBuf::from);
         let user_paths = home
@@ -48,7 +66,7 @@ impl Tool {
             "--version"
         };
         trace
-            .step(name, Duration::from_secs(4), false, || async {
+            .step(name, PROBE_LIMIT, false, || async {
                 let mut seen = std::collections::HashSet::new();
                 let mut failure = Failure::ToolMissing;
                 for path in
@@ -102,9 +120,11 @@ impl Tools {
             }
         );
         let (runtime, js) = js?;
+        #[cfg(target_os = "macos")]
+        let ffmpeg = Ok(ffmpeg?);
         Ok(Self {
             ytdlp: ytdlp?,
-            ffmpeg: ffmpeg?,
+            ffmpeg,
             ffprobe,
             runtime,
             js,
@@ -116,8 +136,9 @@ impl Tools {
         let mut runtime = std::ffi::OsString::from(self.runtime);
         runtime.push(":");
         runtime.push(&self.js.path);
+        #[cfg(target_os = "macos")]
+        command.env("PATH", "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin");
         command
-            .env("PATH", "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin")
             .current_dir(directory)
             .args([
                 "--ignore-config",
@@ -144,13 +165,13 @@ impl Tools {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 impl Tools {
     pub(super) fn fixture(path: PathBuf, ffprobe: Result<PathBuf, Failure>) -> Self {
         let tool = |path| Tool { path };
         Self {
             ytdlp: tool(path.clone()),
-            ffmpeg: tool(path.clone()),
+            ffmpeg: Ok(tool(path.clone())),
             ffprobe: ffprobe.map(tool),
             runtime: "deno",
             js: tool(path),

@@ -1,0 +1,11 @@
+{
+  "baseline": "41d476c74a6d",
+  "updated": "2026-11-30",
+  "title": "Windows 与 Android 最新版适配",
+  "summary": "Windows 与 Android 均支持直接分析公开网页和 YouTube 链接。Android 内置英文字幕下载运行时。",
+  "status": "review",
+  "verification": "OnePlus 与 Parallels 在上一轮实测真实链接导入通过。简洁弹窗及平台安装步骤通过四语、默认和 Midnight 主题、前端 651 项与构建。新安装包尚未复测。",
+  "next": "评审 PR #49 的导入提示并取得将 codex/windows-android-link-import 合入 main 的明确批准。",
+  "detail": "T-005-windows-android-link-import.md",
+  "reference": "https://github.com/skylar-deepmind/LexiCue/pull/49"
+}

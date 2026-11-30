@@ -1,0 +1,42 @@
+# T-005 Windows 与 Android 最新版适配
+
+## 第一轮候选
+
+- 基线为 `41d476c74a6def57e03f209821b4ab8d72fffef7`，开发分支为 `codex/windows-android-link-import`，目标为 `main`。
+- 当前应用版本为 0.4.7。Windows 和 Android 的公开下载仍指向 0.4.5。
+- Windows 验收公开网页导入、YouTube 英文字幕导入、可用时的原音，以及工具缺失时的提示。沿用当前 YouTube 字幕选轨、JSON3 解析和预览流程。Windows 从 `PATH` 查找 `yt-dlp.exe`、`ffmpeg.exe`、可选的 `ffprobe.exe` 和 `deno.exe` 或 `node.exe`。
+- Android 验收公开网页导入。遇到 YouTube 链接时提示导入本地字幕或素材 ZIP。0.4.5 在缺少 `yt-dlp` 时可以尝试列出字幕轨道，下载依赖外部工具。
+- 分别记录开发分支工件的源码提交、构建、模拟器与真机结果。
+
+## 自动检查和原生验证
+
+- 前端 lint 无错误，650 项测试与生产构建通过。macOS 原生 YouTube 回归 17 项通过，1 项依赖实时工具的测试按默认设置跳过。PR 的 Linux 构建、原生检查与项目记忆检查通过。
+- 浏览器以 Windows 和 Android 平台设置运行默认与 midnight 主题。检查横向溢出、焦点和导入期间禁用状态、真实文档解析器的受控网页预览，以及 YouTube 流程分流。
+- Windows 11 虚拟机验证了带空格的 PATH、已有 FFmpeg 与 Node、受控工具的慢启动，以及 429 时终止下载子进程。FFmpeg 首次版本查询实测约 31 秒，Windows 工具探测改为 45 秒。
+- Android APK 来自 `ef2c7b27fcabfdebaee94e872023fe823a28afc7`。后续两次代码提交涉及 Windows 工具探测和封面保存的 Windows 平台条件，两端共用的导入、Android 代码和 Android 构建配置在该范围无差异。签名和 SHA-256 `dbf6419a7e5dba5d7a90d37857ca300da60231429b50df721d5a774c37982a08` 校验通过。 [签名 APK 构建](https://github.com/skylar-deepmind/LexiCue/actions/runs/46345024805)
+- Android API 36 模拟器安装同一签名 APK，确认 `com.lexicue.app` 0.4.7（4007）启动。通过系统剪贴板导入公开英文文章，翻译受限时继续预览原文，保存到阅读桌并打开阅读页。YouTube 链接显示本地字幕或 ZIP 提示。用本地测试 APK 核对过模拟器 DNS 失败的提示，也记录了个别网页正文无法对齐的既有提取错误。OnePlus 真机安装和行为验收待核。
+- Windows 安装包来自 `d212c44e55829763f5b0268c6b685e72296f70cc`。发布回归、Gemma ABI 与 NSIS 构建通过。安装包校验值为 `6fdcc5613c9b45f2f955d6431de499582080453b132dd386592f57665bb50992`。解包后确认应用和 Gemma DLL 均为 x64，复制到虚拟机后的应用 SHA-256 一致。服务账户会话未暴露 WebView2 页面，交互式 Windows 应用的实际网页、YouTube 和可用原音还需复测。 [Windows 安装包构建](https://github.com/skylar-deepmind/LexiCue/actions/runs/46347388797)
+- 本批候选工件和未完成项见 [PR #49](https://github.com/skylar-deepmind/LexiCue/pull/49)。
+
+## 第二轮 YouTube 字幕
+
+用户确认 Android 也要直接分析视频链接并导入字幕，验收目标为 OnePlus 8 Pro 与 Parallels 的 Windows 11。应用代码为 `c7c9e5b159664d266988f78419fb3cd9a3c0c833`。
+
+- Android 使用 APK 内的 Chaquopy、yt-dlp、EJS 和 QuickJS-NG 获取公开英文字幕。优先采用人工字幕，自动字幕使用原始英文 JSON3。预览、确认和资料保存继续走现有 Rust 和前端流程。
+- Windows 在交互式 Parallels Windows 11 从应用发起真实导入，发现 FFmpeg/ffprobe 在 45 秒内未返回。修正版在此情况下可从视频提供的 SRT 或 JSON3 继续准备字幕。通过 Windows 的真实 yt-dlp/Node 预检取得 416 字节的人工英文 SRT。
+- OnePlus 8 Pro（Android 13）用 `com.lexicue.app.t005qa` 0.4.7（4007）隔离包，校验值 `1a3cb8ad9d3fc564e9ab493a839fdd6dcb66019ab82e24d21aff552c6100057d`。默认主题用人工英文字幕，midnight 主题用原始英文自动字幕，两次都从系统剪贴板导入真实链接，预览后保存并打开阅读页。测试包使用临时 USB 网络转发，测试结束恢复剪贴板并移除转发和隔离包。日常包的应用 ID、版本和上次更新时间核对一致。
+- 前端 651 项和 Rust YouTube 回归 18 项通过。另有 1 项需要实时外部工具的既有测试按默认设置跳过。PR 的 Linux 构建和项目记忆检查通过。 [PR #49](https://github.com/skylar-deepmind/LexiCue/pull/49)
+- Windows 修正版 x64 安装包 SHA-256 为 `1a8dfb6bf00132f72847f80f4b387487ca70fbe0eb790c01340df31dfd60a42e`。在 Parallels 的独立 Windows 11 交互账户，用解包后与工件哈希相同的应用运行。系统剪贴板读入真实 YouTube 链接，测试 PATH 中可找到 yt-dlp 与 Node，FFmpeg 和 ffprobe 均未配置。字幕预览、保存和打开阅读页全部通过，日志确认字幕与封面成功。使用临时测试网络转发与独立 Windows 资料库。 [Windows x64 候选包](https://github.com/skylar-deepmind/LexiCue/actions/runs/46351491905/artifacts/15346343903)
+- Android 分发候选来自同一应用提交。SHA-256 为 `19a171eda7f6be64a2a5e2eb33f058830cf46314224358140d2b2e1b593b5786`。核对签名、`com.lexicue.app` 0.4.7（4007）、QuickJS 与 Python 依赖资源。OnePlus 设备验收使用上述隔离包。 [Android 签名候选包](https://github.com/skylar-deepmind/LexiCue/actions/runs/46351492018/artifacts/15346927958)
+
+## 第三轮 YouTube 导入提示
+
+- 单条 YouTube 链接导入失败时显示简洁弹窗。桌面工具缺失或无法运行时，可以展开按平台列出的工具清单。Windows 先尝试直接字幕，只有可用字幕需要 WebVTT 转换而 FFmpeg 不可用时才单独提示。连接失败、超时、限流和无英文字幕各自显示对应操作。
+- Android 区分没有英文轨道与已有轨道获取失败。使用内置版本同版 yt-dlp 验证异常映射与轨道状态，共 5 项通过。
+- 浏览器以 macOS、Windows 和 Android 平台设置验证错误分流、重试保留同一链接、更换链接重读剪贴板、键盘展开及焦点恢复。默认与 Midnight 主题、320 px 移动视口和四语通过。前端 651 项、生产构建和 macOS Rust YouTube 回归 20 项通过，1 项既有实时测试跳过。
+- 上一轮 OnePlus／Parallels 实测对应上述同源候选包。本轮提示通过浏览器模拟和原生模块检查，尚未以新安装包复测。
+
+### 安装步骤
+
+- 用户选定简洁弹窗。折叠的「查看安装步骤」按平台提供可复制的 Homebrew 或 WinGet 命令、官方安装说明和重试提示。Windows 仅缺 FFmpeg 时显示该工具自己的命令。
+- 浏览器验证四语、默认和 Midnight 主题、320 px、键盘展开与复制、剪贴板异常反馈及官方说明链接。复制命令后重试仍使用原视频链接。前端 651 项和生产构建通过。浏览器使用受控原生接口，未执行系统安装。

@@ -203,7 +203,7 @@ function abandonPreparation() {
 
 function discardYouTubeAudio(items: ImportItem[]) {
     for (const item of items) {
-        if (item.kind === 'youtube') {
+        if (item.kind === 'youtube' && !/Android/i.test(navigator.userAgent)) {
             void invoke('discard_youtube_import_audio', { operationId: item.id }).catch(() => {});
         }
     }

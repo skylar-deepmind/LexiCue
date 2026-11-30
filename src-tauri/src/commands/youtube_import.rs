@@ -2,7 +2,7 @@ use super::{
     materials::MaterialInput,
     source_media::{self, AudioTrack, LocalAttachment, YoutubeSource, MAX_DURATION_MS},
     webpage::{registered_import, ImportDownload, WebpageState},
-    youtube::is_valid_video_id,
+    youtube::video_id,
     youtube_attempt::{run_tool, Failure, Trace},
     youtube_import_tools::Tools,
 };
@@ -45,6 +45,7 @@ struct CaptionTrack {
 #[derive(Clone, Copy)]
 enum CaptionFormat {
     Json3,
+    SubRip,
     WebVtt,
 }
 
@@ -60,34 +61,6 @@ pub struct CaptionImport {
 struct StagedAudio {
     key: String,
     duration_ms: i64,
-}
-
-fn video_id(value: &str) -> Option<String> {
-    let url = Url::parse(value).ok()?;
-    if !matches!(url.scheme(), "https" | "http")
-        || !url.username().is_empty()
-        || url.password().is_some()
-        || url.port().is_some()
-    {
-        return None;
-    }
-    let path = url.path().trim_end_matches('/');
-    let id = match url.host_str()? {
-        "youtu.be" | "www.youtu.be" => path.strip_prefix('/')?.to_owned(),
-        "youtube.com" | "www.youtube.com" | "m.youtube.com" | "music.youtube.com" => {
-            if path == "/watch" {
-                url.query_pairs()
-                    .find(|(name, _)| name == "v")?
-                    .1
-                    .into_owned()
-            } else {
-                let (kind, id) = path.strip_prefix('/')?.split_once('/')?;
-                matches!(kind, "shorts" | "embed" | "live").then(|| id.to_owned())?
-            }
-        }
-        _ => return None,
-    };
-    is_valid_video_id(&id).then_some(id)
 }
 
 fn staging_path(root: &Path, operation_id: &str) -> Result<PathBuf, String> {
@@ -272,10 +245,15 @@ async fn download_caption(
             command.args(["--sub-format", "json3"]);
             "json3"
         }
+        CaptionFormat::SubRip => {
+            command.args(["--sub-format", "srt"]);
+            "srt"
+        }
         CaptionFormat::WebVtt => {
+            let ffmpeg = tools.ffmpeg.as_ref().map_err(|_| Failure::FfmpegRequired)?;
             command
                 .args(["--sub-format", "vtt", "--ffmpeg-location"])
-                .arg(&tools.ffmpeg.path)
+                .arg(&ffmpeg.path)
                 .args(["--convert-subs", "srt"]);
             "srt"
         }
@@ -297,8 +275,10 @@ async fn download_caption(
         CaptionFormat::Json3 => {
             json3::to_srt(&content, duration_ms).ok_or(Failure::InvalidSubtitles)
         }
-        CaptionFormat::WebVtt if track.kind == "original" => Ok(tidy_automatic_captions(content)),
-        CaptionFormat::WebVtt => Ok(content),
+        CaptionFormat::WebVtt | CaptionFormat::SubRip if track.kind == "original" => {
+            Ok(tidy_automatic_captions(content))
+        }
+        CaptionFormat::WebVtt | CaptionFormat::SubRip => Ok(content),
     }
 }
 
@@ -309,6 +289,7 @@ async fn download_audio(
     directory: &Path,
     progress: &impl Fn(ImportDownload),
 ) -> Result<tempfile::TempDir, Failure> {
+    let ffmpeg = tools.ffmpeg.as_ref().map_err(|failure| *failure)?;
     let attempt = work_dir(directory)?;
     let mut command = tools.downloader(attempt.path());
     command
@@ -326,7 +307,7 @@ async fn download_audio(
             "m4a",
             "--ffmpeg-location",
         ])
-        .arg(&tools.ffmpeg.path)
+        .arg(&ffmpeg.path)
         .args([
             "--output",
             "original.%(ext)s",
@@ -459,11 +440,19 @@ async fn fetch(
         * 1000.)
         .round() as i64;
     let mut selected = Err(Failure::NoSubtitles);
+    let mut ffmpeg_required = false;
     for track in tracks.into_iter().flatten() {
-        let has_json3 = track.kind == "original"
-            && metadata["automatic_captions"][track.language]
-                .as_array()
-                .is_some_and(|formats| formats.iter().any(|format| format["ext"] == "json3"));
+        let field = if track.kind == "manual" {
+            "subtitles"
+        } else {
+            "automatic_captions"
+        };
+        let formats = metadata[field][track.language].as_array();
+        let has_format = |ext: &str| {
+            formats.is_some_and(|formats| formats.iter().any(|format| format["ext"] == ext))
+        };
+        let has_json3 = (track.kind == "original" || tools.ffmpeg.is_err()) && has_format("json3");
+        let use_subrip = tools.ffmpeg.is_err() && has_format("srt");
         selected = trace
             .step(
                 if track.kind == "manual" {
@@ -507,10 +496,20 @@ async fn fetch(
                             result => return result,
                         }
                     }
-                    load(CaptionFormat::WebVtt).await
+                    if tools.ffmpeg.is_err() && !use_subrip && !has_format("vtt") {
+                        return Err(Failure::InvalidSubtitles);
+                    }
+                    load(if use_subrip {
+                        CaptionFormat::SubRip
+                    } else {
+                        CaptionFormat::WebVtt
+                    })
+                    .await
                 },
             )
             .await;
+        // Keep looking for a direct subtitle track before asking for FFmpeg.
+        ffmpeg_required |= matches!(selected, Err(Failure::FfmpegRequired));
         if matches!(
             selected,
             Ok(_)
@@ -522,7 +521,12 @@ async fn fetch(
             break;
         }
     }
-    let (caption, content, mut source) = selected?;
+    let (caption, content, mut source) = match selected {
+        Err(Failure::InvalidSubtitles | Failure::NoSubtitles) if ffmpeg_required => {
+            return Err(Failure::FfmpegRequired);
+        }
+        result => result?,
+    };
     progress(ImportDownload::Captions);
 
     // The cover uses its own YouTube image endpoint. Request optional pieces
@@ -603,7 +607,9 @@ pub async fn fetch_import_youtube(
     let deadline = started + IMPORT_LIMIT - Duration::from_secs(2);
     let trace = Trace::new(deadline);
     let result = registered_import(&state, job, &url, IMPORT_LIMIT, async {
-        let tools = Tools::find(&trace).await.map_err(Failure::code)?;
+        let tools = Tools::find(&trace)
+            .await
+            .map_err(|_| Failure::ToolMissing.code())?;
         let cover = async {
             timeout_at(
                 deadline,
@@ -713,7 +719,7 @@ pub(super) fn take_attachment(
     Ok(Some((stage, attachment)))
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 #[path = "youtube_import/tests.rs"]
 mod recovery_tests;
 

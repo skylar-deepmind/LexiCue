@@ -20,13 +20,15 @@ pub mod tags;
 pub mod updater;
 pub mod words;
 pub mod youtube;
-#[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+#[cfg(target_os = "android")]
+pub mod youtube_android;
+#[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
 mod youtube_attempt;
-#[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+#[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
 pub mod youtube_cover;
-#[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+#[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
 pub mod youtube_import;
-#[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+#[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
 mod youtube_import_tools;
 
 pub mod gemma;

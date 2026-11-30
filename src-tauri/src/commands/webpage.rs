@@ -28,14 +28,18 @@ pub enum ImportDownload {
         received: u64,
         total: Option<u64>,
     },
-    #[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+    #[cfg(any(
+        windows,
+        target_os = "android",
+        all(target_os = "macos", not(feature = "apple-store"))
+    ))]
     Captions,
-    #[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+    #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
     Audio {
         received: u64,
         total: Option<u64>,
     },
-    #[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+    #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
     Cover,
 }
 pub fn public_ip(ip: IpAddr) -> bool {

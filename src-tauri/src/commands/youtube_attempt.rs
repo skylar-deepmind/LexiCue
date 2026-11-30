@@ -15,6 +15,7 @@ pub(super) enum Failure {
     NoSubtitles,
     ToolMissing,
     ToolIncompatible,
+    FfmpegRequired,
     ToolFailed,
     InvalidMetadata,
     MetadataTooLarge,
@@ -35,6 +36,8 @@ impl Failure {
             Self::RateLimited => "material_youtube_rate_limited",
             Self::NoSubtitles => "material_youtube_no_subtitles",
             Self::ToolMissing | Self::ToolIncompatible => "material_youtube_tool_missing",
+            Self::FfmpegRequired => "material_youtube_ffmpeg_required",
+            Self::ConnectionInterrupted => "material_youtube_connection",
             Self::TooLarge => "material_too_large",
             _ => "material_download_failed",
         }
@@ -162,14 +165,63 @@ impl Drop for Attempt<'_> {
 
 // yt-dlp can start a JS runtime or ffmpeg. End the entire process group when
 // the deadline, an early 429, or import cancellation drops the attempt.
+#[cfg(unix)]
 struct ProcessGroup(Option<i32>);
 
+#[cfg(unix)]
 impl Drop for ProcessGroup {
     fn drop(&mut self) {
         if let Some(pid) = self.0 {
             // The child was created as a group leader, so -pid targets only its group.
             unsafe { libc::kill(-pid, libc::SIGKILL) };
         }
+    }
+}
+
+#[cfg(windows)]
+mod windows_job {
+    use super::Failure;
+    use std::{
+        mem,
+        os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle},
+        ptr,
+    };
+    use tokio::process::Child;
+    use windows_sys::Win32::System::JobObjects::{
+        AssignProcessToJobObject, CreateJobObjectW, JobObjectExtendedLimitInformation,
+        SetInformationJobObject, JOBOBJECT_EXTENDED_LIMIT_INFORMATION,
+        JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+    };
+
+    pub(super) fn create() -> Result<OwnedHandle, Failure> {
+        // No name or security attributes. The child must not inherit the handle.
+        let handle = unsafe { CreateJobObjectW(ptr::null(), ptr::null()) };
+        if handle.is_null() {
+            return Err(Failure::ToolFailed);
+        }
+        let job = unsafe { OwnedHandle::from_raw_handle(handle) };
+        let mut limits = JOBOBJECT_EXTENDED_LIMIT_INFORMATION::default();
+        limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+        let configured = unsafe {
+            SetInformationJobObject(
+                job.as_raw_handle(),
+                JobObjectExtendedLimitInformation,
+                ptr::from_ref(&limits).cast(),
+                mem::size_of_val(&limits) as u32,
+            )
+        };
+        if configured == 0 {
+            return Err(Failure::ToolFailed);
+        }
+        Ok(job)
+    }
+
+    pub(super) fn attach(job: &OwnedHandle, child: &Child) -> Result<(), Failure> {
+        let process = child.raw_handle().ok_or(Failure::ToolFailed)?;
+        if unsafe { AssignProcessToJobObject(job.as_raw_handle(), process) } == 0 {
+            return Err(Failure::ToolFailed);
+        }
+        Ok(())
     }
 }
 
@@ -183,14 +235,22 @@ pub(super) async fn run_tool(
     stdout_limit: usize,
     progress: impl Fn(&str),
 ) -> Result<ToolOutput, Failure> {
+    #[cfg(unix)]
+    command.process_group(0);
+    #[cfg(windows)]
+    let job = windows_job::create()?;
+    #[cfg(windows)]
+    command.creation_flags(windows_sys::Win32::System::Threading::CREATE_NO_WINDOW);
     let mut child = command
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .kill_on_drop(true)
-        .process_group(0)
         .spawn()
         .map_err(|_| Failure::ToolMissing)?;
+    #[cfg(windows)]
+    windows_job::attach(&job, &child)?;
+    #[cfg(unix)]
     let mut group = ProcessGroup(child.id().map(|pid| pid as i32));
     let stdout = child.stdout.take().ok_or(Failure::ToolFailed)?;
     let stderr = child.stderr.take().ok_or(Failure::ToolFailed)?;
@@ -229,7 +289,10 @@ pub(super) async fn run_tool(
     };
     let (issue, stdout) = tokio::try_join!(read_stderr, read_stdout)?;
     let status = child.wait().await.map_err(|_| Failure::ToolFailed)?;
-    group.0 = None;
+    #[cfg(unix)]
+    {
+        group.0 = None;
+    }
     if !status.success() {
         return Err(issue.unwrap_or(Failure::ToolFailed));
     }
@@ -304,6 +367,9 @@ fn classify_stderr(line: &str) -> Option<Failure> {
             "unexpected eof",
             "network is unreachable",
             "temporary failure in name resolution",
+            "could not resolve host",
+            "nodename nor servname provided",
+            "getaddrinfo failed",
         ]
         .iter()
         .any(|text| line.contains(text)) =>
@@ -313,7 +379,6 @@ fn classify_stderr(line: &str) -> Option<Failure> {
         _ if [
             "no such option",
             "no supported javascript runtime",
-            "challenge solving failed",
             "no javascript runtime",
             "ffmpeg not found",
             "ffprobe not found",
@@ -323,6 +388,7 @@ fn classify_stderr(line: &str) -> Option<Failure> {
         {
             Some(Failure::ToolIncompatible)
         }
+        _ if line.contains("challenge solving failed") => Some(Failure::ToolFailed),
         _ => None,
     }
 }
@@ -349,4 +415,31 @@ pub(super) fn version_number(output: &[u8]) -> Option<&str> {
             .then_some(number)
         })
         .next()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn youtube_diagnostics_distinguish_connection_and_configuration() {
+        assert_eq!(
+            classify_stderr("ERROR: [youtube] could not resolve host")
+                .unwrap()
+                .code(),
+            "material_youtube_connection"
+        );
+        assert_eq!(
+            classify_stderr("WARNING: no supported JavaScript runtime")
+                .unwrap()
+                .code(),
+            "material_youtube_tool_missing"
+        );
+        assert_eq!(
+            classify_stderr("WARNING: challenge solving failed")
+                .unwrap()
+                .code(),
+            "material_download_failed"
+        );
+    }
 }

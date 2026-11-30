@@ -1,12 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-const mocks = vi.hoisted(() => ({ invoke: vi.fn(), parse: vi.fn(), open: vi.fn(), read: vi.fn(), translate: vi.fn(), changed: vi.fn() }));
+const mocks = vi.hoisted(() => ({ invoke: vi.fn(), parse: vi.fn(), open: vi.fn(), read: vi.fn(), readClipboard: vi.fn(), translate: vi.fn(), changed: vi.fn() }));
 vi.mock('@tauri-apps/api/core', () => ({
     invoke: mocks.invoke,
+    isTauri: () => true,
     Channel: class {
         onmessage: (message: unknown) => void;
         constructor(onmessage: (message: unknown) => void) { this.onmessage = onmessage; }
     },
 }));
+vi.mock('@tauri-apps/plugin-clipboard-manager', () => ({ readText: mocks.readClipboard }));
 vi.mock('@tauri-apps/plugin-dialog', () => ({ open: mocks.open }));
 vi.mock('@tauri-apps/plugin-fs', () => ({ readFile: mocks.read }));
 vi.mock('../../lib/materials', async original => ({ ...await original<object>(), parseSrtInWorker: mocks.parse }));
@@ -32,6 +34,19 @@ beforeEach(() => {
 });
 
 describe('preview and transaction boundaries', () => {
+    it('previews YouTube from the Android system clipboard without staging desktop audio', async () => {
+        vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Linux; Android 13)' });
+        const url = 'https://youtu.be/abcdefghijk';
+        const source = { title: 'An English lesson', video_id: 'abcdefghijk', url, audio: null };
+        const content = srt('Here is an English lesson.');
+        mocks.readClipboard.mockResolvedValueOnce(url);
+        mocks.invoke.mockResolvedValueOnce({ source, content });
+        await store().fromClipboardLink();
+        expect(mocks.invoke).toHaveBeenCalledExactlyOnceWith('fetch_import_youtube', expect.objectContaining({ url }));
+        expect(store().items[0].draft).toMatchObject({ source, content });
+        store().hide();
+        expect(mocks.invoke).not.toHaveBeenCalledWith('discard_youtube_import_audio', expect.anything());
+    });
     it('keeps subtitle provenance when translation fails and the user keeps English', async () => {
         const url = 'https://www.youtube.com/watch?v=abcdefghijk';
         const source = { title: 'A short English lesson', video_id: 'abcdefghijk', url };

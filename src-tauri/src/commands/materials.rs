@@ -373,18 +373,18 @@ pub async fn import_reading_material(
 ) -> Result<ImportResult, String> {
     let shared = state.conn.clone();
     tauri::async_runtime::spawn_blocking(move || {
-        #[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+        #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
         let staged = super::youtube_import::take_attachment(&app, &input)?;
         let original = super::library_attachments::Original::staged(&app, &input)?;
         let conn = shared.lock().map_err(|e| e.to_string())?;
-        #[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+        #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
         if let Some((_, attachment)) = staged {
             let result = import_material_with_attachment(&conn, &input, Some(&attachment))?;
             super::youtube_import::retain_staged_cover(&app, &conn, &input);
             return Ok(result);
         }
         let result = import_material_with_files(&conn, &input, None, original.as_ref())?;
-        #[cfg(all(target_os = "macos", not(feature = "apple-store")))]
+        #[cfg(any(windows, all(target_os = "macos", not(feature = "apple-store"))))]
         super::youtube_import::retain_staged_cover(&app, &conn, &input);
         Ok(result)
     })

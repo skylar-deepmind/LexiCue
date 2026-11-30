@@ -23,7 +23,7 @@ use tauri::{Emitter, Manager};
 const CHUNK: usize = 256 * 1024;
 #[cfg(target_vendor = "apple")]
 const ROUND_BYTES: usize = 4 * 1024 * 1024;
-#[cfg(target_vendor = "apple")]
+#[cfg(any(windows, target_vendor = "apple"))]
 const COVER_BYTES: usize = 512 * 1024;
 #[cfg(target_vendor = "apple")]
 const PAGE: usize = 64;
@@ -236,7 +236,7 @@ fn document_attached(db: &Connection, hash: &str) -> Result<bool> {
     .map_err(err)
 }
 
-#[cfg(target_vendor = "apple")]
+#[cfg(any(windows, target_vendor = "apple"))]
 pub(crate) fn store_cover(db: &Connection, video: &str, bytes: &[u8]) -> Result<()> {
     if !super::youtube::is_valid_video_id(video) || !valid_cover(bytes) {
         return Err("invalid artwork".into());
@@ -255,7 +255,7 @@ pub(crate) fn store_cover(db: &Connection, video: &str, bytes: &[u8]) -> Result<
     Ok(())
 }
 
-#[cfg(target_vendor = "apple")]
+#[cfg(any(windows, target_vendor = "apple"))]
 fn valid_cover(bytes: &[u8]) -> bool {
     if bytes.len() > COVER_BYTES
         || !bytes.starts_with(&[0xff, 0xd8])

@@ -17,10 +17,28 @@ import { takeImportFocus } from './importFocus';
 import { useFileStore } from '../stores/fileStore';
 import { useImportStore } from '../stores/importStore';
 import ImportPaper from './ImportPaper';
+import YouTubeImportIssue, { type YouTubeIssue } from './YouTubeImportIssue';
 import type { MaterialDropPoint } from './useMaterialDrop';
 import { useImportPresence } from './useImportPresence';
 import { authorizeImportedReading, validateImportedReading, consumeImportedReading } from '../lib/readingEntry';
 import '../import.css';
+
+function youtubeIssue(error?: string): YouTubeIssue | undefined {
+    switch (error) {
+        case 'youtube_tool_missing': return 'setup';
+        case 'youtube_ffmpeg_required': return 'ffmpeg';
+        case 'youtube_no_subtitles': return 'noSubtitles';
+        case 'youtube_connection': return 'connection';
+        case 'youtube_timeout': return 'timeout';
+        case 'youtube_rate_limited': return 'rateLimit';
+        case 'too_large': return 'tooLarge';
+        case 'web_invalid': return 'invalidLink';
+        case 'invalid_srt':
+        case 'parse_failed':
+        case 'download_failed':
+        case 'failed': return 'download';
+    }
+}
 
 export default function ImportPanel({ dropOrigin }: { dropOrigin: RefObject<MaterialDropPoint | null> }) {
     const { t } = useTranslation();
@@ -111,6 +129,9 @@ export default function ImportPanel({ dropOrigin }: { dropOrigin: RefObject<Mate
     const retryable = state.items.some(item => item.stage === 'failed' && !['invalid_format', 'invalid_document', 'unsupported', 'password', 'encrypted', 'no_text', 'invalid_encoding', 'too_large', 'english_only', 'zip_limit', 'empty_package', 'ambiguous_package', 'package_audio'].includes(item.error ?? '') && (result ? !!item.draft : item.englishFallback === undefined || !!item.fallbackSegments) || result && item.stage === 'cancelled' && !!item.draft);
     const heading = preview ? 'previewTitle' : committing ? 'writingTitle' : 'resultTitle';
     const layer = `lc-import-layer${open ? '' : ' lc-import-layer--closing'}`;
+    const single = state.items.length === 1 ? state.items[0] : undefined;
+    const issue = preview && single?.kind === 'youtube' && single.stage === 'failed'
+        && single.englishFallback === undefined ? youtubeIssue(single.error) : undefined;
     if (preparing) return <Overlay returnFocus={takeImportFocus} label={t('materials.importDialog.preparingTitle')}
         onClose={() => { if (useImportStore.getState().phase === 'preparing') state.cancel(); else hide(); }}
         dismissOnBackdrop={false} className="lc-import-modal lc-import-preparing"
@@ -126,6 +147,9 @@ export default function ImportPanel({ dropOrigin }: { dropOrigin: RefObject<Mate
                 retryable={retryable} onClose={hide} onConfirm={()=>void state.confirm()} onRetry={()=>void state.retry()} />
         </Overlay>;
     }
+    if (issue) return <YouTubeImportIssue issue={issue} layer={layer} panelRef={panelRef} onClose={hide}
+        onRetry={() => void state.retry()} onChangeLink={() => void state.fromClipboardLink()}
+        readingLink={state.readingLink} />;
     return <Overlay returnFocus={takeImportFocus} label={t('materials.import')} onClose={hide}
         className="lc-import-modal" layerClassName={layer} panelRef={panelRef}>
         <header className="lc-import-header">
@@ -139,8 +163,8 @@ export default function ImportPanel({ dropOrigin }: { dropOrigin: RefObject<Mate
                 {(state.items.length > 1 || !preview || !selected) && <ul className="lc-import-items">{state.items.map(item => <li key={item.id}>
                     {preview && item.draft ? <button className="lc-import-item-select" aria-pressed={selected?.id === item.id} onClick={() => state.select(item.id)}><FileText size={18} aria-hidden="true" /><span><strong>{item.name}</strong><small>{t(`materials.stages.${item.stage}`)}</small></span><Check size={18} aria-hidden="true" /></button> : <div className="lc-import-item-status"><FileText size={18} aria-hidden="true" /><span><strong>{item.name}</strong><small>{t(`materials.stages.${item.stage}`)}</small></span>{item.stage === 'created' && <Check size={18} aria-hidden="true" />}</div>}
                     {item.error && item.stage === 'failed' && <p className="lc-import-error" role="alert">{t(
-                        item.error === 'youtube_tool_missing' ? 'materials.importDialog.youtubeToolsRequired'
-                        : item.error === 'youtube_no_subtitles' ? 'materials.noEnglishSubtitles' : `materials.errors.${item.error}`
+                        item.kind === 'youtube' && youtubeIssue(item.error) ? `materials.youtubeIssue.${youtubeIssue(item.error)}.title`
+                        : `materials.errors.${item.error}`
                     )}</p>}
                     {item.englishFallback !== undefined && <button className="ui-button" onClick={() => void state.useEnglish(item.id)}>{t('materials.englishFallback')}</button>}
                     {item.result?.outcome === 'duplicate' && <button className="ui-button" onClick={() => { state.hide(); navigate(item.result!.readable ? `/files/${item.result!.file_id}` : `/legacy?fileId=${item.result!.file_id}`,{state:{...visitState(location),reopenImport:true}}); }}>{t('materials.openExisting')}</button>}

@@ -193,6 +193,9 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ steps.android-toolchain.outputs.java_major }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - uses: android-actions/setup-android@v3
         with:
           # The action's legacy default also requests the removed `tools`
@@ -427,7 +430,7 @@ jobs:
             exit 1
           fi
 
-          for native_asset in lib/arm64-v8a/liblexicue_gemma.so lib/arm64-v8a/liblitert-lm.so lib/arm64-v8a/libc++_shared.so assets/gemma-runtime/NOTICE.md assets/gemma-runtime/LICENSE-LiteRT-LM; do
+          for native_asset in lib/arm64-v8a/liblexicue_qjs.so assets/youtube-captions/LICENSE-QuickJS assets/youtube-captions/COPYRIGHT-musl assets/chaquopy/requirements-common.imy lib/arm64-v8a/liblexicue_gemma.so lib/arm64-v8a/liblitert-lm.so lib/arm64-v8a/libc++_shared.so assets/gemma-runtime/NOTICE.md assets/gemma-runtime/LICENSE-LiteRT-LM; do
             if ! "$unzip_bin" -Z1 "$signed_apk" | grep -qx "$native_asset"; then
               echo "Missing embedded Gemma asset: $native_asset"
               exit 1
