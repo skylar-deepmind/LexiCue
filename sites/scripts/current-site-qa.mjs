@@ -124,7 +124,7 @@ function runBrowser(input){
  if(result.stderr)process.stderr.write(result.stderr);
  if(result.error)throw result.error;
  if(result.status!==0)throw Error('Current website browser acceptance failed.');
- return result.stdout;
+ return (result.stdout ?? '') + (result.stderr ?? '');
 }
 const owned=!config.space;
 if(owned){const output=runBrowser("const t=await taskSpace('LexiCue current website acceptance');console.log('QA_SPACE='+t.spaceId);");config.space=Number(output.match(/QA_SPACE=(\d+)/)?.[1]);if(!config.space)throw Error('Ego did not return a task space.');config.page='p1';}

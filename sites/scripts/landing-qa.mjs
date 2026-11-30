@@ -10,7 +10,7 @@ function browser(source) {
   if (result.stderr) process.stderr.write(result.stderr);
   if (result.error) throw result.error;
   if (result.status !== 0) throw Error('LexiCue browser checks failed.');
-  return result.stdout;
+  return (result.stdout ?? '') + (result.stderr ?? '');
 }
 
 const taskId = owned
