@@ -1495,9 +1495,19 @@
       "content_alignment": "This mixed content could not be prepared reliably. The input is preserved; adjust it and paste again."
     },
     "youtubeIssue": {
-      "tools": "必要なツールを確認",
-      "runtime": "Deno 2.3 以上、または Node.js 22 以上",
-      "path": "ツールをシステムの PATH に追加し、LexiCue を開き直してください。",
+      "installGuide": "インストール手順を見る",
+      "installMac": "「ターミナル」を開き、下のコマンドを貼り付けて実行してください。",
+      "installWindows": "PowerShell を開き、下のコマンドを一つずつ実行してください。",
+      "helpMac": "Homebrew がない場合",
+      "helpWindows": "WinGet が見つからない場合",
+      "copyLabel": "コマンドをコピー",
+      "copyCommand": "コマンド {{command}} をコピー",
+      "copied": "コマンドをコピーしました",
+      "copyFailed": "コピーできませんでした。コマンドを選択して手動でコピーしてください。",
+      "helpFailed": "インストールガイドを開けませんでした。",
+      "runtimeWindows": "Node.js 22 以降があれば、Deno は省略できます。",
+      "finishMac": "実行が終わったら「設定後に再試行」を選んでください。",
+      "finishWindows": "実行が終わったら「設定後に再試行」を選んでください。ツールが見つからない場合は LexiCue を開き直し、動画リンクをもう一度コピーしてください。",
       "changeLink": "別のリンクを使う",
       "checkAgain": "設定後に再試行",
       "setup": {

@@ -1513,9 +1513,19 @@
       "content_alignment": "This mixed content could not be prepared reliably. The input is preserved; adjust it and paste again."
     },
     "youtubeIssue": {
-      "tools": "View required tools",
-      "runtime": "Deno 2.3+ or Node.js 22+",
-      "path": "Add the tools to your system PATH, then reopen LexiCue.",
+      "installGuide": "View installation steps",
+      "installMac": "Open Terminal, then paste and run the command below.",
+      "installWindows": "Open PowerShell and run each command below.",
+      "helpMac": "Need Homebrew?",
+      "helpWindows": "Can’t find WinGet?",
+      "copyLabel": "Copy command",
+      "copyCommand": "Copy command {{command}}",
+      "copied": "Command copied",
+      "copyFailed": "Couldn’t copy. Select the command to copy it manually.",
+      "helpFailed": "Couldn’t open the installation guide.",
+      "runtimeWindows": "If you have Node.js 22 or later, you can skip Deno.",
+      "finishMac": "When the command finishes, choose Retry after setup.",
+      "finishWindows": "When the commands finish, choose Retry after setup. If LexiCue still can’t find the tools, reopen it and copy the video link again.",
       "changeLink": "Use another link",
       "checkAgain": "Retry after setup",
       "setup": {

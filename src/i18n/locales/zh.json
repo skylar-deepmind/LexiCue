@@ -1495,9 +1495,19 @@
       "content_alignment": "无法可靠整理这份混合内容，原输入已保留。请调整后重新粘贴。"
     },
     "youtubeIssue": {
-      "tools": "查看所需工具",
-      "runtime": "Deno 2.3+ 或 Node.js 22+",
-      "path": "将工具加入系统 PATH，再重开 LexiCue。",
+      "installGuide": "查看安装步骤",
+      "installMac": "打开「终端」，粘贴并运行下面的命令。",
+      "installWindows": "打开 PowerShell，逐条运行下面的命令。",
+      "helpMac": "没有 Homebrew？",
+      "helpWindows": "找不到 WinGet？",
+      "copyLabel": "复制命令",
+      "copyCommand": "复制命令 {{command}}",
+      "copied": "命令已复制",
+      "copyFailed": "复制失败，请手动选中命令。",
+      "helpFailed": "无法打开安装说明。",
+      "runtimeWindows": "已有 Node.js 22 或更新版本，可跳过 Deno。",
+      "finishMac": "执行完成后，点「安装后重试」。",
+      "finishWindows": "执行完成后，点「安装后重试」。如果仍未检测到工具，重开 LexiCue，再复制视频链接导入。",
       "changeLink": "换个链接",
       "checkAgain": "安装后重试",
       "setup": {

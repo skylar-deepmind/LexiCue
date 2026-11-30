@@ -37,7 +37,13 @@
 .lc-youtube-tools summary { width:fit-content; min-height:44px; padding-block:11px; color:var(--accent-700); cursor:pointer; }
 .lc-youtube-tools summary:hover { text-decoration:underline; }
 .lc-youtube-tools summary:focus-visible { outline:2px solid var(--approved-focus); outline-offset:2px; border-radius:4px; }
-.lc-youtube-tools ul { list-style:disc; padding-inline-start:20px; }
+.lc-youtube-commands { display:grid; gap:6px; margin:8px 0; }
+.lc-youtube-commands li { display:flex; align-items:center; justify-content:space-between; gap:6px; padding-inline-start:10px; border:1px solid var(--border); border-radius:10px; background:var(--surface-muted); }
+.lc-youtube-commands code { min-width:0; overflow-wrap:anywhere; font-size:.8125rem; color:var(--text-strong); -webkit-user-select:text; user-select:text; }
+.lc-youtube-commands .ui-button { flex:none; }
+.lc-youtube-tool-links { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; }
+.lc-youtube-tool-links a { color:var(--accent-700); text-decoration:underline; text-underline-offset:2px; }
+.lc-youtube-tool-links a:focus-visible { outline:2px solid var(--approved-focus); outline-offset:2px; border-radius:4px; }
 .lc-youtube-issue-actions { display:flex; flex:none; justify-content:flex-end; padding:16px 24px 24px; }
 .lc-import-back { margin-bottom:16px; }
 .lc-import-drop { display:flex; flex-direction:column; align-items:center; gap:16px; padding:32px 16px; border:1px dashed var(--text-muted); border-radius:16px; background:var(--surface-muted); text-align:center; }
