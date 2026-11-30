@@ -37,7 +37,9 @@ The Ego Browser check covers linked Mac and iPhone playback, the fixed header an
 
 ## Guide and README illustrations
 
-Current screenshots live at:
+The four root README files use screenshots under `sites/public/media/readme/`. Build the website and serve the static output as shown above. Run `node sites/scripts/readme-assets.mjs` with Ego Browser from the same checkout, then regenerate the four README files. The capture script uses the app components in the local browser experience, with original sample materials and no personal data. The manifest records the source revision and screenshot dimensions.
+
+Guide screenshots live at:
 
 ```text
 sites/public/media/current/{en,zh,ja,de}/{scene}-{ocean,midnight}-{desktop,mobile}.webp
@@ -45,7 +47,7 @@ sites/public/media/current/{en,zh,ja,de}/{scene}-{ocean,midnight}-{desktop,mobil
 
 Scenes are `materials`, `reading`, `lookup`, `saved`, `recall` and `settings`. Desktop images are 1280×850; mobile images are 390×844. Guide illustrations select the matching language, theme and viewport. Social previews use the reading screenshot. They are documentation illustrations, not a substitute for the live Workspace.
 
-To refresh illustrations, start a dedicated product frontend and the disposable reading test bridge from `scripts/ui-reading-support.mjs`. Set `LEXICUE_READING_BRIDGE_INFO` to its info JSON (`temporary: true`) and `LEXICUE_UI_URL` to that frontend’s local URL, then run:
+To refresh guide illustrations, start a dedicated product frontend and the disposable reading test bridge from `scripts/ui-reading-support.mjs`. Set `LEXICUE_READING_BRIDGE_INFO` to its info JSON (`temporary: true`) and `LEXICUE_UI_URL` to that frontend’s local URL, then run:
 
 ```sh
 node sites/scripts/current-assets.mjs

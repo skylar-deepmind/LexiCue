@@ -8,12 +8,17 @@ import {resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {prepareVideoFixture} from './video-fixture.mjs';
 import {screenshotPath,screenshotScenes} from '../src/current-copy.mjs';
-import {copy,locales,features,horizontalTimeline,verticalTimeline} from '../src/catalogue.mjs';
+import {copy,locales,features,horizontalTimeline,verticalTimeline,macReleaseUrl,windowsAndroidReleaseUrl} from '../src/catalogue.mjs';
 import {homeCopy as landingCopy,sceneCopy} from '../public/landing/home-locales.mjs';
 import {utilityCopy} from '../public/landing/utility-locales.mjs';
 const site=resolve(import.meta.dirname,'..'),root=resolve(site,'..'),output=resolve(site,'dist');let checks=0;
 const check=(condition,label)=>{assert.ok(condition,label);checks++;};
 const publicEntries=['index.html','download','experience','guide','support','_marketing','_demo','landing','media','lexicue-icon.png','robots.txt','sitemap.xml',...locales.filter(locale=>locale!=='en')];
+const readmeMedia='media/readme';
+const readmeCapture=JSON.parse(await readFile(resolve(site,'public',readmeMedia,'manifest.json'),'utf8'));
+const readmeShots=['materials-desktop','import-desktop','lookup-desktop','saved-desktop','recall-desktop','lookup-mobile'];
+check(/^[a-f0-9]{40}$/.test(readmeCapture.source),'README screenshots pin the source commit');
+assert.deepEqual(readmeCapture.images.map(image=>image.path).sort(),locales.flatMap(locale=>readmeShots.map(shot=>`${locale}/${shot}.webp`)).sort(),'all localized README screenshots in manifest');
 assert.deepEqual((await readdir(output)).sort(),publicEntries.sort(),'Pages artifact contains only website output');
 checks++;
 // The video adapter and semantic theme tokens are generated, ignored build inputs.
@@ -41,9 +46,12 @@ for(const locale of locales){
  }
  check(JSON.stringify(keys(copy[locale]).sort())===JSON.stringify(keys(copy.en).sort()),`translation keys ${locale}`);
  check(copy[locale].titles.length===features.length&&copy[locale].descriptions.length===features.length,`translated feature count ${locale}`);
- check(['PDF','DOCX','EPUB','Markdown','TXT','SRT','VTT'].every(format=>copy[locale].descriptions[0].includes(format)),'all currently supported file formats');
+ check(['PDF','DOCX','EPUB','Markdown','TXT','SRT','VTT','ZIP'].every(format=>copy[locale].descriptions[0].includes(format)),'all currently supported file formats');
  const readme=await readFile(resolve(root,locale==='en'?'README.md':`README.${locale==='zh'?'zh-CN':locale}.md`),'utf8');
  check(readme.includes('SRT'),'README retains the subtitle workflow alongside supported document formats');
+ check(readme.includes(`/commit/${readmeCapture.source}`),'README links the screenshot revision');
+ check(readme.includes(`](${macReleaseUrl})`)&&readme.includes(`](${windowsAndroidReleaseUrl})`),'platform downloads use their own releases');
+ for(const shot of readmeShots){const path=`${readmeMedia}/${locale}/${shot}.webp`;check(readme.includes(`sites/public/${path}`),'README uses its localized '+shot+' screenshot');await access(resolve(output,path));}
  for(const match of readme.matchAll(/\]\((?!https?:)([^)]+)\)/g)){await access(resolve(root,match[1]));checks++;}
  for(const id of ['hero','lookup','phrases','review'])check((await stat(resolve(output,`media/demo/${id}.gif`))).size<3*1024*1024,`shared GIF under 3 MiB: ${id}`);
  const html=await readFile(resolve(output,locale==='en'?'index.html':`${locale}/index.html`),'utf8');

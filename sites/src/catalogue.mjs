@@ -53,16 +53,16 @@ export const copy={
       "Continue between Mac and iPhone"
     ],
     "descriptions": [
-      "Import PDF, DOCX, EPUB, Markdown, TXT, SRT or VTT. Paste English text, a webpage link or a YouTube link, then check the extracted content before importing.",
-      "Select a word for dictionary lookup, or select a passage for its meaning. Read the definition beside the original text. Includes the offline Everyday & General Wiktionary pack (60.69 MB of dictionary data). Manage optional Extended Reading and Specialist Reference packs in Settings.",
-      "Show or hide Chinese translations and enter listening mode. Source playback is used when available; speech and missing translations need their online services.",
-      "Save words or passages with their original sentence, its translation and the available dictionary reference. Add your own explanation or note; a dictionary reference does not confirm the meaning in this sentence.",
-      "Previously saved expressions are highlighted in later reading. Open the earlier sentences and notes, then return to their sources.",
+      "Import PDF, DOCX, EPUB, Markdown, TXT, SRT and VTT, or bring several materials in a ZIP. Paste English text or import a webpage or YouTube link, then review the extracted preview before saving.",
+      "Tap a word to open its card beside the text, with pronunciation next to the headword and all meanings grouped by part of speech. Related phrases sit under their meanings. On a phone, the selected word stays visible above the card. An offline Wiktionary pack is included, and optional packs are available in Settings.",
+      "Show Chinese translations when needed. Listen sentence by sentence with the current line highlighted, and pause, resume or change speed. Play the original audio when the material includes it.",
+      "Open a saved expression in the two-column archive to see the original sentence, available translation and source. Add a personal explanation or note, and jump back to the article from its source.",
+      "In A Call Before Dinner, tap time in “She made time to call her sister” and open your saved examples. The earlier sentence “I finally made time for a walk by the sea” is there with its source.",
       "Reopen a material at its reading position. After visiting Settings or a saved source, return with your search, page, expanded contexts and lookup state restored.",
       "Keep a few active materials on the desk. Search, filter by tag, sort and page through the full library. Saved expressions and their contexts are paged separately; deleting a material keeps saved sentences, meanings and notes.",
       "Learn English with an English, Chinese, Japanese or German interface. Choose ocean, sage, amber, twilight or midnight, and adjust text size in the reader.",
-      "Materials and saved contexts live locally. Export or restore a backup in Settings; older learning records remain available in History.",
-      "Pair one Mac and one iPhone in Settings → Device sync. Scan the temporary QR code and compare the code on both devices. Reachable paired apps exchange materials, saved contexts, notes, tags and reading positions on the local network."
+      "Export or restore a local backup in Settings. Current builds can include saved attachments in a full backup. Older learning records remain available in History.",
+      "Pair a Mac and iPhone in Settings → Device sync by scanning the temporary QR code and comparing the verification code. Paired apps on the same local network exchange materials, saved contexts, notes, tags and reading positions. Current source builds also transfer covers, retained import originals and original audio."
     ],
     "ui": {
       "files": "Files",
@@ -115,7 +115,7 @@ export const copy={
       "timeNote": "Illustration · not a speed benchmark"
     },
     "privacyTitle": "Local first. Connected when you choose.",
-    "privacyBody": "Materials, saved contexts and local dictionary data stay on your device. Webpage and YouTube imports, online dictionaries, translation and speech may make network requests. Optional cloud services receive the text needed for that action. Mac–iPhone sync transfers learning records directly over the local network; original media and device preferences stay on each device.",
+    "privacyBody": "Your reading library, saved contexts and local dictionaries live on your devices. Explicitly requested web and YouTube imports, online dictionaries, translation and speech can make network requests. Paired Apple devices exchange library data directly over the local network. Device settings, models and credentials are stored separately on each device.",
     "installTitle": "A reading habit starts with one file.",
     "installBody": "Download the notarized macOS v0.4.7 DMG for Apple Silicon or Intel. Windows and Android downloads are available in v0.4.5.",
     "installNote": "Check the release notes and platform installation guide before installing. No public iPhone package is offered.",
@@ -125,7 +125,6 @@ export const copy={
     "footer": "Made for real content. Built in the open.",
     "readme": {
       "heading": "Learn English from your own materials",
-      "quick": "A simple learning loop",
       "demos": "See the workflow",
       "all": "Features",
       "install": "Download & install",
@@ -134,11 +133,15 @@ export const copy={
       "development": "Development",
       "license": "License",
       "demoLinks": [
-        "Read and understand",
-        "Save with context",
-        "Recall on re-encounter"
+        "Import and preview",
+        "A word card next to the text",
+        "Saved sentences and sources",
+        "The same word in a new article"
       ],
-      "limitations": "README screenshots use sample data. The online workspace reuses the current desktop and mobile views with temporary demo data. Real device pairing and native update services are not connected; files, clipboard and speech use browser capabilities and applicable permissions."
+      "limitations": "The online experience supports reading, lookups and saving with sample data. Pairing devices and generating new translations are available in the installed app.",
+      "workspace": "Online experience",
+      "mobileLookup": "See the word card on mobile",
+      "capture": "Screenshots show the current development build with sample materials in desktop and mobile browser viewports."
     },
     "releaseNote": "The macOS v0.4.7 release includes the new reading workspace. iOS testing is distributed through TestFlight."
   },
@@ -189,16 +192,16 @@ export const copy={
       "在 Mac 与 iPhone 之间接续"
     ],
     "descriptions": [
-      "支持 PDF、DOCX、EPUB、Markdown、TXT、SRT、VTT，也可粘贴英文正文、网页链接或 YouTube 链接，检查提取的内容后导入。",
-      "点选单词查词，或选择一段表达查看含义；释义与原文同时可见。 内置离线 Wiktionary「日常通识」包，词典数据约 60.69 MB；可在设置中管理「进阶阅读」和「专业参考」扩展包。",
-      "按需显示或隐藏中文译文，进入听读模式；有来源音频时可播放来源。朗读和翻译需相应服务可用。",
-      "保存单词或一段表达，同时保留原句、句子译文与可用的词典参考。可填写自己的解释或注释；词典参考不等于确认本句含义。",
-      "收藏过的表达会在后续阅读中高亮。打开过去的原句和注释，随时返回当时的材料。",
+      "支持 PDF、DOCX、EPUB、Markdown、TXT、SRT、VTT，也可用 ZIP 批量导入材料。粘贴英文正文，或导入网页、YouTube 链接，预览提取内容后再保存。",
+      "点词即查，发音按钮紧挨词头，释义按词性分组，常见搭配列在对应释义下。手机弹出词卡时，选中的词仍留在浮窗上方。内置离线 Wiktionary「日常通识」包，设置里可管理扩展包。",
+      "按需显示中文译文。逐句听读时高亮正在播放的句子，可暂停、继续或调速。材料带有原音频时，可以播放原声。",
+      "在双栏收藏中选择一个词条，即可查看原句、已有译文和出处。可以补上自己的解释或笔记，点出处回到原文。",
+      "在《A Call Before Dinner》读到 “She made time to call her sister” 时，点 time 打开已保存的例句，就能看到上次在《A Walk by the Sea》收藏的 “I finally made time for a walk by the sea”。",
       "再次打开材料时接着读。从设置或收藏来源返回时，保留搜索、页码、滚动位置、展开例句和查词状态。",
       "桌面只摆正在读的材料；完整材料库支持搜索、标签、排序和分页。已保存词条及例句分别分页。删除材料仍保留已保存的原句、释义和笔记。",
       "学习目标为英语；界面可选中文、英语、日语、德语，支持海湾蓝、鼠尾草绿、琥珀暖光、暮光紫、深夜墨色五种主题，阅读中可调字号。",
-      "材料与语境收藏保存在本地，可在设置中导出与恢复备份；旧学习记录保留在“历史记录”中。",
-      "在“设置 → 设备同步”中配对一台 Mac 和一台 iPhone：扫描临时二维码，在两端核对验证码。连接可达时，材料、语境收藏、注释、标签和阅读位置通过局域网交换。"
+      "在设置里导出或恢复本地备份。当前开发版的完整备份可包含已保存的附件，旧学习记录可在「历史记录」中查看。",
+      "在「设置 → 设备同步」中扫码配对 Mac 和 iPhone，再在两端核对验证码。配对后可通过局域网交换材料、语境收藏、注释、标签和阅读位置。当前开发版也能传输封面、已保留的导入原件和原音频。"
     ],
     "ui": {
       "files": "文件",
@@ -251,7 +254,7 @@ export const copy={
       "timeNote": "流程示意 · 不代表实际推理速度"
     },
     "privacyTitle": "默认本地，需要时再连接。",
-    "privacyBody": "材料、语境收藏与本地词典数据保存在设备上。网页与 YouTube 导入、在线词典、翻译和朗读可能发起联网请求；可选云服务会接收本次操作所需的文本。Mac–iPhone 同步通过局域网直接交换学习资料，媒体原件与设备偏好各自留机。",
+    "privacyBody": "阅读材料、语境收藏与本地词典保存在设备上。主动使用网页或 YouTube 导入、在线词典、翻译和朗读时，可能发起网络请求。配对的 Apple 设备通过局域网直接交换资料。设备设置、模型和凭据各自保存在本机。",
     "installTitle": "一份喜欢的内容，就是起点。",
     "installBody": "macOS v0.4.7 提供 Apple Silicon 和 Intel 的公证 DMG。Windows 与 Android 安装包可在 v0.4.5 下载。",
     "installNote": "安装前请查看版本说明和对应平台的安装指南。暂不提供公开 iPhone 安装包。",
@@ -261,7 +264,6 @@ export const copy={
     "footer": "从真实内容出发，公开构建。",
     "readme": {
       "heading": "用自己的材料读英语",
-      "quick": "简单的学习闭环",
       "demos": "看看实际学习流程",
       "all": "特色功能",
       "install": "下载与安装",
@@ -270,11 +272,15 @@ export const copy={
       "development": "开发",
       "license": "许可证",
       "demoLinks": [
-        "阅读与理解",
-        "保存语境",
-        "重遇回顾"
+        "导入并预览材料",
+        "在原文旁查词",
+        "查看收藏的例句和出处",
+        "在另一篇文章里再次遇见"
       ],
-      "limitations": "README 截图使用样例数据。在线工作区复用当前桌面与手机版界面，使用临时演示数据。不连接真实设备配对与原生更新服务；文件、剪贴板和朗读使用浏览器能力及相应授权。"
+      "limitations": "在线体验可用样例阅读、查词与收藏。设备配对和生成新译文在安装版中使用。",
+      "workspace": "在线体验",
+      "mobileLookup": "查看手机版词卡",
+      "capture": "截图来自当前开发版，使用样例材料和桌面、手机浏览器视口。"
     },
     "releaseNote": "macOS v0.4.7 包含新版阅读工作区。iOS 测试版通过 TestFlight 分发。"
   },
@@ -325,16 +331,16 @@ export const copy={
       "Mac と iPhone で続きを"
     ],
     "descriptions": [
-      "PDF、DOCX、EPUB、Markdown、TXT、SRT、VTTに対応。英語の本文、WebページやYouTubeのリンクも貼り付け、抽出内容を確認して取り込めます。",
-      "単語を選んで辞書を引くか、文章の一部を選んで意味を確認。原文を見ながら読めます。 オフラインのWiktionary「日常・一般知識」を内蔵（辞書データ60.69 MB）。設定から発展的な読書・専門用語パックを管理できます。",
-      "中国語訳の表示を切り替え、聴読モードに入れます。元の音声があれば再生でき、読み上げと翻訳には対応サービスが必要です。",
-      "単語や表現とともに、元の文、文の訳、利用可能な辞書の参照を保存します。自分の説明やメモを添えられます。辞書の参照は、この文の意味を確定するものではありません。",
-      "保存済みの表現が後の読書で強調表示されます。以前の文とメモを開き、元の素材に戻れます。",
+      "PDF、DOCX、EPUB、Markdown、TXT、SRT、VTT に対応し、ZIP から複数の素材をまとめて取り込めます。英語の本文を貼り付けたり、Webページや YouTube のリンクから取得したりして、内容をプレビューしてから保存できます。",
+      "単語をタップすると原文のそばに辞書カードが開きます。発音ボタンは見出し語の隣にあり、語義は品詞別、関連する表現は該当する語義の下に並びます。スマートフォンでも選んだ単語がカードの上に見えます。Wiktionary のオフライン辞書を内蔵し、設定から追加パックも管理できます。",
+      "必要に応じて中国語訳を表示できます。読み上げ中の文は強調表示され、一時停止、再開、速度変更が可能です。素材に元の音声があれば、その音声を再生できます。",
+      "2列の保存一覧で表現を選ぶと、元の文、利用できる訳文と出典を確認できます。自分の説明やメモを添え、出典から元の記事に戻れます。",
+      "『A Call Before Dinner』の “She made time to call her sister” で time をタップし、保存した例文を開きます。前に『A Walk by the Sea』で保存した “I finally made time for a walk by the sea” が出典とともに表示されます。",
       "素材を開き直すと、前回の読書位置に戻ります。設定や保存した出典から戻ると、検索、ページ、スクロール位置、展開した例文と辞書の状態も復元します。",
       "読んでいる素材だけをデスクに置き、ライブラリ全体は検索、タグ、並べ替え、ページで探せます。保存した表現と例文は別々にページ分け。素材を削除しても、保存した原文、意味、メモは残ります。",
       "学習対象は英語です。表示言語は英語・中国語・日本語・ドイツ語。5つのテーマと読書画面の文字サイズを選べます。",
-      "素材と保存した文脈は端末内に保管。設定からバックアップを入出力でき、以前の学習記録は履歴に残ります。",
-      "設定の「デバイス同期」で Mac 1台と iPhone 1台をペアリング。期限付きQRコードを読み取り、両端末でコードを照合します。接続可能な間、素材・文脈・メモ・タグ・読書位置をローカルネットワークで交換します。"
+      "設定からローカルバックアップをエクスポート、復元できます。現在の開発版では完全バックアップに保存済みの添付ファイルも含められます。過去の学習記録は履歴で確認できます。",
+      "設定の「デバイス同期」で QR コードを読み取り、両端末で確認コードを照合します。ペアリング済みの Mac と iPhone は、同じローカルネットワークで素材、保存した文脈、メモ、タグ、読書位置を交換します。現在の開発版では表紙、保持した元ファイル、元の音声も転送できます。"
     ],
     "ui": {
       "files": "ファイル",
@@ -387,7 +393,7 @@ export const copy={
       "timeNote": "説明用 · 推論速度の実測ではありません"
     },
     "privacyTitle": "基本はローカル。接続は自分で選ぶ。",
-    "privacyBody": "素材、保存した文脈、ローカル辞書は端末に残ります。WebページやYouTubeの取得、オンライン辞書、翻訳、読み上げは通信する場合があります。任意のクラウドサービスには、その操作に必要な文章が送られます。Mac–iPhone 同期はローカルネットワークで資料を直接交換し、元のメディアと端末設定は各端末に残ります。",
+    "privacyBody": "読書素材、保存した文脈、ローカル辞書は端末に保存します。Webページや YouTube の取り込み、オンライン辞書、翻訳、読み上げを利用する際には通信が発生することがあります。ペアリングした Apple 端末はローカルネットワーク内で直接データを交換します。端末の設定、モデル、認証情報は各端末に保存します。",
     "installTitle": "読みたい素材が、はじまり。",
     "installBody": "macOS v0.4.7 では、Apple Silicon と Intel 向けの公証済み DMG をダウンロードできます。Windows と Android 向けは v0.4.5 を利用できます。",
     "installNote": "導入前にリリースノートと環境別のインストール案内を確認してください。公開 iPhone パッケージはありません。",
@@ -397,7 +403,6 @@ export const copy={
     "footer": "本物のコンテンツから。オープンに開発。",
     "readme": {
       "heading": "自分の素材で英語を読む",
-      "quick": "シンプルな学習の流れ",
       "demos": "学習の流れを見る",
       "all": "主な機能",
       "install": "ダウンロードとインストール",
@@ -406,11 +411,15 @@ export const copy={
       "development": "開発",
       "license": "ライセンス",
       "demoLinks": [
-        "読書と理解",
-        "文脈を保存",
-        "再会して思い出す"
+        "素材の取り込みとプレビュー",
+        "原文のそばで辞書を引く",
+        "保存した例文と出典を開く",
+        "別の記事で同じ単語に出会う"
       ],
-      "limitations": "README の画面はサンプルデータです。オンラインは現在のデスクトップ・モバイル画面と一時的なデモデータを使います。実際の端末ペアリングやネイティブ更新サービスには接続せず、ファイル・クリップボード・読み上げはブラウザの機能と必要な許可を使います。"
+      "limitations": "ブラウザ体験ではサンプルを使った読書、辞書検索、保存ができます。端末のペアリングと新規翻訳の生成はインストール版で利用できます。",
+      "workspace": "ブラウザで試す",
+      "mobileLookup": "スマートフォンの辞書カードを見る",
+      "capture": "スクリーンショットは現在の開発版を、サンプル素材とデスクトップ・スマートフォンのブラウザ表示で撮影したものです。"
     },
     "releaseNote": "macOS v0.4.7 には新しい読書ワークスペースが含まれます。iOS ベータ版は TestFlight で配布しています。"
   },
@@ -461,16 +470,16 @@ export const copy={
       "Zwischen Mac und iPhone weiterlesen"
     ],
     "descriptions": [
-      "Importiere PDF, DOCX, EPUB, Markdown, TXT, SRT oder VTT. Füge englischen Text, einen Webseiten- oder YouTube-Link ein und prüfe den extrahierten Inhalt vor dem Import.",
-      "Wähle ein Wort für die Wörterbuchsuche oder eine Passage für ihre Bedeutung. Der Originaltext bleibt sichtbar. Das Offline-Paket Alltag & Allgemeinwissen von Wiktionary ist enthalten (60,69 MB Wörterbuchdaten). Optionale Lektüre- und Fachpakete verwaltest du in den Einstellungen.",
-      "Blende chinesische Übersetzungen ein oder aus und starte den Hörmodus. Quellaudio wird verwendet, wenn verfügbar; Sprachausgabe und Übersetzung benötigen die jeweiligen Dienste.",
-      "Speichere Wörter oder Passagen mit Originalsatz, Satzübersetzung und verfügbarer Wörterbuchreferenz. Ergänze eine eigene Erklärung oder Notiz; die Referenz bestätigt keine Bedeutung für diesen Satz.",
-      "Gespeicherte Ausdrücke werden beim späteren Lesen hervorgehoben. Öffne frühere Sätze und Notizen und kehre zu ihrer Quelle zurück.",
+      "Importiere PDF, DOCX, EPUB, Markdown, TXT, SRT und VTT oder mehrere Materialien als ZIP. Füge englischen Text ein oder importiere einen Webseiten- oder YouTube-Link. Prüfe die Vorschau vor dem Speichern.",
+      "Tippe auf ein Wort, um die Wörterbuchkarte neben dem Text zu öffnen. Die Aussprache steht neben dem Stichwort, Bedeutungen sind nach Wortarten gruppiert und Wendungen stehen unter der passenden Bedeutung. Auf dem Smartphone bleibt das gewählte Wort oberhalb der Karte sichtbar. Ein Offline-Wörterbuch auf Basis von Wiktionary ist enthalten. Weitere Pakete findest du in den Einstellungen.",
+      "Blende bei Bedarf die chinesische Übersetzung ein. Beim Vorlesen wird der aktuelle Satz hervorgehoben. Du kannst pausieren, fortsetzen oder das Tempo ändern. Enthält das Material Originalaudio, kannst du es direkt abspielen.",
+      "Wähle im zweispaltigen Archiv einen gespeicherten Ausdruck aus. Dort siehst du den Originalsatz, die vorhandene Übersetzung und die Quelle. Du kannst eine eigene Erklärung ergänzen und über die Quelle zum Artikel zurückkehren.",
+      "Tippe in A Call Before Dinner bei „She made time to call her sister“ auf time und öffne deine gespeicherten Beispiele. Dort findest du den früheren Satz „I finally made time for a walk by the sea“ mit seiner Quelle.",
       "Öffne ein Material an der letzten Leseposition. Nach einem Besuch in den Einstellungen oder einer gespeicherten Quelle bleiben Suche, Seite, Scrollposition, ausgeklappte Kontexte und Wörterbuchansicht beim Zurückkehren erhalten.",
       "Behalte wenige aktive Materialien auf dem Schreibtisch. Durchsuche die ganze Bibliothek mit Tags, Sortierung und Seiten. Gespeicherte Ausdrücke und Kontexte haben eigene Seiten. Beim Löschen eines Materials bleiben gespeicherte Sätze, Bedeutungen und Notizen erhalten.",
       "Die Lernsprache ist Englisch. Die Oberfläche bietet Englisch, Chinesisch, Japanisch und Deutsch, fünf Themen und einstellbare Schriftgrößen im Lesebereich.",
-      "Materialien und gespeicherte Kontexte liegen lokal. Exportiere oder stelle Backups in den Einstellungen wieder her; frühere Lernaufzeichnungen bleiben im Verlauf verfügbar.",
-      "Kopple einen Mac und ein iPhone unter Einstellungen → Gerätesynchronisierung. Scanne den zeitlich begrenzten QR-Code und vergleiche den Code auf beiden Geräten. Erreichbare Apps tauschen Materialien, Kontexte, Notizen, Tags und Lesepositionen im lokalen Netzwerk aus."
+      "Exportiere oder stelle in den Einstellungen ein lokales Backup wieder her. Aktuelle Entwicklungsbuilds können gespeicherte Anhänge in eine vollständige Sicherung aufnehmen. Ältere Lernaufzeichnungen findest du im Verlauf.",
+      "Kopple einen Mac und ein iPhone unter Einstellungen → Gerätesynchronisierung per QR-Code und bestätige den Code auf beiden Geräten. Gekoppelte Apps tauschen Materialien, Kontexte, Notizen, Tags und Lesepositionen im lokalen Netzwerk aus. Aktuelle Entwicklungsbuilds übertragen auch Titelbilder, aufbewahrte Originaldateien und Originalaudio."
     ],
     "ui": {
       "files": "Dateien",
@@ -523,7 +532,7 @@ export const copy={
       "timeNote": "Darstellung · kein Geschwindigkeitstest"
     },
     "privacyTitle": "Lokal zuerst. Verbunden, wenn du willst.",
-    "privacyBody": "Materialien, gespeicherte Kontexte und lokale Wörterbücher bleiben auf deinem Gerät. Webseiten- und YouTube-Import, Online-Wörterbücher, Übersetzung und Sprachausgabe können Netzwerkzugriffe auslösen. Optionale Cloud-Dienste erhalten den für die Aktion benötigten Text. Die Mac–iPhone-Synchronisierung überträgt Lerndaten direkt im lokalen Netzwerk; Originalmedien und Geräteeinstellungen bleiben jeweils vor Ort.",
+    "privacyBody": "Lesematerialien, gespeicherte Kontexte und lokale Wörterbücher liegen auf deinen Geräten. Beim Import aus dem Web oder von YouTube sowie bei Online-Wörterbüchern, Übersetzungen und Sprachausgabe können Netzwerkzugriffe anfallen. Gekoppelte Apple-Geräte tauschen Bibliotheksdaten direkt im lokalen Netzwerk aus. Geräteeinstellungen, Modelle und Zugangsdaten bleiben auf dem jeweiligen Gerät.",
     "installTitle": "Eine interessante Datei ist der Anfang.",
     "installBody": "Für macOS v0.4.7 gibt es notarisierte DMG-Dateien für Apple Silicon und Intel. Windows und Android sind als v0.4.5 verfügbar.",
     "installNote": "Lies vor der Installation die Release-Hinweise und die Plattformanleitung. Ein öffentliches iPhone-Paket wird noch nicht angeboten.",
@@ -533,7 +542,6 @@ export const copy={
     "footer": "Echte Inhalte. Offen entwickelt.",
     "readme": {
       "heading": "Englisch mit eigenen Materialien lesen",
-      "quick": "Ein einfacher Lernkreislauf",
       "demos": "Den Lernweg ansehen",
       "all": "Funktionen",
       "install": "Download und Installation",
@@ -542,11 +550,15 @@ export const copy={
       "development": "Entwicklung",
       "license": "Lizenz",
       "demoLinks": [
-        "Lesen und verstehen",
-        "Mit Kontext speichern",
-        "Beim Wiedersehen erinnern"
+        "Material importieren und prüfen",
+        "Wörter direkt neben dem Text nachschlagen",
+        "Gespeicherte Beispiele und Quellen öffnen",
+        "Das gleiche Wort in einem anderen Artikel entdecken"
       ],
-      "limitations": "README-Screenshots verwenden Beispieldaten. Online werden die aktuellen Desktop- und Mobilansichten mit temporären Demodaten genutzt. Echte Gerätekopplung und native Update-Dienste sind nicht verbunden. Dateien, Zwischenablage und Sprachausgabe nutzen Browserfunktionen und erforderliche Berechtigungen."
+      "limitations": "In der Browser-Demo kannst du mit Beispieldaten lesen, nachschlagen und speichern. Gerätekopplung und neue Übersetzungen sind in der installierten App verfügbar.",
+      "workspace": "Im Browser ausprobieren",
+      "mobileLookup": "Wörterbuchkarte auf dem Smartphone ansehen",
+      "capture": "Die Screenshots zeigen den aktuellen Entwicklungsbuild mit Beispieldaten in Desktop- und Smartphone-Browseransichten."
     },
     "releaseNote": "macOS v0.4.7 enthält den neuen Lesearbeitsplatz. Die iOS-Beta wird über TestFlight verteilt."
   }
