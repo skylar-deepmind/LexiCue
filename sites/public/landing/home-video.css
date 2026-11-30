@@ -1,0 +1,153 @@
+.lv-play { width:0; height:0; display:inline-block; border-block:5px solid transparent; border-left:8px solid currentColor; }
+.lv-play-fallback { margin:0; padding:10px 16px; font-size:14px; }
+
+#lexicue-homepage-feature-demos .lv-motion-devices { aspect-ratio: 1.88; margin-top: 24px; }
+#lexicue-homepage-feature-demos .lv-motion-devices .lr-computer { width: 78%; top: 1%; left: 3.5%; transform: rotate(-1.3deg); }
+.lv-motion-screen { position: relative; border-radius: 7px; overflow: hidden; background: #f8fbf7; }
+.lv-motion-screen video { display: block; width: 100%; aspect-ratio: 8 / 5; }
+#lexicue-homepage-feature-demos .lv-motion-devices .lr-phone { right: 2.35%; top: 16.5%; width: 20%; }
+
+.lv-phone-screen {
+  position: relative; aspect-ratio: 429 / 850; isolation: isolate; overflow: hidden;
+  border-radius: clamp(10px, 2.3cqw, 24px); background: #fbfaf7;
+}
+.lv-phone-screen img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 130ms ease-out;
+}
+.lv-phone-screen img[data-active] { opacity: 1; z-index: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .lv-phone-screen img { transition: none; }
+}
+
+
+.lv-tour {
+  background: radial-gradient(ellipse at 90% 45%, #deeee6, transparent 65%), #f1f6ee;
+  border-top: 1px solid #c9dacf; border-bottom: 1px solid #ccdcd0;
+  scroll-margin-top: calc(var(--header-height, 0px) + 14px); padding: 40px 0 35px;
+}
+#lexicue-homepage-feature-demos .lv-tour h2 { font-size: clamp(30px, 5vw, 48px); }
+.lv-tour-layout { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(0, 3.35fr); gap: 22px; margin-top: 21px; align-items: start; }
+.lv-chapters { display: grid; gap: 2px; border-top: 1px solid #ceddd2; }
+.lv-chapters button {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: start;
+  width: 100%; min-height: 52px; border: 0; border-bottom: 1px solid #ceddd2; background: transparent;
+  padding: 7px 9px; color: #213d30; font: inherit; cursor: pointer;
+}
+.lv-chapters button:hover { background: #f8fbf7; }
+.lv-chapters button[aria-pressed="true"] { background: #dfede1; box-shadow: inset 3px 0 #456b57; }
+.lv-chapters strong { font-size: 15px; font-weight: 650; }
+.lv-chapters span { color: #486659; font-size: 13px; font-variant-numeric: tabular-nums; }
+.lv-tour-frame { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 13px; background: #162f27; border: 1px solid #a6bdb0; box-shadow: 0 13px 29px #284b3c29; }
+.lv-tour-player { display: block; width: 100%; height: 100%; }
+.lv-tour-trigger {
+  position: absolute; display: inline-flex; gap: 10px; align-items: center; min-height: 44px;
+  bottom: 13px; left: 13px; padding-inline: 13px; border: 1px solid #eee; border-radius: 8px;
+  background: #f8faf5; color: #24513e; font: inherit; font-weight: 650; cursor: pointer;
+  box-shadow: 0 4px 11px #29493945;
+}
+.lv-tour-trigger:hover { background: #e8f4ec; }
+.lv-tour-trigger[hidden] { display: none; }
+#lexicue-homepage-feature-demos .lv-tour-caption { padding-top: 11px; color: #345346; font-size: 14px; min-height: 32px; }
+
+@media (max-width: 730px) {
+  .lv-tour-layout { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .lv-tour-media { grid-row: 1; }
+  .lv-chapters { display: flex; flex-wrap: wrap; gap: 4px; border: 0; }
+  .lv-chapters button { width: auto; min-height: 44px; gap: 7px; padding-inline: 8px; border-radius: 6px; border: 1px solid #d6e2d7; }
+  .lv-chapters button[aria-pressed="true"] { box-shadow: none; border-color: #9bb5a3; }
+  .lv-chapters strong { font-size: 13px; }
+  .lv-chapters span { font-size: 12px; }
+  .lv-tour { padding-block: 26px; }
+  #lexicue-homepage-feature-demos .lv-motion-devices { aspect-ratio: 1.75; margin-top: 19px; }
+  #lexicue-homepage-feature-demos .lv-motion-devices .lr-computer { top: 5%; }
+  #lexicue-homepage-feature-demos .lv-motion-devices .lr-phone { top: 12%; width: 23%; right: 0; }
+}
+
+
+#lexicue-homepage-feature-demos .lr-top.lr-wrap { padding-right: 0; gap: 12px; }
+.lv-header-actions { display:flex; align-items:center; justify-content:flex-end; gap:clamp(3px, .85vw, 12px); }
+.lv-settings { position:relative; }
+.lv-settings > summary {
+  display:flex; align-items:center; justify-content:center; min-height:44px;
+  padding-inline:8px; cursor:pointer; white-space:nowrap;
+  list-style:none; font-weight:560; font-size:14px;
+}
+.lv-settings > summary::-webkit-details-marker { display:none; }
+.lv-settings > summary:hover, .lv-settings[open] > summary { color:var(--green); text-decoration:underline; text-underline-offset:4px; }
+:is(.lv-settings :is(summary,button), .lv-theme, .lv-download):focus-visible { outline:2px solid var(--settings-focus,#3270a7); outline-offset:2px; }
+.lv-theme {
+  display:grid; place-items:center; width:44px; height:44px; padding:0;
+  border:0; border-radius:8px; background:none; color:inherit; cursor:pointer;
+}
+.lv-theme:hover { background:var(--settings-hover,#e9eee5); }
+.lv-theme .lv-moon, [data-appearance="dark"] .lv-theme .lv-sun { display:none; }
+[data-appearance="dark"] .lv-theme .lv-moon { display:block; }
+.lv-options {
+  position:absolute; z-index:5; inset-inline-end:0; top:100%; min-width:168px; width:max-content;
+  max-width: calc(100vw - 24px); max-height: min(420px, 73vh);
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  padding:4px; border:1px solid var(--edge); border-radius:10px;
+  background:var(--settings-surface,#fdfdf8); box-shadow:0 10px 28px #0d231c24;
+}
+.lv-options button {
+  display:flex; align-items:center; justify-content:space-between; gap:15px; min-height:41px; width:100%;
+  border:0; border-radius:6px; padding:8px 12px; background:transparent; color:inherit;
+  text-align:start; font:inherit; font-size:14px; cursor:pointer;
+}
+.lv-options button:hover, .lv-options button[aria-pressed="true"] { background:var(--settings-hover,#e9eee5); }
+.lv-options button[aria-pressed="true"]::after { content:'✓'; color:var(--green); }
+.lv-end-actions { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-top:15px; }
+#lexicue-homepage-feature-demos .lv-end-actions .lr-cta { margin-top:0; }
+#lexicue-homepage-feature-demos .lv-end-actions .lv-download {
+  display:inline-flex; align-items:center; min-height:44px; padding:6px 13px; white-space:nowrap;
+  border:1px solid var(--edge); border-radius:8px; font-size:14px; font-weight:640;
+}
+#lexicue-homepage-feature-demos .lv-end-actions .lv-download:hover { background:var(--settings-hover,#e9eee5); }
+#lexicue-homepage-feature-demos .lr-hero h1 em { white-space:normal; }
+
+#lexicue-homepage-feature-demos .lr-site .lr-feature h3 span { white-space:normal; overflow-wrap:anywhere; }
+#lexicue-homepage-feature-demos .lr-site .lr-playbar { background:transparent; box-shadow:none; border:0; padding:0; top:77%; }
+
+html[data-appearance="dark"], html[data-appearance="dark"] body { color-scheme:dark; background:#18231e; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-site {
+  color-scheme:dark; background:#18231e; --ink:#e9f0e7; --muted:#afc4b7; --green:#b3dfc3;
+  --edge:#486157; --sentence-highlight:#3c5a49; --settings-surface:#202f28; --settings-hover:#2d4036;
+  --settings-focus:#96c8ef;
+}
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-hero {
+  border-color:#344a41;
+  background:radial-gradient(ellipse at 85% 90%,#38584c,transparent 62%),radial-gradient(ellipse at 10% 74%,#304751,transparent 63%),linear-gradient(#19241f,#23372f);
+}
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-feature { border-color:#354b41; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-panel {
+  background:radial-gradient(ellipse at 88% 17%,#374d43,transparent 65%),linear-gradient(120deg,#28382c,#21332d);
+}
+html[data-appearance="dark"] #lexicue-homepage-feature-demos :is(.lr-snippet,.lr-document,.lr-listen-lines,.lr-current-line,.lr-flying-line,.lr-save-card,.lr-today,.lr-memory) {
+  background:#23352d; border-color:#526d60; box-shadow:0 12px 27px #090e0c55;
+}
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-document span { background:#3b5345; color:#d8ede0; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos mark { background:#45634e; box-shadow:0 2px #6f9b7d; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-playbar i { background:#456557; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-playbar i::before { background:#9bd4ae; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-end {
+  border-color:#39534a; background:radial-gradient(ellipse at 84% 79%,#3a534a,transparent 70%),linear-gradient(130deg,#1d2b24,#283e36);
+}
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-cta { background:#a9d4b8; color:#162820; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-cta:hover { background:#bee8cb; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos :is(.lr-computer,.lr-phone) { border-color:#607c70; background:#384c43; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos :is(.lr-devices video,.lr-devices img,.lr-end-art img,.lv-tour-frame video,.lr-clip-preview,.lr-batch-preview) { filter:brightness(.78) saturate(.88); }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lr-screen { background:#a8b6ad; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lv-tour {
+  background:#22352d; border-color:var(--edge);
+}
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lv-chapters { border-color:var(--edge); }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lv-chapters button { border-color:var(--edge); color:var(--ink); }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lv-chapters button[aria-pressed="true"],
+html[data-appearance="dark"] #lexicue-homepage-feature-demos .lv-chapters button:hover { background:#3b5548; }
+html[data-appearance="dark"] #lexicue-homepage-feature-demos :is(.lv-chapters span,.lv-tour-caption) { color:var(--muted); }
+
+@media (max-width:400px) {
+  #lexicue-homepage-feature-demos .lr-top.lr-wrap { gap:6px; }
+  .lv-settings > summary { font-size:13px; padding-inline:6px; }
+}

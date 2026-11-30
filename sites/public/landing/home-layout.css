@@ -1,0 +1,231 @@
+html, body { margin:0; min-height:100%; background:#f8f8f1; }
+body { color-scheme:light; }
+
+#lexicue-homepage-feature-demos { font: 15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+  #lexicue-homepage-feature-demos * { box-sizing: border-box; }
+  #lexicue-homepage-feature-demos .lr-site {
+    --ink:#1a3028; --muted:#4b6257; --green:#24563f; --edge:#b6cbbd; --ease:cubic-bezier(.22,.68,.16,1);
+    container:lr-page / inline-size; color-scheme:light; background:#f8f8f1; color:var(--ink); text-align:start;
+  }
+  #lexicue-homepage-feature-demos :where(h1,h2,h3,p,figure,blockquote) { margin:0; color:inherit; }
+  #lexicue-homepage-feature-demos a { color:inherit; text-decoration:none; }
+  #lexicue-homepage-feature-demos a:focus-visible { outline:2px solid #2f69a9; outline-offset:4px; }
+  #lexicue-homepage-feature-demos img { display:block; width:100%; height:auto; }
+  #lexicue-homepage-feature-demos .lr-wrap { width:min(928px,calc(100% - 88px)); margin-inline:auto; }
+  #lexicue-homepage-feature-demos .lr-top { display:flex; align-items:center; justify-content:space-between; min-height:59px; padding-right:48px; }
+  #lexicue-homepage-feature-demos .lr-top a { display:inline-flex; align-items:center; min-height:44px; font-size:14px; }
+  #lexicue-homepage-feature-demos .lr-top a:hover { text-decoration:underline; text-underline-offset:.25em; }
+  #lexicue-homepage-feature-demos .lr-brand { display:flex; align-items:center; gap:8px; font-size:20px; font-weight:720; letter-spacing:-.045em; }
+  #lexicue-homepage-feature-demos .lr-brand img { width:28px; }
+  #lexicue-homepage-feature-demos .lr-hero {
+    padding:33px 0 15px; border-top:1px solid #dbe5da; text-align:center; overflow:clip;
+    background:radial-gradient(ellipse at 89% 92%,#a9cfc6,transparent 59%),radial-gradient(ellipse at 12% 74%,#c8dfe8,transparent 63%),linear-gradient(#f7f9f2,#dfebe2);
+  }
+  #lexicue-homepage-feature-demos h1 { font-size:clamp(32px,6.15cqw,67px); font-weight:735; line-height:1.1; letter-spacing:-.074em; text-wrap:balance; }
+  #lexicue-homepage-feature-demos h1 em { font-style:normal; white-space:nowrap; color:var(--green); }
+  #lexicue-homepage-feature-demos .lr-cta {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; margin-top:15px;
+    background:#214f40; color:#f7fbf6; padding:7px 14px; border-radius:8px; font-size:14px; font-weight:640;
+  }
+  #lexicue-homepage-feature-demos .lr-cta:hover { background:#326452; }
+  #lexicue-homepage-feature-demos .lr-devices {
+    position:relative; width:min(100%,894px); aspect-ratio:2; margin:24px auto 0; isolation:isolate;
+  }
+  #lexicue-homepage-feature-demos .lr-computer {
+    position:absolute; top:1%; left:1%; width:86%; transform:rotate(-1.7deg);
+    border:1px solid #879f94; border-radius:clamp(8px,1.7cqw,18px); padding:5px; overflow:hidden;
+    background:#e5eee8; box-shadow:0 17px 42px #304a3e37,0 2px 7px #304a3e26;
+  }
+  #lexicue-homepage-feature-demos .lr-rail { display:flex; align-items:center; gap:4px; height:clamp(9px,1.65cqw,16px); padding-inline:5px; }
+  #lexicue-homepage-feature-demos .lr-rail i { width:clamp(3px,.49cqw,5px); aspect-ratio:1; border-radius:50%; background:#849e92; }
+  #lexicue-homepage-feature-demos .lr-screen {
+    display:grid; grid-template-columns:minmax(0,52fr) minmax(0,48fr); gap:3%; align-items:center;
+    min-height:clamp(106px,32cqw,333px); background:#fdfdfc; border-radius:6px; padding:2.8% 9% 2.8% 3%;
+  }
+  #lexicue-homepage-feature-demos .lr-hero-dictionary {
+    justify-self:center; border:1px solid #c2d1c8; border-radius:9px; box-shadow:0 5px 17px #314e3c26;
+  }
+  #lexicue-homepage-feature-demos .lr-phone {
+    position:absolute; top:14%; right:1%; width:19.5%; padding:clamp(3px,.55cqw,6px);
+    border:1px solid #597265; border-radius:clamp(13px,2.8cqw,29px); background:#3f594f;
+    transform:rotate(3.5deg); box-shadow:0 15px 34px #29443942; overflow:hidden;
+  }
+  #lexicue-homepage-feature-demos .lr-phone img { border-radius:clamp(10px,2.3cqw,24px); }
+  #lexicue-homepage-feature-demos .lr-flow { padding-block:32px 35px; }
+  #lexicue-homepage-feature-demos h2 { font-size:clamp(28px,4.6cqw,51px); font-weight:715; line-height:1.1; letter-spacing:-.065em; text-wrap:balance; }
+  #lexicue-homepage-feature-demos .lr-feature-list { margin-top:16px; }
+  #lexicue-homepage-feature-demos .lr-feature {
+    padding-block:24px; display:grid; grid-template-columns:minmax(0,26fr) minmax(0,74fr);
+    align-items:center; gap:clamp(18px,3cqw,35px); border-top:1px solid #d5e0d3;
+  }
+  #lexicue-homepage-feature-demos .lr-feature:nth-child(even) { grid-template-columns:minmax(0,74fr) minmax(0,26fr); }
+  #lexicue-homepage-feature-demos .lr-feature:nth-child(even) h3 { grid-column:2; grid-row:1; }
+  #lexicue-homepage-feature-demos .lr-feature:nth-child(even) .lr-panel { grid-column:1; grid-row:1; }
+  #lexicue-homepage-feature-demos .lr-feature h3 { font-size:clamp(21px,2.8cqw,31px); line-height:1.18; letter-spacing:-.036em; font-weight:700; text-wrap:balance; }
+  #lexicue-homepage-feature-demos .lr-feature h3 span { display:block; white-space:nowrap; }
+  #lexicue-homepage-feature-demos .lr-panel {
+    position:relative; isolation:isolate; container-type:inline-size; overflow:hidden; aspect-ratio:2.53;
+    background:radial-gradient(ellipse at 88% 17%,#d2e6de,transparent 65%),linear-gradient(120deg,#ecefdf,#dfebe6);
+    border:1px solid var(--edge); border-radius:13px;
+  }
+  #lexicue-homepage-feature-demos .lr-demonstration { position:absolute; inset:0; isolation:isolate; }
+  #lexicue-homepage-feature-demos .lr-demonstration img { position:absolute; }
+  #lexicue-homepage-feature-demos .lr-source-name { color:var(--green); font-size:clamp(11px,1.42cqw,15px); font-weight:670; }
+  #lexicue-homepage-feature-demos .lr-snippet {
+    position:absolute; left:7%; top:25%; width:38%; border:1px solid var(--edge); border-radius:11px;
+    background:#fbfcf6; box-shadow:0 12px 29px #35534627; padding:clamp(11px,2.5cqw,29px); transform:rotate(-4deg);
+  }
+  #lexicue-homepage-feature-demos .lr-panel :is(blockquote,p) { font:400 clamp(14px,2.4cqw,26px)/1.18 Georgia,"Times New Roman",serif; }
+  #lexicue-homepage-feature-demos .lr-snippet blockquote { margin-top:8px; }
+  #lexicue-homepage-feature-demos .lr-import-arrow { position:absolute; top:43%; left:47%; color:var(--green); font-size:clamp(19px,3.2cqw,34px); }
+  #lexicue-homepage-feature-demos .lr-clip-preview {
+    left:55%; top:33%; width:38%; max-height:68%; object-fit:contain; border-radius:10px;
+    box-shadow:0 9px 24px #35534630;
+  }
+  #lexicue-homepage-feature-demos .lr-documents { position:absolute; left:7%; top:20%; width:42%; display:grid; gap:9px; }
+  #lexicue-homepage-feature-demos .lr-document {
+    display:flex; gap:9px; align-items:center; padding:clamp(6px,1.35cqw,13px); border:1px solid #b3cbbb;
+    background:#fcfdf7; border-radius:8px; box-shadow:0 4px 11px #35534617; font-size:clamp(11px,1.72cqw,16px);
+    overflow-wrap:anywhere;
+  }
+  #lexicue-homepage-feature-demos .lr-document span { background:#e0eee3; color:#285741; border-radius:4px; padding:2px 5px; font-size:.84em; font-weight:690; }
+  #lexicue-homepage-feature-demos .lr-archive { position:relative; }
+  #lexicue-homepage-feature-demos .lr-members {
+    display:grid; gap:4px; margin:5px 0 0 13px; padding-left:11px; border-left:1px solid #9bbbaa;
+    color:var(--muted); font-size:clamp(10px,1.5cqw,15px); overflow-wrap:anywhere;
+  }
+  #lexicue-homepage-feature-demos .lr-batch-preview {
+    left:54%; top:26%; width:37%; max-height:70%; object-fit:contain; border:1px solid #b3cbbb;
+    border-radius:9px; box-shadow:0 9px 22px #35534628;
+  }
+  #lexicue-homepage-feature-demos img.lr-scene-back {
+    z-index:-1; width:105%; left:-1%; top:-16%; transform:perspective(900px) rotateX(12deg) rotate(-6deg);
+    filter:blur(3.5px) saturate(.75); opacity:.4;
+    mask-image:linear-gradient(180deg,transparent,#000 31%,#000 70%,transparent 89%);
+  }
+  #lexicue-homepage-feature-demos .lr-listen-lines {
+    position:absolute; left:9%; right:9%; top:22%; display:grid; gap:10px;
+    border:1px solid var(--edge); border-radius:11px; background:#fbfcf6; box-shadow:0 14px 34px #3553462d;
+    padding:clamp(12px,2.4cqw,25px);
+  }
+  #lexicue-homepage-feature-demos .lr-listen-lines p { padding:5px 8px; border-radius:6px; transition:background-color .24s linear; }
+  #lexicue-homepage-feature-demos .lr-playbar {
+    position:absolute; width:29%; left:35.5%; top:74%; display:flex; align-items:center; gap:10px;
+    padding:6px 10px; background:#f9fbf6; color:var(--green); border:1px solid var(--edge);
+    border-radius:8px; box-shadow:0 5px 14px #35534629; font-size:clamp(11px,1.6cqw,16px); font-weight:650;
+  }
+  #lexicue-homepage-feature-demos .lr-playbar i { flex:1; height:3px; border-radius:5px; background:#d5e5da; overflow:hidden; }
+  #lexicue-homepage-feature-demos .lr-playbar i::before {
+    content:""; display:block; width:100%; height:100%; background:#508767;
+    transform:scaleX(.87); transform-origin:left;
+  }
+  #lexicue-homepage-feature-demos .lr-listen-lines p:last-child { background:var(--sentence-highlight, #cfe4d7); }
+  #lexicue-homepage-feature-demos :is(.lr-current-line,.lr-flying-line,.lr-save-card,.lr-today,.lr-memory) {
+    position:absolute; border:1px solid #adc7b9; border-radius:10px; background:#fbfcf7; box-shadow:0 12px 30px #34534733;
+    padding:clamp(9px,2cqw,21px);
+  }
+  #lexicue-homepage-feature-demos :is(.lr-current-line,.lr-flying-line) {
+    left:7%; top:19%; width:68%; font:400 clamp(14px,2.55cqw,27px)/1.17 Georgia,serif;
+  }
+  #lexicue-homepage-feature-demos .lr-flying-line { z-index:2; pointer-events:none; opacity:0; --flight-x:48%; --flight-y:135%; --flight-scale:.67; }
+  #lexicue-homepage-feature-demos .lr-save-card { left:42%; top:42%; width:50%; }
+  #lexicue-homepage-feature-demos .lr-save-card b { font:600 clamp(19px,3.25cqw,35px)/1.2 Georgia,serif; margin-right:.4em; }
+  #lexicue-homepage-feature-demos :is(.lr-save-card,.lr-memory) strong { display:inline-block; color:var(--green); font-size:clamp(12px,1.6cqw,17px); }
+  #lexicue-homepage-feature-demos :is(.lr-save-card,.lr-today,.lr-memory) p { margin-top:5px; }
+  #lexicue-homepage-feature-demos .lr-today { top:16%; left:6%; width:73%; }
+  #lexicue-homepage-feature-demos .lr-memory { top:52%; left:36%; width:57%; }
+  #lexicue-homepage-feature-demos .lr-memory strong { margin-top:5px; }
+  #lexicue-homepage-feature-demos mark { color:inherit; background:#c9e4d1; box-shadow:0 2px #6b9e83; box-decoration-break:clone; }
+  #lexicue-homepage-feature-demos .lr-panel[data-armed]:not([data-started]) :is(.lr-clip-preview,.lr-members,.lr-batch-preview,.lr-save-card,.lr-memory) { opacity:0; }
+  #lexicue-homepage-feature-demos .lr-panel[data-armed]:not([data-started]) .lr-listen-lines p:first-child { background:var(--sentence-highlight, #cfe4d7); }
+  #lexicue-homepage-feature-demos .lr-panel[data-armed]:not([data-started]) .lr-listen-lines p:last-child { background:transparent; }
+  #lexicue-homepage-feature-demos .lr-panel[data-armed]:not([data-started]) .lr-playbar i::before { transform:scaleX(.12); }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-clip-preview { animation: lr-preview-in .65s .34s var(--ease) both; }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-members { animation: lr-extract .62s .27s var(--ease) both; }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-batch-preview { animation: lr-preview-in .66s .74s var(--ease) both; }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-listen-lines p:first-child { animation: lr-highlight-first 3.65s linear both; }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-listen-lines p:last-child { animation: lr-highlight-next 3.65s linear both; }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-playbar i::before { animation: lr-reading-progress 3.65s linear both; }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-flying-line { animation: lr-tuck-line 1.23s .20s var(--ease) both; }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-save-card { animation: lr-preview-in .60s 1.09s var(--ease) both; }
+  #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-memory { animation: lr-preview-in .74s .64s var(--ease) both; }
+  @keyframes lr-preview-in { from { opacity:0; transform:translate(6%,8%) scale(.97); } to { opacity:1; transform:none; } }
+  @keyframes lr-extract { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:none; } }
+  @keyframes lr-highlight-first { 0%,38% { background:var(--sentence-highlight, #cfe4d7); } 49%,100% { background:transparent; } }
+  @keyframes lr-highlight-next { 0%,40% { background:transparent; } 53%,100% { background:var(--sentence-highlight, #cfe4d7); } }
+  @keyframes lr-reading-progress { 0% { transform:scaleX(.12); } 89%,100% { transform:scaleX(.87); } }
+  @keyframes lr-tuck-line {
+    0% { opacity:0; transform:none; }
+    10% { opacity:.92; }
+    80% { opacity:.85; }
+    100% { opacity:0; transform:translate(var(--flight-x),var(--flight-y)) scale(var(--flight-scale)); }
+  }
+  #lexicue-homepage-feature-demos .lr-end {
+    overflow:clip; border-top:1px solid #cadbce; background:radial-gradient(ellipse at 84% 79%,#c8ded7,transparent 74%),linear-gradient(130deg,#ecf1e6,#dfece6);
+  }
+  #lexicue-homepage-feature-demos .lr-end-layout {
+    display:grid; grid-template-columns:minmax(0,36fr) minmax(0,64fr); align-items:center; min-height:clamp(266px,34cqw,362px);
+  }
+  #lexicue-homepage-feature-demos .lr-end-copy { z-index:2; padding-block:23px; }
+  #lexicue-homepage-feature-demos .lr-end-art { position:relative; align-self:stretch; }
+  #lexicue-homepage-feature-demos .lr-end-art img { position:absolute; max-width:none; }
+  #lexicue-homepage-feature-demos .lr-end-page {
+    width:108%; top:20%; left:1%; opacity:.72; transform:perspective(1000px) rotateX(26deg) rotate(-20deg);
+    filter:blur(1.8px); border-radius:12px; mask-image:linear-gradient(154deg,#000 33%,#0008 78%,transparent);
+  }
+  #lexicue-homepage-feature-demos img.lr-end-new {
+    width:69%; top:22%; left:4%; border:1px solid var(--edge); border-radius:6px; transform:rotate(-10deg); box-shadow:0 4px 15px #32564c34;
+  }
+  #lexicue-homepage-feature-demos img.lr-end-record {
+    width:72%; top:42%; left:25%; border:1px solid var(--edge); border-radius:10px; transform:rotate(-6deg); box-shadow:0 15px 38px #32564c48;
+  }
+  @container lr-page (max-width:735px) {
+    #lexicue-homepage-feature-demos .lr-wrap { width:calc(100% - 48px); }
+    #lexicue-homepage-feature-demos .lr-top { padding-right:24px; }
+    #lexicue-homepage-feature-demos .lr-feature, #lexicue-homepage-feature-demos .lr-feature:nth-child(even) { grid-template-columns:minmax(0,1fr); gap:11px; padding-block:17px; }
+    #lexicue-homepage-feature-demos .lr-feature:nth-child(even) h3, #lexicue-homepage-feature-demos .lr-feature:nth-child(even) .lr-panel { grid-column:auto; grid-row:auto; }
+    #lexicue-homepage-feature-demos .lr-feature h3 span { display:inline-block; }
+  }
+  @container lr-page (max-width:540px) {
+    #lexicue-homepage-feature-demos .lr-wrap { width:calc(100% - 30px); }
+    #lexicue-homepage-feature-demos .lr-top { min-height:52px; padding-right:0; }
+    #lexicue-homepage-feature-demos .lr-hero { padding-block:21px 11px; }
+    #lexicue-homepage-feature-demos h1 em { display:block; }
+    #lexicue-homepage-feature-demos .lr-devices { margin-top:17px; aspect-ratio:1.93; }
+    #lexicue-homepage-feature-demos .lr-computer { top:7%; padding:3px; }
+    #lexicue-homepage-feature-demos .lr-phone { top:9%; width:22%; right:0; }
+    #lexicue-homepage-feature-demos .lr-flow { padding-block:23px 24px; }
+    #lexicue-homepage-feature-demos .lr-panel { aspect-ratio:1.23; }
+    #lexicue-homepage-feature-demos .lr-snippet { top:24%; left:6%; width:47%; padding:9px; }
+    #lexicue-homepage-feature-demos .lr-import-arrow { top:58%; left:48%; }
+    #lexicue-homepage-feature-demos .lr-clip-preview { top:31%; left:55%; width:40%; max-height:59%; }
+    #lexicue-homepage-feature-demos .lr-documents { top:21%; left:6%; width:47%; gap:7px; }
+    #lexicue-homepage-feature-demos .lr-batch-preview { top:25%; left:54%; width:41%; max-height:62%; }
+    #lexicue-homepage-feature-demos .lr-panel img.lr-scene-back { top:3%; width:148%; }
+    #lexicue-homepage-feature-demos .lr-listen-lines { top:20%; left:7%; right:7%; padding:7px; gap:4px; }
+    #lexicue-homepage-feature-demos .lr-playbar { top:73%; left:29%; width:42%; }
+    #lexicue-homepage-feature-demos :is(.lr-current-line,.lr-flying-line) { left:6%; top:18%; width:84%; }
+    #lexicue-homepage-feature-demos .lr-flying-line { --flight-x:16%; --flight-y:138%; --flight-scale:.83; }
+    #lexicue-homepage-feature-demos .lr-save-card { left:13%; top:44%; width:79%; }
+    #lexicue-homepage-feature-demos .lr-today { left:6%; top:14%; width:83%; }
+    #lexicue-homepage-feature-demos .lr-memory { left:12%; top:52%; width:82%; }
+    #lexicue-homepage-feature-demos .lr-end-layout { display:block; }
+    #lexicue-homepage-feature-demos .lr-end-copy { position:relative; padding:19px 0 0; }
+    #lexicue-homepage-feature-demos .lr-end-art { min-height:clamp(155px,51cqw,242px); }
+    #lexicue-homepage-feature-demos img.lr-end-new { top:17%; }
+    #lexicue-homepage-feature-demos img.lr-end-record { top:37%; left:20%; width:76%; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    #lexicue-homepage-feature-demos .lr-panel[data-started] :is(.lr-clip-preview,.lr-members,.lr-batch-preview,.lr-flying-line,.lr-save-card,.lr-memory,.lr-listen-lines p),
+    #lexicue-homepage-feature-demos .lr-panel[data-started] .lr-playbar i::before { animation:none; }
+  }
+
+#lexicue-homepage-feature-demos .lv-resources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-block: 16px 30px;
+  color: var(--muted);
+  font-size: 14px;
+}
+#lexicue-homepage-feature-demos .lv-resources a { text-decoration: underline; text-underline-offset: .2em; }

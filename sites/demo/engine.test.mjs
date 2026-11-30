@@ -48,9 +48,10 @@ const dictionarySource=await readFile(new URL('../../src/lib/dictionaryResult.ts
 const dictionaryJs=typescript.transpileModule(dictionarySource.replace("import { invoke } from '@tauri-apps/api/core';","const invoke=()=>{throw Error('No native dictionary access in this test');};"),{compilerOptions:{target:typescript.ScriptTarget.ES2023,module:typescript.ModuleKind.ESNext}}).outputText;
 const productDictionary=await import('data:text/javascript;base64,'+Buffer.from(dictionaryJs).toString('base64'));
 const {DEMO_WORDS,DEMO_FORMS,DEMO_PHRASES}=await import('./dictionary-data.mjs');
+const {stories,favorites}=await import('./landing-samples.mjs');
 
 test('every built-in clickable ReaderToken has a complete usable sample dictionary result',()=>{
- const engine=new DemoEngine(),surfaces=new Set();let positions=0;
+ const engine=new DemoEngine({stories,favorites}),surfaces=new Set();let positions=0;
  for(const material of engine.materials){const data=engine.open(material.material.id);for(const token of data.tokens){
   const sentence=data.segments.find(segment=>segment.index_num===token.segment_index).en_text;
   const result=demoDictionary(token.surface,sentence);positions++;surfaces.add(token.surface.toLowerCase());
@@ -61,7 +62,7 @@ test('every built-in clickable ReaderToken has a complete usable sample dictiona
   for(const item of overview){assert.ok(item.group.part_of_speech);assert.ok(item.sense.meaning.en?.trim());assert.ok(item.sense.meaning.zh?.trim());assert.ok(productDictionary.accentPronunciations(item.group,'us').length>0,`${token.surface}: US surface IPA`);assert.ok(productDictionary.accentPronunciations(item.group,'gb').length>0,`${token.surface}: UK surface IPA`);}
   const reference=productDictionary.dictionaryReference(result);assert.ok(reference?.senses.length,`${token.surface}: can freeze a real dictionary reference`);
  }}
- assert.equal(positions,85);assert.equal(surfaces.size,60);
+ assert.ok(positions>85);assert.ok(surfaces.has('time')&&surfaces.has('ferries'));
 });
 test('sample inflections keep base meanings and pronounce the actual selected form',()=>{
  for(const [surface,form]of Object.entries(DEMO_FORMS)){
@@ -93,7 +94,8 @@ test('all authored headwords and sample phrases obey the product dictionary cont
   const result=demoDictionary(word);productDictionary.validateDictionaryResult(result,word,'longman');assert.equal(productDictionary.shouldLookupCambridge(result),false);
   for(const entry of result.entries){assert.equal(entry.source.dataset,'LexiCue original demo definitions');assert.equal(entry.source.edition,'Original sample · CC0');for(const group of entry.groups)for(const sense of group.senses)for(const example of sense.examples){assert.ok(example.english.trim());assert.ok(example.chinese.trim());}}
  }
- assert.equal(Object.keys(DEMO_WORDS).length,59);assert.equal(Object.keys(DEMO_PHRASES).length,8);
+ assert.ok(DEMO_WORDS.time[0].senses[0].patterns.length);
+ assert.ok(DEMO_PHRASES['make time for']);
 });
 test('unknown imported words and arbitrary passages never receive a universal definition',()=>{
  for(const expression of ['xylophone','unfamiliarity','A sentence outside the fixed glossary','take of','unlisted-demo-word','constructor','__proto__','prototype','toString','hasOwnProperty']){

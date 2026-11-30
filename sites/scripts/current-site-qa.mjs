@@ -103,7 +103,7 @@ for(const locale of cfg.locales)for(const theme of cfg.themes)for(const width of
 // Static content remains useful without JavaScript.
 mark('no-javascript');
 await page.cdp('Emulation.setScriptExecutionDisabled',{value:true});
-for(const locale of cfg.locales){await page.goto(homeFor(locale));check(await page.evaluate(()=>!!document.querySelector('.workspace-noscript')&&document.querySelector('.workspace-download').textContent.includes('v0.4.5')&&!document.querySelector('.current-feature-grid')),'no-JavaScript guidance and real download status');if(cfg.mode!=='home')for(const chapter of cfg.guides[locale]){await page.goto(cfg.base+(locale==='en'?'':locale+'/')+'guide/'+chapter.id+'/');check(await page.evaluate(()=>document.querySelectorAll('.doc-section').length)===cfg.manualContent[locale][chapter.id].sections.length,'no-JavaScript complete guide');}}
+for(const locale of cfg.locales)for(const chapter of cfg.guides[locale]){await page.goto(cfg.base+(locale==='en'?'':locale+'/')+'guide/'+chapter.id+'/');check(await page.evaluate(()=>document.querySelectorAll('.doc-section').length)===cfg.manualContent[locale][chapter.id].sections.length,'no-JavaScript complete guide');}
 await page.cdp('Emulation.setScriptExecutionDisabled',{value:false});
 await fs.writeFile(cfg.out+'/report-'+cfg.mode+'-'+cfg.locales.join('-')+'-'+cfg.widths.join('-')+'x'+cfg.height+'-'+cfg.themes.join('-')+'.json',JSON.stringify({checks,results,scope:'Chromium browser emulation; no native or physical-device acceptance'},null,2));console.log(checks+' current website checks passed.');
 }catch(error){
@@ -124,7 +124,7 @@ function runBrowser(input){
  if(result.stderr)process.stderr.write(result.stderr);
  if(result.error)throw result.error;
  if(result.status!==0)throw Error('Current website browser acceptance failed.');
- return result.stdout;
+ return (result.stdout ?? '') + (result.stderr ?? '');
 }
 const owned=!config.space;
 if(owned){const output=runBrowser("const t=await taskSpace('LexiCue current website acceptance');console.log('QA_SPACE='+t.spaceId);");config.space=Number(output.match(/QA_SPACE=(\d+)/)?.[1]);if(!config.space)throw Error('Ego did not return a task space.');config.page='p1';}

@@ -14,7 +14,7 @@ export function demoDictionary(expression,context=null){
    // to its base word. Never show /biː/ under an 'is' lookup, for example.
    pronunciations:[['us',form?.us??group.us],['uk',form?.uk??group.uk]].filter(([,ipa])=>!!ipa).map(([region,ipa])=>({region,ipa,audio:null,form_label:null})),
    forms:Object.entries(DEMO_FORMS).filter(([,item])=>item.headword===headword).map(([text,item])=>({text,label:item.label})),labels:[],
-   senses:group.senses.map((sense,n)=>({id:groupId+':sense:'+n,meaning:{en:sense.en,zh:sense.zh},labels:[],patterns:[],examples:sense.example?[{id:groupId+':example:'+n,english:sense.example,chinese:sense.translation??null,audio:null}]:[],notes:[]})),notes:[]};
+   senses:group.senses.map((sense,n)=>({id:groupId+':sense:'+n,meaning:{en:sense.en,zh:sense.zh},labels:[],patterns:(sense.patterns??[]).map(([text,zh],index)=>({id:groupId+':pattern:'+n+':'+index,text,explanation:{en:null,zh},examples:[]})),examples:sense.example?[{id:groupId+':example:'+n,english:sense.example,chinese:sense.translation??null,audio:null}]:[],notes:[]})),notes:[]};
  });
  result.default_entry_id=id;
  result.entries=[{id,headword,kind:phrase?'expression':'word',expression_type:phrase?.type??null,origin:'demo-original',parent_headword:null,

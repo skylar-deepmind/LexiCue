@@ -16,6 +16,6 @@ test('runtime uses one per-tab namespace without reading or changing product sto
 test('truthy corrupt and older snapshots produce a clean first session',async()=>{
  for(const [index,bad]of [{version:0,engine:{}},{version:1,engine:{materials:[],records:[]}},'broken-json'].entries()){
   const storage=memoryStorage();storage.setItem('lexicue-current-demo-v1',typeof bad==='string'?bad:JSON.stringify(bad));globalThis.window={sessionStorage:storage};
-  const runtime=await import(`./runtime.ts?invalid=${index}`);assert.equal(runtime.firstSession,true);assert.equal(runtime.engine.materials.length,3);assert.equal(runtime.engine.active().length,1);
+  const runtime=await import(`./runtime.ts?invalid=${index}`);assert.equal(runtime.firstSession,true);assert.equal(runtime.engine.materials.length,3);assert.equal(runtime.engine.active().length,6);assert.equal(runtime.engine.materials[0].material.name,'A Walk by the Sea.pdf');
  }
 });

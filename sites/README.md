@@ -1,37 +1,17 @@
 # LexiCue marketing sources
 
-The website’s Workspace is a working browser demo of the current application. It reuses the product’s desktop/mobile components and styles with isolated temporary data. The user guide, download page and support page are separate destinations. README and guide screenshots illustrate the same current interface.
+The homepage presents the approved Mac and iPhone preview, followed by five independent feature demonstrations. The online experience, download, guide and support pages have their own URLs.
 
-Public downloads and current source features are stated separately. Building the website does not publish an installer or deploy GitHub Pages.
+## Website and online experience
 
-## Website and live application
+- `landing/` contains the homepage, download and online experience templates. `public/landing/` contains their styles, translations, small animations and media. `scripts/render-landing.mjs` renders the initial HTML for each existing public route.
+- The homepage, download and experience pages share eight language options and the same appearance preference. Automatic language uses the browser’s preferred languages. The guide and embedded product interface use their existing English, Simplified Chinese, Japanese and German translations.
+- `demo/entry.tsx`, `demo/runtime.ts` and `vite.demo.config.mjs` reuse the current product app with browser adapters. The iframe has isolated sample materials, definitions, saved contexts and settings. Refreshing the same tab preserves its session. Language and appearance messages update the current iframe in place.
+- The download template lists the two public Mac packages. It displays the approved availability messages for Windows, Android and iOS. The guides and four generated README files keep their existing documented release and source-version context.
 
-- `src/main.tsx` renders four-purpose navigation: Workspace, User guide, Download and Support. Workspace contains the live app and a compact download/reset row, without a separate marketing hero, screenshot gallery or feature list.
-- `src/CurrentWorkspace.tsx` embeds `_demo/index.html`. The desktop preview is centered at a maximum 1120 px width with a 16:10 aspect ratio and a 400 px minimum height; phones retain the available viewport height. The product’s own responsive layout and internal scrolling apply. Changing the website language or theme updates the existing iframe; it does not recreate the demo session.
-- `demo/entry.tsx`, `demo/runtime.ts` and the browser adapters reuse the current product App, routes, stores and CSS. `vite.demo.config.mjs` changes the native boundary and static-host routing for the browser build; the desktop material stage uses the same corrected spacing as the installed application.
-- Demo materials, saved contexts, tags and preferences use an isolated current-tab namespace. Refreshing the same tab preserves the demo. Reset demo restores the initial materials and saved contexts after confirmation, without clearing website preferences or personal application data.
-- The demo uses original English sample materials, existing Chinese translations and original sample dictionary definitions. Every clickable English token in the three built-in materials has a concise bilingual dictionary entry, with word class, pronunciation and inflection information. Unknown words from user-imported text remain explicitly uncovered. The real UI handles reading, lookup, saving, notes, material organization and supported browser imports. Device pairing, operating-system operations and installer updates do not connect to native services. Unavailable browser operations report their limits through the existing product controls.
+## Build and verify
 
-The iframe accepts same-origin messages from its parent:
-
-```js
-{ type: 'lexicue-demo-preferences', locale: 'zh', theme: 'ocean' }
-{ type: 'lexicue-demo-reset' }
-```
-
-It sends `lexicue-demo-ready` to the parent when ready. The outer site checks both the sender window and origin, and retains the iframe across preference changes.
-
-## Content and generated pages
-
-`src/catalogue.mjs` holds English, Simplified Chinese, Japanese and German product descriptions. English is the learning language; the four choices are interface languages. `scripts/readmes.mjs` generates the four root README files, whose feature links open the appropriate guide chapters and whose workspace link opens the live app.
-
-`src/manual-content.mjs` is the four-language guide source. `manual-render.mjs` renders the same sections for React and static HTML. Existing chapter URLs remain valid; vocabulary/review/insights now explain saved contexts, re-encounters, reading position and legacy records. Older `#feature-*` links redirect to the corresponding guide.
-
-`npm run build` generates 44 localized workspace, download, support and guide pages plus their static navigation and metadata. It then invokes `scripts/build-demo.mjs`, which creates `sites/dist/_demo/index.html`, real application assets and local document-parser resources. The outer site uses `sites/dist/_marketing/`. Public images and sample files are kept under `sites/public/`. The build copies the public files into `sites/dist/`. Project records live in `docs/`. Without JavaScript the guide and download/support pages remain readable; Workspace offers guidance to enable JavaScript or open the guide.
-
-## Regenerate and verify
-
-Install the root and marketing dependencies from their lockfiles when missing, then generate and check:
+Install both dependency sets from the lockfiles, then run:
 
 ```sh
 npm ci
@@ -40,21 +20,20 @@ node sites/scripts/readmes.mjs
 npm --prefix sites run build
 npm --prefix sites run check
 npm --prefix sites test
-node --test sites/demo/*.test.mjs
 ```
 
-Serve the repository in a separate terminal to preview the actual static output:
+The build produces 48 localized pages plus the marketing and demo bundles in `sites/dist/`. It type-checks and tests the browser adapters before bundling the app and local document parser resources.
+
+Serve the repository in a separate terminal to preview the static output:
 
 ```sh
 python3 -m http.server 4190 --bind 127.0.0.1
 npm --prefix sites run test:ui
 ```
 
-`test:ui` uses Ego Browser and automatically splits the matrix into short locale/theme/width rounds in one TaskSpace. It checks the real application opening a material, keyboard lookup and saving, preservation of the same iframe and saved state through language/theme changes, demo reset, separate download/support routes, legacy links, guide enlargement and no-JavaScript content. Reports and desktop/mobile evidence are written to `output/marketing/qa/live-site/`. `test:home` and `test:manual` limit the run to the corresponding surfaces.
+The Ego Browser check covers linked Mac and iPhone playback, the fixed header and protection against skipping feature scenes. It checks mobile layout in eight website languages, preference persistence, the download page, one-click reader return and a legacy guide link. Use `test:home` to limit the run to the marketing and download pages and `test:manual` to verify the existing guides.
 
-`LEXICUE_STATIC_URL` overrides `http://127.0.0.1:4190/sites/dist/`. `LEXICUE_QA_LOCALES`, `LEXICUE_QA_THEMES`, `LEXICUE_QA_WIDTHS` and `LEXICUE_QA_HEIGHT` select diagnostic cases, including short or landscape viewports. `LEXICUE_EGO_SPACE` and `LEXICUE_EGO_PAGE` reuse an existing browser task; serialize browser runs. A standalone run creates one TaskSpace and closes it after all rounds pass.
-
-Browser emulation verifies website behavior, not native file dialogs, physical devices, real pairing or installer publication. Demo-engine tests cover the temporary data boundary. Older demo-model tests remain regression coverage for the archived film renderer.
+`LEXICUE_STATIC_URL` overrides `http://127.0.0.1:4190/sites/dist/`. `LEXICUE_EGO_SPACE` and `LEXICUE_EGO_PAGE` reuse an existing browser task. The manual check also accepts `LEXICUE_QA_LOCALES`, `LEXICUE_QA_THEMES`, `LEXICUE_QA_WIDTHS` and `LEXICUE_QA_HEIGHT`.
 
 ## Guide and README illustrations
 

@@ -9,8 +9,8 @@
 | 任务 | 状态 | 更新日期 | 验证 | 下一步 |
 | --- | --- | --- | --- | --- |
 | [T-001 官网目录与 GitHub Pages 迁移](tasks/T-001.json) | 已完成 | 2026-11-30 | PR #41 合入 213ad1f0。Pages 从 sites/dist 部署成功，线上抽查 7 份文件与工件相同，公开在线体验可打开样例 [证据](https://github.com/skylar-deepmind/LexiCue/actions/runs/46281463100) | 后续官网改动沿用同一发布流程 |
+| [T-002 新版官网与在线体验预览](tasks/T-002-site-preview.md) | 待合入 | 2026-11-30 | 48 页构建、2761 项内容与类型检查，以及桌面和手机浏览器验收通过 [证据](https://github.com/skylar-deepmind/LexiCue/pull/43) | 获批合入网站更新 PR 后核验原网址的 GitHub Pages 部署 |
 | [T-003 仓库项目记忆与文档整理](tasks/T-003.json) | 已完成 | 2026-11-30 | PR #41 合入 213ad1f0。主分支 Project memory 检查通过，干净检出验证 42 份文档链接和任务更新 [证据](https://github.com/skylar-deepmind/LexiCue/actions/runs/46281463136) | 后续任务沿用项目记忆记录流程 |
-| [T-002 新版官网与在线体验预览](tasks/T-002-site-preview.md) | 本地已验 | 2026-11-29 | 本地浏览器已验语言持久化、双主题和模拟手机单次返回 | 确认上线范围后整理可重建的预览源码与素材 |
 
 <!-- END PROJECT TASKS -->
 

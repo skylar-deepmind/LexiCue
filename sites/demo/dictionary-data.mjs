@@ -1,3 +1,6 @@
+import {sampleWords, sampleForms, samplePhrases} from './landing-dictionary.mjs';
+import {time} from './landing-samples.mjs';
+
 // Original concise English/Chinese teaching definitions and examples, CC0.
 // This is a deliberately finite sample glossary, not a general-purpose dictionary.
 const s=(en,zh,example,translation)=>({en,zh,...(example?{example,translation}:{})});
@@ -85,3 +88,11 @@ export const DEMO_PHRASES={
  'before dawn':{type:'collocation',groups:[g('adverb',null,null,s('Earlier than the first light of the day.','在黎明之前。','We will leave before dawn.','我们将在黎明前离开。'))]},
  'good time':{type:'collocation',groups:[g('noun',null,null,s('A suitable occasion for doing something, especially in “a good time to”.','适合做某事的时机，常用于 a good time to。','Now is a good time to begin.','现在是开始的好时机。'),s('An enjoyable experience, especially in “have a good time”.','愉快的经历，常用于 have a good time。','We had a good time reading together.','我们一起阅读，度过了愉快的时光。'))]},
 };
+
+
+for (const [word, definitions] of Object.entries(sampleWords)) {
+  if (!Object.hasOwn(DEMO_WORDS, word)) DEMO_WORDS[word] = definitions;
+}
+DEMO_WORDS.time = time;
+Object.assign(DEMO_FORMS, sampleForms);
+Object.assign(DEMO_PHRASES, samplePhrases);

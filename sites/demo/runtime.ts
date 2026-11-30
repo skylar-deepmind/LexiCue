@@ -1,9 +1,10 @@
 import {DemoEngine,memoryStorage,validSnapshot} from './engine.mjs';
+import {stories, favorites} from './landing-samples.mjs';
 const KEY='lexicue-current-demo-v1';
 let backing:Storage|null=null,initial:any=null;
 try{backing=window.sessionStorage;initial=JSON.parse(backing.getItem(KEY)||'null');}catch{/* The in-memory demo also works when browser storage is blocked. */}
 if(!validSnapshot(initial))initial=null;
-export const engine=new DemoEngine();
+export const engine=new DemoEngine({stories, favorites});
 if(initial){
  for(const key of ['next','tick','materials','records','tags'])if(initial.engine[key]!==undefined)(engine as any)[key]=initial.engine[key];
  for(const key of ['receipts','operations','jobs'])(engine as any)[key]=new Map(initial.engine[key]||[]);

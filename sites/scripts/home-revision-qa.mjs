@@ -1,2 +1,2 @@
-process.env.LEXICUE_SITE_QA_MODE='home';
-await import('./current-site-qa.mjs');
+process.argv.push('--home');
+await import('./landing-qa.mjs');

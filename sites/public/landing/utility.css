@@ -1,0 +1,63 @@
+html, body { margin: 0; min-height: 100%; background: #f8f8f1; }
+#lexicue-homepage-feature-demos { font: 15px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+#lexicue-homepage-feature-demos * { box-sizing: border-box; }
+#lexicue-homepage-feature-demos .lr-site {
+  --ink: #1a3028; --muted: #4b6257; --green: #24563f; --edge: #b6cbbd; --ease: cubic-bezier(.22,.68,.16,1);
+  min-height: 100vh; color: var(--ink); background: var(--scene-page);
+}
+#lexicue-homepage-feature-demos :is(h1, h2, p, dl, dd, ul) { margin: 0; }
+#lexicue-homepage-feature-demos a { color: inherit; text-decoration: none; }
+#lexicue-homepage-feature-demos :is(a, iframe):focus-visible {
+  outline: 2px solid var(--settings-focus, #3270a7); outline-offset: 3px;
+}
+#lexicue-homepage-feature-demos .lr-top { display: flex; align-items: center; justify-content: space-between; }
+#lexicue-homepage-feature-demos .lr-brand {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: 20px; font-weight: 720; letter-spacing: -.045em;
+}
+#lexicue-homepage-feature-demos .lr-brand img { width: 28px; height: 28px; }
+#lexicue-homepage-feature-demos .lr-wrap { width: min(928px, calc(100% - 36px)); margin-inline: auto; }
+
+.lv-download-intro {
+  padding: clamp(40px, 8vw, 98px) 0 clamp(40px, 6.2vw, 82px);
+  background: radial-gradient(ellipse at 88% 88%, #acd0c4, transparent 65%), radial-gradient(ellipse at 14% 83%, #c9dee4, transparent 65%), linear-gradient(#f7f9f2, #e0ebe2);
+}
+[data-appearance="dark"] .lv-download-intro {
+  background: radial-gradient(ellipse at 88% 92%, #38584c, transparent 65%), radial-gradient(ellipse at 10% 85%, #304751, transparent 64%), linear-gradient(#19241f, #23372f);
+}
+.lv-download-wrap h1 { font-size: clamp(38px, 7.5vw, 72px); font-weight: 740; letter-spacing: -.06em; line-height: 1.08; text-wrap: balance; }
+#lexicue-homepage-feature-demos .lv-download-description { margin-top: 15px; font-size: clamp(16px, 2.3vw, 22px); color: var(--muted); }
+#lexicue-homepage-feature-demos .lv-installers {
+  list-style: none; padding: 0; margin-top: 30px; display: grid;
+  width: min(100%, 615px); grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+}
+#lexicue-homepage-feature-demos .lv-installers a {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto auto;
+  align-items: center; gap: 2px 12px; color: var(--ink); background: var(--settings-surface, #fbfcf6);
+  min-height: 76px; border: 1px solid var(--edge); border-radius: 9px; padding: 12px 16px;
+}
+#lexicue-homepage-feature-demos .lv-installers a:hover { background: var(--settings-hover, #edf4ea); }
+.lv-installers strong { font-size: clamp(16px, 2vw, 19px); }
+.lv-installers span:not(.lv-download-arrow) { color: var(--muted); grid-row: 2; }
+.lv-download-arrow { grid-row: 1 / 3; grid-column: 2; color: var(--green); font-size: 26px; }
+#lexicue-homepage-feature-demos .lv-chip-hint { margin-top: 16px; color: var(--muted); font-size: 14px; }
+.lv-platforms { padding-block: clamp(28px, 5vw, 65px) clamp(42px, 7vw, 85px); }
+.lv-platforms h2 { font-size: clamp(24px, 3.8vw, 37px); letter-spacing: -.035em; }
+#lexicue-homepage-feature-demos .lv-platforms dl { margin-top: 16px; }
+.lv-platforms dl div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--edge); padding: 13px 0; }
+.lv-platforms dl div:last-child { border-bottom: 1px solid var(--edge); }
+.lv-platforms dt { font-weight: 640; }
+.lv-platforms dd { color: var(--muted); text-align: end; }
+body[data-page="experience"] #lexicue-homepage-feature-demos .lr-site {
+  display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 0;
+}
+.lv-experience { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.lv-experience-note { border-bottom: 1px solid var(--edge); padding-block: 10px 11px; }
+.lv-experience-note .lr-wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 14px; }
+.lv-experience-note h1 { font-size: 17px; font-weight: 690; }
+.lv-experience-note p { font-size: 13px; color: var(--muted); }
+.lv-workspace { display: block; border: 0; width: 100%; height: 100%; min-height: 0; background: var(--scene-page); }
+@media(max-width: 460px) {
+  #lexicue-homepage-feature-demos .lv-installers { grid-template-columns: 1fr; gap: 8px; }
+  .lv-experience-note { padding-block: 5px 7px; }
+}

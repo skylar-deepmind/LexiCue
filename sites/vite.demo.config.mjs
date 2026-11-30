@@ -4,8 +4,14 @@ import tailwind from '@tailwindcss/vite';
 import {fileURLToPath} from 'node:url';
 import {readFileSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {coverIds} from './demo/landing-samples.mjs';
 const root=fileURLToPath(new URL('.',import.meta.url)),project=resolve(root,'..');
 const native=resolve(root,'demo/native.ts');
+const {version}=JSON.parse(readFileSync(resolve(project,'package.json'),'utf8'));
+function replaceBoundary(code,source,result,id){
+ if(!code.includes(source))throw Error('Browser demo boundary changed in '+id);
+ return code.replace(source,result);
+}
 const boundary=()=>({
   name:'lexicue-browser-demo-boundary',enforce:'pre',
   transform(code,id){
@@ -14,6 +20,28 @@ const boundary=()=>({
     return code.replace(/url\((['"]?)\/(fonts|design)\//g,'url($1../$2/');
    }
    if(id.startsWith(project+'/src/'))code=code.replaceAll('/design/','./design/');
+   if(id===resolve(project,'src/stores/importStore.ts')){
+    // The browser keeps reading text in the tab. Native attachments and machine translation use the installed app.
+    code=replaceBoundary(code,'preserveOriginal: read instanceof Uint8Array && !!extraction && !extraction.document.origin','preserveOriginal: false',id);
+    return replaceBoundary(code,'}, parseSrtInWorker, translateImportSegments);','}, parseSrtInWorker);',id);
+   }
+   if(id===resolve(project,'src/pages/FilesPage.tsx')){
+    // The return animation captures its own excerpt and can finish without a desk quote.
+    return replaceBoundary(code,`    if (catalog.hasLoaded && (!selectedId || segment === null || quotes[quoteKey])) finishReadingReturn('desk');
+  }, [catalog.hasLoaded, selectedId, segment, quotes, quoteKey]);`,`    if (catalog.hasLoaded) finishReadingReturn('desk');
+  }, [catalog.hasLoaded, selectedId]);`,id);
+   }
+   if(id===resolve(project,'src/lib/materialCover.ts')){
+    code=replaceBoundary(code,'return material.document?.cover ?? youtubeCover',"return material.document?.cover ?? sampleCover(material.name,material.content_hash) ?? youtubeCover",id);
+    return replaceBoundary(code,'return allocatedCover(record.source?.content_hash ?? record.source_key);','return sampleCover(record.source?.file_name,record.source?.content_hash) ?? allocatedCover(record.source?.content_hash ?? record.source_key);',id)+`
+function sampleCover(name: string | undefined, hash: string | undefined) {
+  if (!name || !hash?.startsWith('demo-content-')) return;
+  const covers: Record<string,string> = ${JSON.stringify(coverIds)};
+  const print = covers[name.replace(/\\.(pdf|txt)$/, '')];
+  return print ? './design/prints/' + print + '.jpg' : undefined;
+}
+`;
+   }
    if(id===resolve(project,'src/App.tsx'))return code.replace("import { BrowserRouter,", "import { HashRouter as BrowserRouter,").replace("import MobileStartup", "import { DemoThemeBridge } from '../sites/demo/theme';\nimport MobileStartup").replace(/<BrowserRouter useTransitions=\{[^}]+\}>/,'<BrowserRouter>').replace('<MobileStartup>','<MobileStartup><DemoThemeBridge/>');
    // The public demo keeps its original CC0 dictionary; it must never label
    // those illustrative definitions as content from a real Wiktionary pack.
@@ -46,6 +74,7 @@ const boundary=()=>({
 });
 export default defineConfig({
  root,base:'./',publicDir:false,
+ define:{__DEMO_VERSION__:JSON.stringify(version)},
  plugins:[boundary(),{name:'lexicue-demo-fonts',generateBundle(){for(const name of readdirSync(resolve(project,'public/fonts')))this.emitFile({type:'asset',fileName:'fonts/'+name,source:readFileSync(resolve(project,'public/fonts',name))});}},react(),tailwind()],
  resolve:{dedupe:['react','react-dom','react-router-dom','react-i18next','i18next','zustand'],alias:[
   {find:/.*\/stores\/speechStore$/,replacement:resolve(root,'demo/speech.ts')},
