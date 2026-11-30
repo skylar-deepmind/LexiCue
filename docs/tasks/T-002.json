@@ -1,14 +1,14 @@
 {
   "baseline": "e1ca7d18",
   "updated": "2026-11-30",
-  "title": "新版官网与在线体验预览",
-  "status": "review",
+  "title": "新版官网与在线体验上线",
+  "status": "done",
   "summary": "将已验收的新版首页、下载页与在线体验纳入正式网站构建",
-  "verification": "48 页构建、2761 项内容与类型检查，以及桌面和手机浏览器验收通过",
-  "next": "获批合入网站更新 PR 后核验原网址的 GitHub Pages 部署",
+  "verification": "PR #43 合入 e04ec770。Pages 成功部署，线上 9 份响应与工件一致，首页、下载、在线体验和指南均已复测",
+  "next": "后续官网更新沿用 sites 构建和公开网址验收",
   "decisions": [
     "D-003"
   ],
   "detail": "T-002-site-preview.md",
-  "reference": "https://github.com/skylar-deepmind/LexiCue/pull/43"
+  "reference": "https://github.com/skylar-deepmind/LexiCue/actions/runs/46329185596"
 }

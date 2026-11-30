@@ -19,7 +19,7 @@
 - 发布准备分支为 `codex/publish-site-preview`，起点为已部署的 `213ad1f0`。批准的首页、下载和体验源码已收入 `sites/`。原站点地址沿用，保留使用指南、支持页面和旧功能链接。
 - 本地模拟 GitHub Pages 的 `/LexiCue/` 子路径，完成 48 页构建和 2761 项内容与类型检查。Ego Browser 验收确认双端播放、快速滚轮保护、固定顶栏、八种语言移动端布局、偏好跨页持久化、Mac 下载和 1440 / 390 像素下单击返回。
 - 官网外层三页提供八种语言。内嵌应用与使用指南现有四语界面继续采用对应语言或回退语言。
-- 发布等待 [PR #43](https://github.com/skylar-deepmind/LexiCue/pull/43) 合入批准。合入后确认 Marketing 工作流成功部署，再核对公开页面及其资源与入口。
+- [PR #43](https://github.com/skylar-deepmind/LexiCue/pull/43) 合入 `main`（`e04ec770`），[Marketing](https://github.com/skylar-deepmind/LexiCue/actions/runs/46329185596) 成功发布 `sites/dist/`。原公开网址的首页、下载、在线体验、使用指南及相关资源共九份响应与该工件的 SHA-256 一致。浏览器已验证桌面与手机同框联动、两份 Mac 下载入口，以及桌面和手机视口打开样例后单击返回。
 
 ## 宣发片
 
