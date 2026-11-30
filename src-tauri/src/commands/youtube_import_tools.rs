@@ -5,6 +5,12 @@ use std::{
 };
 use tokio::process::Command;
 
+// The first FFmpeg launch on Windows can take much longer than later probes.
+#[cfg(windows)]
+const PROBE_LIMIT: Duration = Duration::from_secs(45);
+#[cfg(target_os = "macos")]
+const PROBE_LIMIT: Duration = Duration::from_secs(4);
+
 pub(super) struct Tool {
     pub(super) path: PathBuf,
 }
@@ -60,7 +66,7 @@ impl Tool {
             "--version"
         };
         trace
-            .step(name, Duration::from_secs(4), false, || async {
+            .step(name, PROBE_LIMIT, false, || async {
                 let mut seen = std::collections::HashSet::new();
                 let mut failure = Failure::ToolMissing;
                 for path in
