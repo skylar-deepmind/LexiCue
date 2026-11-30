@@ -7,7 +7,7 @@
   <a href="https://github.com/skylar-deepmind/LexiCue/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/skylar-deepmind/LexiCue?style=flat-square&color=2563eb"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square"></a>
   <a href="https://github.com/skylar-deepmind/LexiCue/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/skylar-deepmind/LexiCue/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/skylar-deepmind/LexiCue/releases/latest"><img alt="macOS, Windows, Android" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-526177?style=flat-square"></a>
+  <a href="https://github.com/skylar-deepmind/LexiCue/releases"><img alt="macOS, Windows, Android" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-526177?style=flat-square"></a>
   <a href="https://skylar-deepmind.github.io/LexiCue/#feature-languages"><img alt="Interface: English, Japanese, German, Chinese" src="https://img.shields.io/badge/interface-EN%20%7C%20JA%20%7C%20DE%20%7C%20ZH-526177?style=flat-square"></a>
 </p>
 
@@ -67,7 +67,7 @@ Previously saved expressions are highlighted in later reading. Open the earlier 
 
 Download the notarized macOS v0.4.7 DMG for Apple Silicon or Intel. Windows and Android downloads are available in v0.4.5.
 
-[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.5**](https://github.com/skylar-deepmind/LexiCue/releases/latest)
+[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.5**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.5)
 
 Check the release notes and platform installation guide before installing. No public iPhone package is offered. [Installation guide](DISTRIBUTION.md).
 

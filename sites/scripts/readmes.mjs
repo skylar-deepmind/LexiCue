@@ -1,6 +1,6 @@
 import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {copy,locales,features,siteUrl,repoUrl,macReleaseUrl} from '../src/catalogue.mjs';
+import {copy,locales,features,siteUrl,repoUrl,macReleaseUrl,windowsAndroidReleaseUrl} from '../src/catalogue.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const files={en:'README.md',zh:'README.zh-CN.md',ja:'README.ja.md',de:'README.de.md'};
 for(const locale of locales){const c=copy[locale],r=c.readme;
@@ -13,7 +13,7 @@ for(const locale of locales){const c=copy[locale],r=c.readme;
   <a href="${repoUrl}/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/skylar-deepmind/LexiCue?style=flat-square&color=2563eb"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square"></a>
   <a href="${repoUrl}/actions/workflows/ci.yml"><img alt="CI status" src="${repoUrl}/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="${repoUrl}/releases/latest"><img alt="macOS, Windows, Android" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-526177?style=flat-square"></a>
+  <a href="${repoUrl}/releases"><img alt="macOS, Windows, Android" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-526177?style=flat-square"></a>
   <a href="${siteUrl}${locale==='en'?'':locale+'/'}#feature-languages"><img alt="Interface: English, Japanese, German, Chinese" src="https://img.shields.io/badge/interface-EN%20%7C%20JA%20%7C%20DE%20%7C%20ZH-526177?style=flat-square"></a>
 </p>
 
@@ -45,7 +45,7 @@ ${features.map(f=>`- **[${c.titles[f.index]}](${siteUrl}${locale==='en'?'':local
 
 ${c.installBody}
 
-[**macOS v0.4.7**](${macReleaseUrl}) · [**Windows / Android v0.4.5**](${repoUrl}/releases/latest)
+[**macOS v0.4.7**](${macReleaseUrl}) · [**Windows / Android v0.4.5**](${windowsAndroidReleaseUrl})
 
 ${c.installNote} [${c.installGuide}](DISTRIBUTION.md).
 
