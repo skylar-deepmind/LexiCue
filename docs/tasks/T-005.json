@@ -3,8 +3,9 @@
   "updated": "2026-11-30",
   "title": "Windows 与 Android 最新版适配",
   "summary": "从 main 适配 Windows 和 Android 安装包。Windows 支持公开网页与 YouTube，Android 支持公开网页并引导用本地字幕导入视频。",
-  "status": "active",
-  "verification": "正在验证双端入口、原生导入和同一提交的安装包。",
-  "next": "构建候选安装包并在隔离环境复测。",
-  "detail": "T-005-windows-android-link-import.md"
+  "status": "review",
+  "verification": "Windows x64 安装包、Android 签名 APK 与自动检查通过。Android 签名 APK 在模拟器复测公开网页导入和 YouTube 提示。Windows 工具已在虚拟机验证，完整应用的联网导入待验。",
+  "next": "在交互式 Windows 复测网页与 YouTube，合入获批后核验 OnePlus 原位更新。",
+  "detail": "T-005-windows-android-link-import.md",
+  "reference": "https://github.com/skylar-deepmind/LexiCue/pull/49"
 }
