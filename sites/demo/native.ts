@@ -1,14 +1,18 @@
+declare const __DEMO_VERSION__: string;
 import {engine,persist} from './runtime';
+import {computeHash} from '../../src/lib/hash';
 const files=new Map<string,File>();
 const noop=()=>{};
 export async function invoke<T=unknown>(command:string,args:Record<string,any>={}):Promise<T>{
- try{if(command==='check_github_release'){const locale=JSON.parse(localStorage.getItem('lexicue-preferences')||'{}').state?.uiLanguage||'en';throw Error(({en:'App installation and updates are available in the installed app.',zh:'请在安装版应用中下载和更新软件。',ja:'アプリの導入と更新はインストール版で行ってください。',de:'Installation und Updates sind in der installierten App verfügbar.'} as any)[locale]);}const result=engine.invoke(command,args);persist();return result as T;}
+ try{if(command==='check_github_release'){const locale=JSON.parse(localStorage.getItem('lexicue-preferences')||'{}').state?.uiLanguage||'en';throw Error(({en:'App installation and updates are available in the installed app.',zh:'请在安装版应用中下载和更新软件。',ja:'アプリの導入と更新はインストール版で行ってください。',de:'Installation und Updates sind in der installierten App verfügbar.'} as any)[locale]);}if(command==='import_reading_material'){
+  args={...args,input:{...args.input,content_hash:await computeHash(args.input.content)}};
+ }const result=engine.invoke(command,args);persist();return result as T;}
  catch(error){throw error;}
 }
 export const isTauri=()=>false;
 export class Channel<T>{constructor(public onmessage:(message:T)=>void){}}
 export const convertFileSrc=(path:string)=>{if(path.startsWith('blob:'))return path;throw Error('demo_native_file_unavailable');};
-export const getVersion=async()=>'0.4.6 · browser demo';
+export const getVersion=async()=>__DEMO_VERSION__+' · browser demo';
 export const getIdentifier=async()=>'com.lexicue.browser.demo';
 export const listen=async<T=unknown>(_event:string,_handler?:(event:{payload:T})=>void)=>noop;
 export const emit=async()=>{};

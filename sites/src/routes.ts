@@ -18,4 +18,4 @@ export function guideUrl(locale:string,chapter='quick-start'){return import.meta
 export function pageUrl(locale:string,page='workspace'){return page==='workspace'?homeUrl(locale):import.meta.env.DEV?'/?lang='+locale+'&page='+page:homeUrl(locale)+page+'/';}
 export function localizedUrl(locale:string){const route=routeInfo();return (route.chapter?guideUrl(locale,route.chapter):pageUrl(locale,route.page))+location.hash;}
 export function assetUrl(path:string){return (import.meta.env.DEV?'/':routeInfo().base)+path;}
-export function experienceUrl(locale:string,_module?:string){return homeUrl(locale)+'#experience';}
+export function experienceUrl(locale:string,_module?:string){return homeUrl(locale)+(import.meta.env.DEV?'#experience':'experience/');}

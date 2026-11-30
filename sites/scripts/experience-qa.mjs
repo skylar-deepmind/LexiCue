@@ -1,1 +1,1 @@
-await import('./current-site-qa.mjs');
+await import('./landing-qa.mjs');

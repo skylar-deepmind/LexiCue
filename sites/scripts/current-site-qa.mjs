@@ -103,7 +103,7 @@ for(const locale of cfg.locales)for(const theme of cfg.themes)for(const width of
 // Static content remains useful without JavaScript.
 mark('no-javascript');
 await page.cdp('Emulation.setScriptExecutionDisabled',{value:true});
-for(const locale of cfg.locales){await page.goto(homeFor(locale));check(await page.evaluate(()=>!!document.querySelector('.workspace-noscript')&&document.querySelector('.workspace-download').textContent.includes('v0.4.5')&&!document.querySelector('.current-feature-grid')),'no-JavaScript guidance and real download status');if(cfg.mode!=='home')for(const chapter of cfg.guides[locale]){await page.goto(cfg.base+(locale==='en'?'':locale+'/')+'guide/'+chapter.id+'/');check(await page.evaluate(()=>document.querySelectorAll('.doc-section').length)===cfg.manualContent[locale][chapter.id].sections.length,'no-JavaScript complete guide');}}
+for(const locale of cfg.locales)for(const chapter of cfg.guides[locale]){await page.goto(cfg.base+(locale==='en'?'':locale+'/')+'guide/'+chapter.id+'/');check(await page.evaluate(()=>document.querySelectorAll('.doc-section').length)===cfg.manualContent[locale][chapter.id].sections.length,'no-JavaScript complete guide');}
 await page.cdp('Emulation.setScriptExecutionDisabled',{value:false});
 await fs.writeFile(cfg.out+'/report-'+cfg.mode+'-'+cfg.locales.join('-')+'-'+cfg.widths.join('-')+'x'+cfg.height+'-'+cfg.themes.join('-')+'.json',JSON.stringify({checks,results,scope:'Chromium browser emulation; no native or physical-device acceptance'},null,2));console.log(checks+' current website checks passed.');
 }catch(error){

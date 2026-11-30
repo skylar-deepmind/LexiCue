@@ -1,11 +1,11 @@
 {
   "baseline": "e1ca7d18",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "title": "新版官网与在线体验预览",
-  "status": "preview",
-  "summary": "双端首屏、独立功能动效、语言偏好和阅读返回修复",
-  "verification": "本地浏览器已验语言持久化、双主题和模拟手机单次返回",
-  "next": "确认上线范围后整理可重建的预览源码与素材",
+  "status": "review",
+  "summary": "将已验收的新版首页、下载页与在线体验纳入正式网站构建",
+  "verification": "48 页构建、2761 项内容与类型检查，以及桌面和手机浏览器验收通过",
+  "next": "获批合入网站更新 PR 后核验原网址的 GitHub Pages 部署",
   "decisions": [
     "D-003"
   ],

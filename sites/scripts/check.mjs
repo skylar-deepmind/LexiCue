@@ -7,17 +7,25 @@ import {readFile,stat,access,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {prepareVideoFixture} from './video-fixture.mjs';
-import {screenshotPath,screenshotScenes,currentCopy} from '../src/current-copy.mjs';
+import {screenshotPath,screenshotScenes} from '../src/current-copy.mjs';
 import {copy,locales,features,horizontalTimeline,verticalTimeline} from '../src/catalogue.mjs';
+import {homeCopy as landingCopy,sceneCopy} from '../public/landing/home-locales.mjs';
+import {utilityCopy} from '../public/landing/utility-locales.mjs';
 const site=resolve(import.meta.dirname,'..'),root=resolve(site,'..'),output=resolve(site,'dist');let checks=0;
 const check=(condition,label)=>{assert.ok(condition,label);checks++;};
-const publicEntries=['index.html','download','guide','support','_marketing','_demo','media','lexicue-icon.png','robots.txt','sitemap.xml',...locales.filter(locale=>locale!=='en')];
+const publicEntries=['index.html','download','experience','guide','support','_marketing','_demo','landing','media','lexicue-icon.png','robots.txt','sitemap.xml',...locales.filter(locale=>locale!=='en')];
 assert.deepEqual((await readdir(output)).sort(),publicEntries.sort(),'Pages artifact contains only website output');
 checks++;
 // The video adapter and semantic theme tokens are generated, ignored build inputs.
 // Prepare them here so a clean checkout can run the same TypeScript check as a developer machine.
 await prepareVideoFixture();
 function keys(value,prefix=''){return Object.entries(value).flatMap(([k,v])=>v&&typeof v==='object'&&!Array.isArray(v)?keys(v,prefix+k+'.'):[prefix+k]);}
+assert.deepEqual(Object.keys(landingCopy).sort(),['de','en','es','fr','ja','pt','zh-Hans','zh-Hant']);
+for(const locale of Object.keys(landingCopy)){
+ check(JSON.stringify(keys(landingCopy[locale]).filter(key=>key!=='compactScript').sort())===JSON.stringify(keys(landingCopy.en).sort()),'landing translations '+locale);
+ check(JSON.stringify(keys(utilityCopy[locale]).sort())===JSON.stringify(keys(utilityCopy.en).sort()),'utility translations '+locale);
+ check(sceneCopy[locale].descriptions.length===landingCopy[locale].features.length,'feature scene descriptions '+locale);
+}
 for(const locale of locales){
  check(JSON.stringify(Object.keys(manualCopy[locale]).sort())===JSON.stringify(Object.keys(manualCopy.en).sort()),`manual translations ${locale}`);check(Object.values(manualCopy[locale].descriptions).every(v=>v.trim()),`manual descriptions ${locale}`);
  check(JSON.stringify(Object.keys(homeCopy[locale]).sort())===JSON.stringify(Object.keys(homeCopy.en).sort()),`homepage translations ${locale}`);
@@ -42,14 +50,17 @@ for(const locale of locales){
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
  check(schema.softwareVersion===JSON.parse(await readFile(resolve(root,'package.json'),'utf8')).version+' (main, unreleased)',`source version distinct from public release ${locale}`);
  const download=await readFile(resolve(output,`${locale==='en'?'':locale+'/'}download/index.html`),'utf8');
+ const experience=await readFile(resolve(output,`${locale==='en'?'':locale+'/'}experience/index.html`),'utf8');
  const support=await readFile(resolve(output,`${locale==='en'?'':locale+'/'}support/index.html`),'utf8');
- check(download.includes(copy[locale].releaseNote)&&readme.includes(copy[locale].releaseNote),'release distinction in README and dedicated download page');
- check(html.includes(currentCopy[locale].downloadSummary),'concise download status below the app');
- check(html.includes('<iframe')&&html.includes('_demo/index.html?locale='+locale),'workspace embeds the live app');
- check(!html.includes('current-scenes')&&!html.includes('current-feature-grid')&&!html.includes('class="hero"'),'no screenshot gallery, feature list or advertising hero');
+ const translated=locale==='zh'?'zh-Hans':locale;
+ check(readme.includes(copy[locale].releaseNote),'release distinction in README');
+ check(download.includes(utilityCopy[translated].macOnly)&&[...download.matchAll(/\.dmg"/g)].length===2,'Mac download and platform status');
+ check(html.includes('lv-motion-devices')&&html.includes('lv-flow')&&!html.includes('<iframe'),'landing uses dual-device playback and separate features');
+ check(html.includes(landingCopy[translated].headline[0])&&html.includes('experience/'),'localized hero and online experience link');
+ check(experience.includes('<iframe')&&experience.includes('class="lv-workspace"'),'separate online experience embeds the live app');
  check(!download.includes('<iframe')&&!support.includes('<iframe'),'download and support pages have their own purpose');
  check(support.includes('https://www.ifdian.net/a/skylar-lexicue')&&(locale==='zh'||support.includes('https://www.patreon.com/16942122/join')),'support destinations retained');
- for(const [name,page] of [['workspace',html],['download',download],['support',support]])for(const match of page.matchAll(/(?:src|href)="([^"]+)"/g)){if(/^(?:https?:|#|data:)/.test(match[1]))continue;const file=match[1].split(/[?#]/)[0];await access(resolve(output,`${locale==='en'?'':locale+'/'}${name==='workspace'?'':name+'/'}`,file));checks++;}
+ for(const [name,page] of [['home',html],['download',download],['experience',experience],['support',support]])for(const match of page.matchAll(/(?:src|href|poster|data-source)="([^"]+)"/g)){if(/^(?:https?:|#|data:)/.test(match[1]))continue;const file=match[1].split(/[?#]/)[0];check(!file.startsWith('/'),'asset or link is relative under the project URL');await access(resolve(output,`${locale==='en'?'':locale+'/'}${name==='home'?'':name+'/'}`,file));checks++;}
  check(!readme.includes('sites/public/media/demo/'),'no obsolete README GIF');
  check(html.includes(screenshotPath(locale,'reading','ocean')),'current product in social preview');
  check(JSON.stringify(schema.featureList)===JSON.stringify(copy[locale].titles),'source capability metadata remains localized');

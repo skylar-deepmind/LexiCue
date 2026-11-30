@@ -18,15 +18,19 @@ export const STORIES=[
 ];
 export function memoryStorage(){const values=new Map();return {get length(){return values.size;},key:index=>[...values.keys()][index]??null,getItem:key=>values.get(String(key))??null,setItem:(key,value)=>values.set(String(key),String(value)),removeItem:key=>values.delete(String(key)),clear:()=>values.clear()};}
 export class DemoEngine {
- constructor(){this.next=1;this.tick=0;this.materials=[];this.records=[];this.tags=[{id:1,name:'Daily reading',tone:'blue',created_at:0},{id:2,name:'Travel',tone:'purple',created_at:0}];this.receipts=new Map();this.examples=new Map();this.operations=new Map();this.jobs=new Map();
-  for(const [i,story]of STORIES.entries()){const result=this.importMaterial({operation_id:'seed-'+i,name:story.name,content:story.lines.map(x=>x[0]).join('\n'),segments:story.lines.map(([en_text,zh_text],index)=>({index,en_text,zh_text})),normalized_kind:'txt'});this.materials.find(m=>m.material.id===result.file_id).material.tags=[clone(this.tags[i===1?1:0])];}
-  const s=this.materials[0].segments[2],start=s.en_text.indexOf('take off');this.mutate({kind:'save',input:{segment_id:s.id,expression:'take off',start_offset:start,end_offset:start+8,explanation:'脱下外套。留意它在不同原句里的用法。',explanation_source:'personal'}},'seed-context');
+ constructor({stories=STORIES,favorites=[[0,2,'take off','脱下外套。留意它在不同原句里的用法。','personal']]}={}){
+  this.next=1;this.tick=0;this.materials=[];this.records=[];this.tags=[{id:1,name:'Daily reading',tone:'blue',created_at:0},{id:2,name:'Travel',tone:'purple',created_at:0}];this.receipts=new Map();this.examples=new Map();this.operations=new Map();this.jobs=new Map();
+  for(const [i,story]of stories.entries()){const result=this.importMaterial({operation_id:'seed-'+i,name:story.name,content:story.lines.map(x=>x[0]).join('\n'),segments:story.lines.map(([en_text,zh_text],index)=>({index,en_text,zh_text})),normalized_kind:'txt'});this.materials.find(m=>m.material.id===result.file_id).material.tags=[clone(this.tags[i===1?1:0])];}
+  for(const [materialIndex,segmentIndex,word,explanation,source='dictionary'] of favorites){
+   const segment=this.materials[materialIndex].segments[segmentIndex],start=segment.en_text.indexOf(word);
+   this.mutate({kind:'save',input:{segment_id:segment.id,expression:word,start_offset:start,end_offset:start+word.length,explanation,explanation_source:source}},'seed-context:'+word);
+  }
  }
  revision(){return 'demo-revision-'+(++this.tick);}
  importMaterial(input){if(this.operations.has(input.operation_id))return clone(this.operations.get(input.operation_id));if(!input.segments?.length)throw Error('material_empty');
   const same=this.materials.find(x=>x.content===input.content&&x.material.name===input.name);if(same)return {file_id:same.material.id,outcome:'duplicate',readable:true};
   const tagIds=[...new Set(input.tag_ids||[])];if(tagIds.some(id=>!this.tags.some(tag=>tag.id===id)))throw Error('tag_missing');
-  const id=this.next++,hash='demo-content-'+id;
+  const id=this.next++,hash=input.content_hash??'demo-content-'+id;
   const data={content:input.content,material:{id,name:String(input.name||'English text'),content_hash:hash,imported_at:Date.now(),segment_count:input.segments.length,preview:input.segments[0].en_text,tags:clone(this.tags.filter(tag=>tagIds.includes(tag.id))),position:null,source_kind:input.document?.origin?.kind||'file',original_format:input.document?.original_format||input.normalized_kind||'txt',document:input.document?clone(input.document):null},segments:input.segments.map((s,i)=>({id:this.next++,index_num:s.index??i,en_text:s.en_text,zh_text:s.zh_text??null,start_time:s.start_time??null,end_time:s.end_time??null})),tokens:[],media_refs:{}};
   this.materials.push(data);const result={file_id:id,outcome:'created',readable:true};this.operations.set(input.operation_id,result);return clone(result);
  }
@@ -74,6 +78,12 @@ export class DemoEngine {
  invoke(command,args={}){switch(command){
   case 'list_materials':return clone(this.materials.map(x=>({...x.material,character_count:x.segments.reduce((n,s)=>n+[...s.en_text].length,0)})).filter(m=>(!args.untagged||!m.tags.length)&&(!args.tagIds?.length||args.tagIds.every(id=>m.tags.some(t=>t.id===id)))));
   case 'open_reading_material':return this.open(args.fileId);
+  case 'reading_material_preview': {
+   const data=this.materials.find(({material})=>material.id===args.fileId&&material.content_hash===args.contentHash);
+   if(!data)return null;
+   const segment=data.segments.find(row=>row.index_num===args.segment);
+   return (segment??data.segments[0])?.en_text??null;
+  }
   case 'import_reading_material':return this.importMaterial(args.input);
   case 'remember_reading_position':{const m=this.materials.find(x=>x.material.id===args.fileId)?.material;if(!m||m.content_hash!==args.contentHash)throw Error('material_source_removed');const revision=this.revision();m.position={segment:args.segment,revision};return revision;}
   case 'begin_example_session':{let demo=this.examples.get(args.sessionId);if(!demo){demo=new DemoEngine();demo.records=[];demo.receipts.clear();this.examples.set(args.sessionId,demo);}return {session_id:args.sessionId,data:demo.open(demo.materials[0].material.id)};}
