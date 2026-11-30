@@ -3,6 +3,7 @@ export const locales=["en","zh","ja","de"];
 export const siteUrl="https://skylar-deepmind.github.io/LexiCue/";
 export const repoUrl="https://github.com/skylar-deepmind/LexiCue";
 export const macReleaseUrl=repoUrl+"/releases/tag/v0.4.7-macos";
+export const windowsAndroidReleaseUrl=repoUrl+"/releases/tag/v0.4.5";
 export const featureIds=["import","lookup","phrases","collect","review","progress","baseline","languages","privacy","sync"];
 export const copy={
   "en": {
