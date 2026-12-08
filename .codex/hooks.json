@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/check-task-record.mjs\"",
+            "statusMessage": "读取 LexiCue 任务状态",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/.codex/check-task-record.mjs\"",
+            "statusMessage": "检查 LexiCue 本轮任务记录",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

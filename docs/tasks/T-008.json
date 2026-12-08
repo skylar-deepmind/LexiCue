@@ -1,0 +1,9 @@
+{
+  "baseline": "2b07602e4c73",
+  "updated": "2026-12-08",
+  "title": "增加 Codex 开工与任务收尾检查",
+  "summary": "为现有任务 JSON 和进度表增加开工提醒、漏记补做和完成状态提交检查。",
+  "status": "review",
+  "verification": "9 项隔离 Git 测试通过。LexiCue 实际工作树的只读开工和收尾测试通过，Codex App Server 发现两项 Hook，状态待信任。",
+  "next": "评审 Hook PR，合入后在 LexiCue 中审核并信任两项 Hook，再用新会话复测。"
+}
