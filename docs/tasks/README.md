@@ -1,8 +1,8 @@
 # 任务记录
 
-任务首次进入实施时分配一个尚未使用的 `T-001` 形式编号。后续讨论、复测和 PR 沿用该编号。短任务用一份 JSON。涉及多轮验收或会影响后续实现的任务加一份同编号的 Markdown。项目级决定写入 [决策记录](../decisions.md)。
+任务首次进入实施时分配一个尚未使用的 `T-001` 形式编号。后续改动、复测、合并和装机沿用该编号。短任务用一份 JSON。涉及多轮验收或会影响后续实现的任务加一份同编号的 Markdown。项目级决定写入 [决策记录](../decisions.md)。
 
-每次验证或交接时，只提交发生变化的字段。下面的命令更新已登记的 T-001。
+每轮有实际修改时，按[任务收尾规则](../task-workflow.md#任务收尾)更新记录。命令只需传入发生变化的字段。下面以已登记的 T-001 为例。
 
 ```sh
 node scripts/project-memory.mjs record T-001 <<'JSON'
@@ -14,7 +14,7 @@ node scripts/project-memory.mjs record T-001 <<'JSON'
 JSON
 ```
 
-新增任务同时填写 `title`、`summary`、`status`、`verification` 和 `next`。状态可用 `active`（进行中）、`blocked`（受阻）、`review`（待合入）、`preview`（本地已验）、`done`（已完成）。验证未跑时写待验证及范围；记录通过时写实际跑过的环境、结论和证据。结果详情放在 `detail` 指向的同编号 Markdown，或 `reference` 指向的 HTTPS PR 或报告。用 `decisions` 引用已登记的决定编号。
+新增任务同时填写 `title`、`summary`、`status`、`verification` 和 `next`。状态可用 `active`（进行中）、`blocked`（受阻）、`preview`（本地已验）、`review`（待合入）、`closing`（待收尾）、`done`（已完成）。`verification` 写实际改动与验证摘要，`next` 写下一步或剩余缺口。记录通过时写实际验证的环境、结论和证据。结果详情放在 `detail` 指向的同编号 Markdown，或 `reference` 指向的 HTTPS PR 或报告。用 `decisions` 引用已登记的决定编号。
 
 脚本为新任务记录当前 Git 基线 `baseline`，每次记录使用上海时区日期 `updated`。导入历史结果可提供日期和对应的基线。验证针对不同 SHA 时将实际 SHA 写在验证记录里。命令同时更新任务文件和 [进度表](../progress.md)。
 

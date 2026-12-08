@@ -40,3 +40,13 @@
 
 - 用户选定简洁弹窗。折叠的「查看安装步骤」按平台提供可复制的 Homebrew 或 WinGet 命令、官方安装说明和重试提示。Windows 仅缺 FFmpeg 时显示该工具自己的命令。
 - 浏览器验证四语、默认和 Midnight 主题、320 px、键盘展开与复制、剪贴板异常反馈及官方说明链接。复制命令后重试仍使用原视频链接。前端 651 项和生产构建通过。浏览器使用受控原生接口，未执行系统安装。
+
+## 合并后验收与剩余工作
+
+- 2026-11-30，[PR #49](https://github.com/skylar-deepmind/LexiCue/pull/49) 已合入 `main`，合并提交为 `2883a1017c174c83a430e6efcec0680cd8cdbaed`。同一提交的 [CI](https://github.com/skylar-deepmind/LexiCue/actions/runs/46386705933)、[项目记忆](https://github.com/skylar-deepmind/LexiCue/actions/runs/46386705789) 和 [Marketing](https://github.com/skylar-deepmind/LexiCue/actions/runs/46386705757) 均通过。
+- **Windows**。从合并提交构建的 x64 安装器提取应用，在 Parallels 的隔离环境核对文件哈希，验证缺工具弹窗默认折叠、WinGet 安装提示和剪贴板复制。真实 YouTube 字幕导入通过的证据见第二轮候选。日常 Windows 版本未覆盖。
+- **Android**。合并提交的签名 [APK 工件](https://github.com/skylar-deepmind/LexiCue/actions/runs/46389622507) 为 0.4.7（4007），校验值、原签名和内置字幕运行时已核对。OnePlus 真实链接导入结果来自第二轮隔离包。日常包当时因设备锁屏待装，[PR #48](https://github.com/skylar-deepmind/LexiCue/pull/48) 收尾时设备也未连接，最新工件仍待原位更新和复测。
+- **Mac 与 iPhone**。Mac 从 `2883a101` 原位更新后启动，确认真实 YouTube 链接可打开原文字幕预览。[PR #48](https://github.com/skylar-deepmind/LexiCue/pull/48) 合入 `b226a741` 后，iPhone 从该提交补装 0.4.7（22），启动和原有资料保留已核对。
+- **公开发布**。按 2026-12-08 核对结果，Windows／Android 的 `v0.4.7` 仍为草稿。旧 Windows 构建曾短暂公开，已转回草稿。[公开 Latest](https://github.com/skylar-deepmind/LexiCue/releases/latest) 为 `v0.4.7-macos`。上面的安装和工件验证按各自的版本记录。
+
+当前状态为**待收尾**。连接并解锁 OnePlus 后，按仓库安装流程先核对同步后的 `main`、原签名和已验工件，补做日常包原位更新。随后用实际链接验证 YouTube 英文字幕预览、保存和重新打开，回填设备结果。原始安装回执留在本机。

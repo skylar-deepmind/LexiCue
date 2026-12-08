@@ -16,6 +16,7 @@ const statuses = {
   blocked: '受阻',
   review: '待合入',
   preview: '本地已验',
+  closing: '待收尾',
   done: '已完成',
 };
 const contentFields = ['title', 'status', 'summary', 'verification', 'next'];

@@ -1,10 +1,10 @@
 # Start Here
 
 - Start with the [documentation index](docs/README.md), [project intent](docs/intent.md), [decisions](docs/decisions.md) and [current progress](docs/progress.md). Use the linked PRs, source and verification results to check what applies to your revision.
-- Start new work on a development branch from synchronized `main`. Resume on the existing task branch. Check the worktree and index before switching or editing, and preserve other work and local files.
+- Follow the relevant section of the [task workflow](docs/task-workflow.md) when starting or resuming work, preparing a PR, merging, or closing a task. Check the worktree, index and outstanding tasks before editing.
 - Follow [development checks](docs/development/testing.md) and choose checks for the affected behavior. For changes involving dictionary data or packaging, also read [dictionary policy and maintenance](docs/dictionary/README.md). For distribution, use [release validation](docs/releases/release-validation-policy.md) and [installation and distribution](DISTRIBUTION.md).
-- In the primary checkout, read the local `docs/ai-workflow.md` when present for the development board, device installation, rollback and publishing procedures. Verify the PR and its target before merging with explicit approval. Verify the synchronized target before any post-merge installation. Obtain separate approval for branch deletion and public releases.
-- Give substantive work a stable task ID such as `T-001`. Reuse it in records, relevant commits and subsequent rounds. Before handing off work, update its [task record](docs/tasks/README.md) with the latest verified result, evidence, next action and known gaps. Use the record command to regenerate [progress](docs/progress.md). Keep detailed criteria and results in the task's PR or verification document.
+- In the primary checkout, read the local `docs/ai-workflow.md` when present for the development board and machine-specific installation, rollback and publishing procedures. Match any workflow command to the Git ref that will run it.
+- Before ending any round with changes, update the original [task record](docs/tasks/README.md) with the result, evidence and next action. Use the record command to regenerate [progress](docs/progress.md). Reuse the task ID in relevant commits and PRs.
 - Update [intent](docs/intent.md) and [decisions](docs/decisions.md) when the project scope or a confirmed decision changes. Preserve the confirmation and its source. Keep raw device receipts, signing materials and private data local.
 
 # UI Theme Requirements
