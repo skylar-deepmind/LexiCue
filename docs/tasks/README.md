@@ -24,3 +24,14 @@ node scripts/project-memory.mjs check
 ```
 
 合并分支后如任务表冲突，可在保留任务文件和进度页手写段落后用 `render` 重建。GitHub Actions 核对索引和相对链接，并将当前任务表写入运行摘要。会话中的确认和实际验收由执行者先写入任务或决策文件，脚本基于这些事实整理索引。Git 保留每次记录更新的历史。
+
+## Codex 任务记录检查
+
+LexiCue 的 [Hook 配置](../../.codex/hooks.json)需要 Git 和 Node.js。首次使用时，在信任的 LexiCue 项目中打开 Codex 的 **Review hooks**（或 **Settings → Hooks**、CLI 的 `/hooks`），审核并信任 `UserPromptSubmit` 和 `Stop`。[Codex Hook 指南](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks)
+
+- 开工时读取任务状态和下一步，提示进行中、待合入、待收尾等未完成项，以及需要核对归属的未提交改动。同一会话里重复提示只在内容变化时重新显示。
+- 收尾时比较本轮开始和结束的项目文件，包括本轮已提交的改动。发现漏记时，Codex 会续做一次，按原任务编号补充实际改动和验证，再生成进度索引。补记后仍待处理的事项会显示提示。
+- 本轮将任务填为「已完成」时，检查本轮任务记录和适用改动的提交情况。实际验收和改动的任务归属由执行者按记录核对。
+- 临时快照保存在每个工作树的 `.codex-task-record/`，由 Git 忽略。检查范围是本轮的 Git 可见改动。同一工作树并行写入时，比较范围包含两边的改动。
+
+从仓库根目录运行 `node --test .codex/check-task-record.test.mjs` 可在隔离 Git 仓库验证两项 Hook。

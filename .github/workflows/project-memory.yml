@@ -9,6 +9,9 @@ on:
       - 'THIRD-PARTY-NOTICES.md'
       - 'src-tauri/tests/fixtures/README.md'
       - 'scripts/project-memory.mjs'
+      - '.gitignore'
+      - '.codex/hooks.json'
+      - '.codex/check-task-record*.mjs'
       - '.github/workflows/project-memory.yml'
   push:
     branches: [main]
@@ -19,6 +22,9 @@ on:
       - 'THIRD-PARTY-NOTICES.md'
       - 'src-tauri/tests/fixtures/README.md'
       - 'scripts/project-memory.mjs'
+      - '.gitignore'
+      - '.codex/hooks.json'
+      - '.codex/check-task-record*.mjs'
       - '.github/workflows/project-memory.yml'
 
 permissions:
@@ -34,5 +40,6 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/project-memory.mjs check
+      - run: node --test .codex/check-task-record.test.mjs
       - name: Summarize repository tasks
         run: node scripts/project-memory.mjs summary >> "$GITHUB_STEP_SUMMARY"

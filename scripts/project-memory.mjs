@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,7 +11,7 @@ const progress = resolve(docs, 'progress.md');
 const start = '<!-- BEGIN PROJECT TASKS -->';
 const end = '<!-- END PROJECT TASKS -->';
 const taskId = /^T-\d{3,}$/;
-const statuses = {
+export const statuses = {
   active: '进行中',
   blocked: '受阻',
   review: '待合入',
@@ -50,7 +50,7 @@ function validate(id, record, decisions) {
   }
 }
 
-function readTasks() {
+export function readTasks() {
   const decisions = new Set([...readFileSync(resolve(docs, 'decisions.md'), 'utf8')
     .matchAll(/^### (D-\d{3,})$/gm)].map(match => match[1]));
   const records = new Map();
@@ -78,7 +78,7 @@ function taskTable(records, links) {
   return ['## 任务索引', '', heading, alignment, ...body].join('\n');
 }
 
-function renderProgress(source, records) {
+export function renderProgress(source, records) {
   const opening = source.indexOf(start);
   const closing = source.indexOf(end);
   assert.ok(opening !== -1 && closing > opening && opening === source.lastIndexOf(start) &&
@@ -148,9 +148,11 @@ function main() {
   }
 }
 
-try {
-  main();
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    main();
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }

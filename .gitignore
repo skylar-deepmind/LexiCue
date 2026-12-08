@@ -22,6 +22,7 @@ deploy/backups/
 *.sql.gz.age
 
 # Local development artifacts
+/.codex-task-record/
 assets
 scripts/cache
 __pycache__/
