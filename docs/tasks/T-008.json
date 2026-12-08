@@ -3,8 +3,8 @@
   "updated": "2026-12-08",
   "title": "增加 Codex 开工与任务收尾检查",
   "summary": "为现有任务 JSON 和进度表增加开工提醒、漏记补做和完成状态提交检查。",
-  "status": "closing",
-  "verification": "PR #54 已合入 35d62764，本地 main 已同步。PR CI、合入后的项目记忆检查和 9 项隔离 Git 测试通过。Codex 识别开工与收尾 Hook，两项目前待信任。",
-  "next": "在 LexiCue 的 Review hooks 审核并信任 UserPromptSubmit 与 Stop，再在新会话核对开工提示和收尾检查。",
+  "status": "done",
+  "verification": "PR #55 已合入 c9b62de6，主分支项目记忆检查通过。Codex 确认两项 Hook 已信任，新开的只读会话实际收到 T-005 开工提醒并完成 Stop 检查，工作区和暂存区干净。",
+  "next": "后续 LexiCue 会话按开工与收尾提示记录任务，并用功能验收表选择检查。",
   "reference": "https://github.com/skylar-deepmind/LexiCue/pull/54"
 }
