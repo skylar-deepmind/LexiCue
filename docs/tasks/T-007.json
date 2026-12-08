@@ -3,8 +3,8 @@
   "updated": "2026-12-08",
   "title": "建立 LexiCue 功能验收表",
   "summary": "整理十个核心与平台场景，明确验收范围、现有专项与环境选择，并接入任务流程。",
-  "status": "review",
-  "verification": "十个场景及测试入口已核对。从导入、阅读、查词、重遇、原音、恢复和设置抽跑 9 份现有 Vitest 文件，119 项通过。文档链接、任务索引和差异检查通过。",
-  "next": "评审 PR #52。合入后在下一轮应用改动中按场景选测并回填实际证据。",
+  "status": "done",
+  "verification": "PR #52 已合入 2b07602e，本地 main 已同步。验收表十个场景和三个文档入口已复核，验收 PR 的 119 项选测和合入后的项目记忆检查均通过。",
+  "next": "下一轮应用改动按验收表选场景并回填实际结果。Codex 收尾 Hook 作为后续独立任务。",
   "reference": "https://github.com/skylar-deepmind/LexiCue/pull/52"
 }
