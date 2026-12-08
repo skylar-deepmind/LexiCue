@@ -6,6 +6,7 @@
 | --- | --- |
 | [任务工作方式](task-workflow.md) | 开工、提交、合并、装机、发布与任务收尾 |
 | [任务](tasks/README.md) | 如何记录进度、验收与待办，以及生成进度表 |
+| [功能验收表](acceptance.md) | 按改动选择用户场景、现有测试和平台专项 |
 | [开发检查](development/testing.md) | 日常构建、测试与复测命令 |
 | [本地打包检查](development/local-build-validation.md) | 本机安装包的校验要求 |
 | [实施](implementation/) | [已批准的双端设计](implementation/approved-ui.md)、[设备同步](implementation/lan-device-sync-v1.md) 和 [内置 Gemma](implementation/gemma/embedded-gemma.md) |
