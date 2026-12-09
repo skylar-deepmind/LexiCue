@@ -68,8 +68,8 @@ const testSite = async (taskId, pageLabel, base, onlyHome) => {
     const downloads = [...document.querySelectorAll('.lv-platforms dd a')].map(node => node.getAttribute('href'));
     const iosStatus = document.querySelector('.lv-platforms [data-utility="testing"]')?.textContent;
     return document.querySelectorAll('.lv-installers a[href$=".dmg"]').length === 2 &&
-      downloads.length === 2 && downloads.some(url => url.endsWith('/LexiCue_0.4.7_x64-setup.exe')) &&
-      downloads.some(url => url.endsWith('/LexiCue_0.4.7_universal.apk')) && iosStatus === '正在内测';
+      downloads.length === 2 && downloads.some(url => /\/LexiCue_\d+\.\d+\.\d+_x64-setup\.exe$/.test(url)) &&
+      downloads.some(url => /\/LexiCue_\d+\.\d+\.\d+_universal\.apk$/.test(url)) && iosStatus === '正在内测';
   }), 'Unexpected platform availability on the download page');
   console.log('Eight mobile site languages, saved preferences and platform download links verified.');
 

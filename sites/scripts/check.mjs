@@ -8,9 +8,10 @@ import {resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {prepareVideoFixture} from './video-fixture.mjs';
 import {screenshotPath,screenshotScenes} from '../src/current-copy.mjs';
-import {copy,locales,features,horizontalTimeline,verticalTimeline,macReleaseUrl,windowsAndroidReleaseUrl,windowsInstallerUrl,androidInstallerUrl} from '../src/catalogue.mjs';
+import {copy,locales,features,horizontalTimeline,verticalTimeline,siteUrl} from '../src/catalogue.mjs';
 import {homeCopy as landingCopy,sceneCopy} from '../public/landing/home-locales.mjs';
 import {utilityCopy} from '../public/landing/utility-locales.mjs';
+import {downloads} from './site-downloads.mjs';
 const site=resolve(import.meta.dirname,'..'),root=resolve(site,'..'),output=resolve(site,'dist');let checks=0;
 const check=(condition,label)=>{assert.ok(condition,label);checks++;};
 const publicEntries=['index.html','download','experience','guide','support','_marketing','_demo','landing','media','lexicue-icon.png','robots.txt','sitemap.xml',...locales.filter(locale=>locale!=='en')];
@@ -50,7 +51,8 @@ for(const locale of locales){
  const readme=await readFile(resolve(root,locale==='en'?'README.md':`README.${locale==='zh'?'zh-CN':locale}.md`),'utf8');
  check(readme.includes('SRT'),'README retains the subtitle workflow alongside supported document formats');
  check(readme.includes(`/commit/${readmeCapture.source}`),'README links the screenshot revision');
- check(readme.includes(`](${macReleaseUrl})`)&&readme.includes(`](${windowsAndroidReleaseUrl})`),'platform downloads use their own releases');
+ const downloadPage=siteUrl+(locale==='en'?'':locale+'/')+'download/';
+ check(['macos','windows-android'].every(platform=>readme.includes(`](${downloadPage}#${platform})`)),'README uses stable localized platform links');
  for(const shot of readmeShots){const path=`${readmeMedia}/${locale}/${shot}.webp`;check(readme.includes(`sites/public/${path}`),'README uses its localized '+shot+' screenshot');await access(resolve(output,path));}
  for(const match of readme.matchAll(/\]\((?!https?:)([^)]+)\)/g)){await access(resolve(root,match[1]));checks++;}
  for(const id of ['hero','lookup','phrases','review'])check((await stat(resolve(output,`media/demo/${id}.gif`))).size<3*1024*1024,`shared GIF under 3 MiB: ${id}`);
@@ -63,7 +65,7 @@ for(const locale of locales){
  const translated=locale==='zh'?'zh-Hans':locale;
  check(readme.includes(copy[locale].releaseNote),'release distinction in README');
  check(download.includes(utilityCopy[translated].downloadNote)&&[...download.matchAll(/\.dmg"/g)].length===2,'Mac downloads and beta availability');
- check(download.includes(`href="${windowsInstallerUrl}"`)&&download.includes(`href="${androidInstallerUrl}"`),'Windows and Android download links');
+ check([downloads.apple,downloads.intel,downloads.windows,downloads.android].every(url=>download.includes(`href="${url}"`)),'all published installers are linked');
  check(html.includes('lv-motion-devices')&&html.includes('lv-flow')&&!html.includes('<iframe'),'landing uses dual-device playback and separate features');
  check(html.includes(landingCopy[translated].headline[0])&&html.includes('experience/'),'localized hero and online experience link');
  check(experience.includes('<iframe')&&experience.includes('class="lv-workspace"'),'separate online experience embeds the live app');

@@ -4,7 +4,7 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center">
-  <a href="https://github.com/skylar-deepmind/LexiCue/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/skylar-deepmind/LexiCue?style=flat-square&color=2563eb"></a>
+  <a href="https://skylar-deepmind.github.io/LexiCue/de/download/"><img alt="Latest release" src="https://img.shields.io/github/v/release/skylar-deepmind/LexiCue?style=flat-square&color=2563eb"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square"></a>
   <a href="https://github.com/skylar-deepmind/LexiCue/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/skylar-deepmind/LexiCue/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/skylar-deepmind/LexiCue/releases"><img alt="macOS, Windows, Android" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-526177?style=flat-square"></a>
@@ -64,9 +64,9 @@ Tippe in A Call Before Dinner bei „She made time to call her sister“ auf tim
 
 ## Download und Installation
 
-Für macOS v0.4.7 gibt es notarisierte DMG-Dateien für Apple Silicon und Intel. Für Windows x64 und Android arm64 ist die Beta von v0.4.7 verfügbar.
+Für macOS gibt es notarisierte DMG-Dateien für Apple-Chips und Intel. Für Windows x64 und Android arm64 stehen Betaversionen bereit.
 
-[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7)
+[**macOS**](https://skylar-deepmind.github.io/LexiCue/de/download/#macos) · [**Windows / Android**](https://skylar-deepmind.github.io/LexiCue/de/download/#windows-android)
 
 Lies vor der Installation die Release-Hinweise und die Plattformanleitung. Ein öffentliches iPhone-Paket wird noch nicht angeboten. [Installationsanleitung](DISTRIBUTION.md).
 

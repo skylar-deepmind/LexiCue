@@ -62,3 +62,9 @@
 - Windows 11 Parallels 的隔离账户使用本次发布工件中的实际 EXE 完成安装和启动，并核对缺工具提示及复制。Android APK 的发布构建核对了包名、版本、arm64 ABI、签名及校验值，签名证书与 OnePlus 日常版一致。
 - [Windows 与 Android v0.4.7](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7) 从 `db2e10bd` 通过独立发布流程公开。两个下载链接均返回 HTTP 200，Release 工件校验值与发布前核验一致。旧的不完整 Windows 草稿已保留为另一个私有草稿。
 - 发布时 GitHub 短暂将双端版设为 Latest。已恢复 macOS 的 Latest，发布前后自动更新清单校验值一致。回归测试覆盖 GitHub 自动切换 Latest 时恢复上一个版本的情况。
+
+## 公开入口与发布自动化
+
+- 0.4.7 的安装包已公开。此前官网仍显示「适配中」，GitHub 首页强调 macOS。已把 GitHub Latest 顶部改为四个安装包的直接下载入口，核对 Latest 标签及原更新清单的校验值。
+- PR #58 使用公开 Release 中完整的 macOS 和 Windows／Android 工件集合生成下载页。四语 README 和指南使用固定的下载页入口。正式发布调用 Marketing，包含同步 Latest、部署官网和上线验收。
+- 发布及下载入口回归 9 项、网站检查 2,806 项和网站测试 14 项通过。上线核验随 [PR #58](https://github.com/skylar-deepmind/LexiCue/pull/58) 合并后的 Marketing 执行。

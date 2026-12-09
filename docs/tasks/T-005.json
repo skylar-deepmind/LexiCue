@@ -3,9 +3,9 @@
   "updated": "2026-12-09",
   "title": "Windows 与 Android 最新版适配",
   "summary": "Windows 与 Android 均支持直接分析公开网页和 YouTube 链接。Android 内置英文字幕下载运行时。",
-  "status": "closing",
-  "verification": "OnePlus 日常版真实 YouTube 字幕导入、保存和冷启动后打开通过；Windows 正式 EXE 隔离安装与启动通过。Windows 与 Android 0.4.7 公开发布，两个下载链接通过核验。",
-  "next": "合入四语 README 和官网下载链接，并验证 GitHub Pages 部署。",
+  "status": "review",
+  "verification": "OnePlus 日常版字幕导入、保存和重开通过，Windows 正式 EXE 安装启动通过，双端 0.4.7 已公开。GitHub Latest 已列出四个安装包，官网与发布后自动同步在 PR #58。",
+  "next": "合入 PR #58 后核对 Marketing 部署，逐个验证公开入口。",
   "detail": "T-005-windows-android-link-import.md",
   "reference": "https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7"
 }

@@ -2,11 +2,8 @@
 export const locales=["en","zh","ja","de"];
 export const siteUrl="https://skylar-deepmind.github.io/LexiCue/";
 export const repoUrl="https://github.com/skylar-deepmind/LexiCue";
-export const macReleaseUrl=repoUrl+"/releases/tag/v0.4.7-macos";
-export const windowsAndroidReleaseUrl=repoUrl+"/releases/tag/v0.4.7";
-const windowsAndroidAssetsUrl=windowsAndroidReleaseUrl.replace('/releases/tag/', '/releases/download/');
-export const windowsInstallerUrl=windowsAndroidAssetsUrl+"/LexiCue_0.4.7_x64-setup.exe";
-export const androidInstallerUrl=windowsAndroidAssetsUrl+"/LexiCue_0.4.7_universal.apk";
+export const macReleaseUrl=siteUrl+"download/#macos";
+export const windowsAndroidReleaseUrl=siteUrl+"download/#windows-android";
 export const featureIds=["import","lookup","phrases","collect","review","progress","baseline","languages","privacy","sync"];
 export const copy={
   "en": {
@@ -120,7 +117,7 @@ export const copy={
     "privacyTitle": "Local first. Connected when you choose.",
     "privacyBody": "Your reading library, saved contexts and local dictionaries live on your devices. Explicitly requested web and YouTube imports, online dictionaries, translation and speech can make network requests. Paired Apple devices exchange library data directly over the local network. Device settings, models and credentials are stored separately on each device.",
     "installTitle": "A reading habit starts with one file.",
-    "installBody": "Download the notarized macOS v0.4.7 DMG for Apple Silicon or Intel. Windows x64 and Android arm64 can try the v0.4.7 beta.",
+    "installBody": "Download the notarized macOS DMG for Apple Silicon or Intel. Beta installers are available for Windows x64 and Android arm64.",
     "installNote": "Check the release notes and platform installation guide before installing. No public iPhone package is offered.",
     "installGuide": "Installation guide",
     "support": "Support the author",
@@ -259,7 +256,7 @@ export const copy={
     "privacyTitle": "默认本地，需要时再连接。",
     "privacyBody": "阅读材料、语境收藏与本地词典保存在设备上。主动使用网页或 YouTube 导入、在线词典、翻译和朗读时，可能发起网络请求。配对的 Apple 设备通过局域网直接交换资料。设备设置、模型和凭据各自保存在本机。",
     "installTitle": "一份喜欢的内容，就是起点。",
-    "installBody": "macOS v0.4.7 提供 Apple Silicon 和 Intel 的公证 DMG。Windows x64 与 Android arm64 可下载 v0.4.7 内测安装包。",
+    "installBody": "macOS 提供 Apple 芯片和 Intel 芯片的公证 DMG。Windows x64 与 Android arm64 提供内测安装包。",
     "installNote": "安装前请查看版本说明和对应平台的安装指南。暂不提供公开 iPhone 安装包。",
     "installGuide": "安装指南",
     "support": "支持作者",
@@ -398,7 +395,7 @@ export const copy={
     "privacyTitle": "基本はローカル。接続は自分で選ぶ。",
     "privacyBody": "読書素材、保存した文脈、ローカル辞書は端末に保存します。Webページや YouTube の取り込み、オンライン辞書、翻訳、読み上げを利用する際には通信が発生することがあります。ペアリングした Apple 端末はローカルネットワーク内で直接データを交換します。端末の設定、モデル、認証情報は各端末に保存します。",
     "installTitle": "読みたい素材が、はじまり。",
-    "installBody": "macOS v0.4.7 では、Apple Silicon と Intel 向けの公証済み DMG をダウンロードできます。Windows x64 と Android arm64 向けに v0.4.7 のベータ版を用意しています。",
+    "installBody": "macOS 向けに Apple シリコンと Intel 用の公証済み DMG を、Windows x64 と Android arm64 向けにベータ版を用意しています。",
     "installNote": "導入前にリリースノートと環境別のインストール案内を確認してください。公開 iPhone パッケージはありません。",
     "installGuide": "インストールガイド",
     "support": "作者を支援",
@@ -537,7 +534,7 @@ export const copy={
     "privacyTitle": "Lokal zuerst. Verbunden, wenn du willst.",
     "privacyBody": "Lesematerialien, gespeicherte Kontexte und lokale Wörterbücher liegen auf deinen Geräten. Beim Import aus dem Web oder von YouTube sowie bei Online-Wörterbüchern, Übersetzungen und Sprachausgabe können Netzwerkzugriffe anfallen. Gekoppelte Apple-Geräte tauschen Bibliotheksdaten direkt im lokalen Netzwerk aus. Geräteeinstellungen, Modelle und Zugangsdaten bleiben auf dem jeweiligen Gerät.",
     "installTitle": "Eine interessante Datei ist der Anfang.",
-    "installBody": "Für macOS v0.4.7 gibt es notarisierte DMG-Dateien für Apple Silicon und Intel. Für Windows x64 und Android arm64 ist die Beta von v0.4.7 verfügbar.",
+    "installBody": "Für macOS gibt es notarisierte DMG-Dateien für Apple-Chips und Intel. Für Windows x64 und Android arm64 stehen Betaversionen bereit.",
     "installNote": "Lies vor der Installation die Release-Hinweise und die Plattformanleitung. Ein öffentliches iPhone-Paket wird noch nicht angeboten.",
     "installGuide": "Installationsanleitung",
     "support": "Autor unterstützen",
