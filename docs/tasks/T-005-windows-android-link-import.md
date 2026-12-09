@@ -55,3 +55,6 @@
 
 - 核对远端及本地 `main` 为 `4aa14ced61bd5674bd621acab13093e98a2ea889`，与工件来源 `2883a101` 的应用及打包输入一致。OnePlus 8 Pro 已从原签名 APK 原位升级到 0.4.7（4007）。复核安装副本校验值、应用标识、UID 及启动。升级前后导出比对，29 份资料、17,625 条片段、1 个标签与 1,000 条收藏均保留。回滚资料已轮换。
 - 当前 `main` 仍运行旧打包流程。发布准备恢复独立的 `Prepare or Publish Release`，从同一次成功的主分支构建核对 Windows 与 Android 工件，通过校验后才写入 Release。Windows 和 Android 的独立发行页保留 macOS 现有 Latest 及自动更新入口。
+
+- OnePlus 日常版用真实公开视频的人工英文字幕从剪贴板导入，经原文预览选择「未打标签」保存。冷启动 LexiCue 后，打开阅读桌上的同一资料并看到英文字幕。另一条测试链接出现获取失败，切换到可访问 YouTube 的网络并使用已知有人工字幕的链接后完成验收。原始回执保留在本机。
+- [PR #57](https://github.com/skylar-deepmind/LexiCue/pull/57) 已合入 `db2e10bd`，本地 `main` 已同步。应用源码及依赖与 OnePlus 验收工件一致。主分支 CI 和项目记忆检查通过，[双端发布构建](https://github.com/skylar-deepmind/LexiCue/actions/runs/48208301404) 从此提交运行。

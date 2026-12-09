@@ -4,8 +4,8 @@
   "title": "Windows 与 Android 最新版适配",
   "summary": "Windows 与 Android 均支持直接分析公开网页和 YouTube 链接。Android 内置英文字幕下载运行时。",
   "status": "closing",
-  "verification": "PR #49 已合入。OnePlus 8 Pro 原位升至 0.4.7（4007），签名、安装哈希、启动及资料保留核验通过。已准备独立的双端发布工作流。",
-  "next": "完成 OnePlus 日常包真实 YouTube 链接导入复测；发布工作流合入后，从同一次主分支构建核对双端安装包。",
+  "verification": "OnePlus 8 Pro 日常版原位升级，资料保留，并通过真实 YouTube 英文字幕预览、保存和冷启动后重新打开。PR #57 已合入，独立发布流程可用。",
+  "next": "核对同一次主分支构建的 Windows 和 Android 安装包与发布结果，更新四语 README 和官网下载入口。",
   "detail": "T-005-windows-android-link-import.md",
   "reference": "https://github.com/skylar-deepmind/LexiCue/pull/49"
 }

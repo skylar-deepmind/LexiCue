@@ -64,9 +64,9 @@ Tippe in A Call Before Dinner bei „She made time to call her sister“ auf tim
 
 ## Download und Installation
 
-Für macOS v0.4.7 gibt es notarisierte DMG-Dateien für Apple Silicon und Intel. Windows und Android sind als v0.4.5 verfügbar.
+Für macOS v0.4.7 gibt es notarisierte DMG-Dateien für Apple Silicon und Intel. Für Windows x64 und Android arm64 ist die Beta von v0.4.7 verfügbar.
 
-[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.5**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.5)
+[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7)
 
 Lies vor der Installation die Release-Hinweise und die Plattformanleitung. Ein öffentliches iPhone-Paket wird noch nicht angeboten. [Installationsanleitung](DISTRIBUTION.md).
 

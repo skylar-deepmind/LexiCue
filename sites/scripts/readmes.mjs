@@ -53,7 +53,7 @@ ${features.filter(feature=>!demos.some(demo=>demo.feature===feature.index)).map(
 
 ${c.installBody}
 
-[**macOS v0.4.7**](${macReleaseUrl}) · [**Windows / Android v0.4.5**](${windowsAndroidReleaseUrl})
+[**macOS v0.4.7**](${macReleaseUrl}) · [**Windows / Android v0.4.7**](${windowsAndroidReleaseUrl})
 
 ${c.installNote} [${c.installGuide}](DISTRIBUTION.md).
 

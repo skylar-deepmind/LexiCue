@@ -8,7 +8,7 @@
 
 | 任务 | 状态 | 更新日期 | 验证 | 下一步 |
 | --- | --- | --- | --- | --- |
-| [T-005 Windows 与 Android 最新版适配](tasks/T-005-windows-android-link-import.md) | 待收尾 | 2026-12-09 | PR #49 已合入。OnePlus 8 Pro 原位升至 0.4.7（4007），签名、安装哈希、启动及资料保留核验通过。已准备独立的双端发布工作流。 [证据](https://github.com/skylar-deepmind/LexiCue/pull/49) | 完成 OnePlus 日常包真实 YouTube 链接导入复测；发布工作流合入后，从同一次主分支构建核对双端安装包。 |
+| [T-005 Windows 与 Android 最新版适配](tasks/T-005-windows-android-link-import.md) | 待收尾 | 2026-12-09 | OnePlus 8 Pro 日常版原位升级，资料保留，并通过真实 YouTube 英文字幕预览、保存和冷启动后重新打开。PR #57 已合入，独立发布流程可用。 [证据](https://github.com/skylar-deepmind/LexiCue/pull/49) | 核对同一次主分支构建的 Windows 和 Android 安装包与发布结果，更新四语 README 和官网下载入口。 |
 | [T-006 整理日常开发流程与任务收尾](tasks/T-006.json) | 已完成 | 2026-12-08 | PR #50 已合入 0c430c4f，本地 main 已同步。主分支 CI 和项目记忆检查通过。流程改动不涉及应用构建输入，Mac 签名和可执行文件已对照验收回执复核，沿用已验收设备构建。 [证据](https://github.com/skylar-deepmind/LexiCue/pull/50) | 后续应用调整按仓库的任务工作方式接续；OnePlus 补装和复测继续记在 T-005。 |
 | [T-007 建立 LexiCue 功能验收表](tasks/T-007.json) | 已完成 | 2026-12-08 | PR #52 已合入 2b07602e，本地 main 已同步。验收表十个场景和三个文档入口已复核，验收 PR 的 119 项选测和合入后的项目记忆检查均通过。 [证据](https://github.com/skylar-deepmind/LexiCue/pull/52) | 下一轮应用改动按验收表选场景并回填实际结果。Codex 收尾 Hook 作为后续独立任务。 |
 | [T-008 增加 Codex 开工与任务收尾检查](tasks/T-008.json) | 已完成 | 2026-12-08 | PR #55 已合入 c9b62de6，主分支项目记忆检查通过。Codex 确认两项 Hook 已信任，新开的只读会话实际收到 T-005 开工提醒并完成 Stop 检查，工作区和暂存区干净。 [证据](https://github.com/skylar-deepmind/LexiCue/pull/54) | 后续 LexiCue 会话按开工与收尾提示记录任务，并用功能验收表选择检查。 |

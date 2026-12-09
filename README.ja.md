@@ -64,9 +64,9 @@ PDF、DOCX、EPUB、Markdown、TXT、SRT、VTT に対応し、ZIP から複数�
 
 ## ダウンロードとインストール
 
-macOS v0.4.7 では、Apple Silicon と Intel 向けの公証済み DMG をダウンロードできます。Windows と Android 向けは v0.4.5 を利用できます。
+macOS v0.4.7 では、Apple Silicon と Intel 向けの公証済み DMG をダウンロードできます。Windows x64 と Android arm64 向けに v0.4.7 のベータ版を用意しています。
 
-[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.5**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.5)
+[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7)
 
 導入前にリリースノートと環境別のインストール案内を確認してください。公開 iPhone パッケージはありません。 [インストールガイド](DISTRIBUTION.md).
 

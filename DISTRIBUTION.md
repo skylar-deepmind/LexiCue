@@ -21,6 +21,8 @@ Android 需要 arm64、Android 9/API 28 或更新版本；模型还需约 2.6–
 
 ## Windows
 
+从 [Windows v0.4.7 内测版](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7) 下载 x64 安装程序。
+
 ### 现象
 
 双击安装包时出现：
@@ -43,6 +45,8 @@ Android 需要 arm64、Android 9/API 28 或更新版本；模型还需约 2.6–
 ---
 
 ## Android
+
+从 [Android v0.4.7 内测版](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7) 下载 arm64 APK。
 
 ### 现象
 

@@ -7,7 +7,7 @@ The homepage presents the approved Mac and iPhone preview, followed by five inde
 - `landing/` contains the homepage, download and online experience templates. `public/landing/` contains their styles, translations, small animations and media. `scripts/render-landing.mjs` renders the initial HTML for each existing public route.
 - The homepage, download and experience pages share eight language options and the same appearance preference. Automatic language uses the browser’s preferred languages. The guide and embedded product interface use their existing English, Simplified Chinese, Japanese and German translations.
 - `demo/entry.tsx`, `demo/runtime.ts` and `vite.demo.config.mjs` reuse the current product app with browser adapters. The iframe has isolated sample materials, definitions, saved contexts and settings. Refreshing the same tab preserves its session. Language and appearance messages update the current iframe in place.
-- The download template lists the two public Mac packages. It displays the approved availability messages for Windows, Android and iOS. The guides and four generated README files keep their existing documented release and source-version context.
+- The download template lists the two public Mac packages, the Windows and Android beta installers, and the iOS testing status. The guides and four generated README files keep their existing documented release and source-version context.
 
 ## Build and verify
 

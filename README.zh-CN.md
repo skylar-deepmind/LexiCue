@@ -64,9 +64,9 @@
 
 ## 下载与安装
 
-macOS v0.4.7 提供 Apple Silicon 和 Intel 的公证 DMG。Windows 与 Android 安装包可在 v0.4.5 下载。
+macOS v0.4.7 提供 Apple Silicon 和 Intel 的公证 DMG。Windows x64 与 Android arm64 可下载 v0.4.7 内测安装包。
 
-[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.5**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.5)
+[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7)
 
 安装前请查看版本说明和对应平台的安装指南。暂不提供公开 iPhone 安装包。 [安装指南](DISTRIBUTION.md).
 

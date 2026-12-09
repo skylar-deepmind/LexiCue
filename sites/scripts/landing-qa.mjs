@@ -65,11 +65,13 @@ const testSite = async (taskId, pageLabel, base, onlyHome) => {
     document.documentElement.dataset.appearance === theme, {theme});
   check(await cleanLayout(), 'Download page overflows on mobile');
   check(await page.evaluate(() => {
-    const platformStatuses = [...document.querySelectorAll('.lv-platforms dd')].map(node => node.textContent);
+    const downloads = [...document.querySelectorAll('.lv-platforms dd a')].map(node => node.getAttribute('href'));
+    const iosStatus = document.querySelector('.lv-platforms [data-utility="testing"]')?.textContent;
     return document.querySelectorAll('.lv-installers a[href$=".dmg"]').length === 2 &&
-      platformStatuses.join('/') === '适配中/适配中/正在内测';
+      downloads.length === 2 && downloads.some(url => url.endsWith('/LexiCue_0.4.7_x64-setup.exe')) &&
+      downloads.some(url => url.endsWith('/LexiCue_0.4.7_universal.apk')) && iosStatus === '正在内测';
   }), 'Unexpected platform availability on the download page');
-  console.log('Eight mobile site languages, saved preferences and macOS download links verified.');
+  console.log('Eight mobile site languages, saved preferences and platform download links verified.');
 
   if (!onlyHome) {
     for (const width of [1440, 390]) {

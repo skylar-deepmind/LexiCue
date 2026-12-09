@@ -8,7 +8,7 @@ import {resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {prepareVideoFixture} from './video-fixture.mjs';
 import {screenshotPath,screenshotScenes} from '../src/current-copy.mjs';
-import {copy,locales,features,horizontalTimeline,verticalTimeline,macReleaseUrl,windowsAndroidReleaseUrl} from '../src/catalogue.mjs';
+import {copy,locales,features,horizontalTimeline,verticalTimeline,macReleaseUrl,windowsAndroidReleaseUrl,windowsInstallerUrl,androidInstallerUrl} from '../src/catalogue.mjs';
 import {homeCopy as landingCopy,sceneCopy} from '../public/landing/home-locales.mjs';
 import {utilityCopy} from '../public/landing/utility-locales.mjs';
 const site=resolve(import.meta.dirname,'..'),root=resolve(site,'..'),output=resolve(site,'dist');let checks=0;
@@ -62,7 +62,8 @@ for(const locale of locales){
  const support=await readFile(resolve(output,`${locale==='en'?'':locale+'/'}support/index.html`),'utf8');
  const translated=locale==='zh'?'zh-Hans':locale;
  check(readme.includes(copy[locale].releaseNote),'release distinction in README');
- check(download.includes(utilityCopy[translated].macOnly)&&[...download.matchAll(/\.dmg"/g)].length===2,'Mac download and platform status');
+ check(download.includes(utilityCopy[translated].downloadNote)&&[...download.matchAll(/\.dmg"/g)].length===2,'Mac downloads and beta availability');
+ check(download.includes(`href="${windowsInstallerUrl}"`)&&download.includes(`href="${androidInstallerUrl}"`),'Windows and Android download links');
  check(html.includes('lv-motion-devices')&&html.includes('lv-flow')&&!html.includes('<iframe'),'landing uses dual-device playback and separate features');
  check(html.includes(landingCopy[translated].headline[0])&&html.includes('experience/'),'localized hero and online experience link');
  check(experience.includes('<iframe')&&experience.includes('class="lv-workspace"'),'separate online experience embeds the live app');

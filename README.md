@@ -64,9 +64,9 @@ In A Call Before Dinner, tap time in “She made time to call her sister” and 
 
 ## Download & install
 
-Download the notarized macOS v0.4.7 DMG for Apple Silicon or Intel. Windows and Android downloads are available in v0.4.5.
+Download the notarized macOS v0.4.7 DMG for Apple Silicon or Intel. Windows x64 and Android arm64 can try the v0.4.7 beta.
 
-[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.5**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.5)
+[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7)
 
 Check the release notes and platform installation guide before installing. No public iPhone package is offered. [Installation guide](DISTRIBUTION.md).
 
