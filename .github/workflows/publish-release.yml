@@ -1,0 +1,101 @@
+name: Prepare or Publish Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Verify installers, create a private draft, or publish'
+        type: choice
+        options: [check, draft, publish]
+        default: check
+      build_run:
+        description: 'Successful Build Installers run ID from main with Windows and Android'
+        type: string
+        required: true
+      source_sha:
+        description: 'Full reviewed commit SHA used by the build'
+        type: string
+        required: true
+      version:
+        description: 'Exact application version, for example 0.4.7'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lexicue-public-release
+  cancel-in-progress: false
+
+env:
+  RELEASE_SHA: ${{ inputs.source_sha }}
+  RELEASE_VERSION: ${{ inputs.version }}
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify source run and reviewed revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.build_run }}
+        run: node scripts/publish-release.mjs source
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+          name: LexiCue-Windows-${{ inputs.source_sha }}
+          path: ${{ runner.temp }}/release-windows
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.build_run }}
+          name: LexiCue-Android-arm64-${{ inputs.source_sha }}
+          path: ${{ runner.temp }}/release-android
+      - name: Verify installer bytes and prepare updater feed
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y minisign
+          node scripts/publish-release.mjs stage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-release-${{ inputs.source_sha }}
+          path: ${{ runner.temp }}/release-staged
+          if-no-files-found: error
+
+  release:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (inputs.mode == 'draft' || inputs.mode == 'publish')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-release-${{ inputs.source_sha }}
+          path: ${{ runner.temp }}/release-staged
+      - name: Create or publish the verified draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_MODE: ${{ inputs.mode }}
+        run: node scripts/publish-release.mjs write
