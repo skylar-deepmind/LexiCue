@@ -49,7 +49,7 @@
 - **Mac 与 iPhone**。Mac 从 `2883a101` 原位更新后启动，确认真实 YouTube 链接可打开原文字幕预览。[PR #48](https://github.com/skylar-deepmind/LexiCue/pull/48) 合入 `b226a741` 后，iPhone 从该提交补装 0.4.7（22），启动和原有资料保留已核对。
 - **公开发布**。按 2026-12-08 核对结果，Windows／Android 的 `v0.4.7` 仍为草稿。旧 Windows 构建曾短暂公开，已转回草稿。[公开 Latest](https://github.com/skylar-deepmind/LexiCue/releases/latest) 为 `v0.4.7-macos`。上面的安装和工件验证按各自的版本记录。
 
-当前状态为**待收尾**。连接并解锁 OnePlus 后，按仓库安装流程先核对同步后的 `main`、原签名和已验工件，补做日常包原位更新。随后用实际链接验证 YouTube 英文字幕预览、保存和重新打开，回填设备结果。原始安装回执留在本机。
+截至 2026-12-08，状态为**待收尾**。连接并解锁 OnePlus 后，按仓库安装流程先核对同步后的 `main`、原签名和已验工件，补做日常包原位更新。随后用实际链接验证 YouTube 英文字幕预览、保存和重新打开，回填设备结果。原始安装回执留在本机。
 
 ## 2026-12-09 真机补装与发布准备
 
@@ -58,3 +58,7 @@
 
 - OnePlus 日常版用真实公开视频的人工英文字幕从剪贴板导入，经原文预览选择「未打标签」保存。冷启动 LexiCue 后，打开阅读桌上的同一资料并看到英文字幕。另一条测试链接出现获取失败，切换到可访问 YouTube 的网络并使用已知有人工字幕的链接后完成验收。原始回执保留在本机。
 - [PR #57](https://github.com/skylar-deepmind/LexiCue/pull/57) 已合入 `db2e10bd`，本地 `main` 已同步。应用源码及依赖与 OnePlus 验收工件一致。主分支 CI 和项目记忆检查通过，[双端发布构建](https://github.com/skylar-deepmind/LexiCue/actions/runs/48208301404) 从此提交运行。
+
+- Windows 11 Parallels 的隔离账户使用本次发布工件中的实际 EXE 完成安装和启动，并核对缺工具提示及复制。Android APK 的发布构建核对了包名、版本、arm64 ABI、签名及校验值，签名证书与 OnePlus 日常版一致。
+- [Windows 与 Android v0.4.7](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7) 从 `db2e10bd` 通过独立发布流程公开。两个下载链接均返回 HTTP 200，Release 工件校验值与发布前核验一致。旧的不完整 Windows 草稿已保留为另一个私有草稿。
+- 发布时 GitHub 短暂将双端版设为 Latest。已恢复 macOS 的 Latest，发布前后自动更新清单校验值一致。回归测试覆盖 GitHub 自动切换 Latest 时恢复上一个版本的情况。
