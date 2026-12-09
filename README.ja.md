@@ -4,7 +4,7 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.de.md">Deutsch</a></p>
 
 <p align="center">
-  <a href="https://github.com/skylar-deepmind/LexiCue/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/skylar-deepmind/LexiCue?style=flat-square&color=2563eb"></a>
+  <a href="https://skylar-deepmind.github.io/LexiCue/ja/download/"><img alt="Latest release" src="https://img.shields.io/github/v/release/skylar-deepmind/LexiCue?style=flat-square&color=2563eb"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square"></a>
   <a href="https://github.com/skylar-deepmind/LexiCue/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/skylar-deepmind/LexiCue/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/skylar-deepmind/LexiCue/releases"><img alt="macOS, Windows, Android" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-526177?style=flat-square"></a>
@@ -64,9 +64,9 @@ PDF、DOCX、EPUB、Markdown、TXT、SRT、VTT に対応し、ZIP から複数�
 
 ## ダウンロードとインストール
 
-macOS v0.4.7 では、Apple Silicon と Intel 向けの公証済み DMG をダウンロードできます。Windows と Android 向けは v0.4.5 を利用できます。
+macOS 向けに Apple シリコンと Intel 用の公証済み DMG を、Windows x64 と Android arm64 向けにベータ版を用意しています。
 
-[**macOS v0.4.7**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) · [**Windows / Android v0.4.5**](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.5)
+[**macOS**](https://skylar-deepmind.github.io/LexiCue/ja/download/#macos) · [**Windows / Android**](https://skylar-deepmind.github.io/LexiCue/ja/download/#windows-android)
 
 導入前にリリースノートと環境別のインストール案内を確認してください。公開 iPhone パッケージはありません。 [インストールガイド](DISTRIBUTION.md).
 

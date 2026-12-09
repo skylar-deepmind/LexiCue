@@ -124,8 +124,13 @@ export function applyRelease(plan, mode, remote) {
   verifyRelease(release, plan, true, remote.tagSha(plan.tag));
   if (mode === 'draft') return release;
 
-  const published = remote.publishDraft(release.id);
+  const previousLatest = remote.latest();
+  const published = remote.publishDraft(release.id, plan);
   verifyRelease(published, plan, false, remote.tagSha(plan.tag));
+  if (previousLatest && remote.latest()?.id === published.id) {
+    remote.markLatest(previousLatest.tag_name);
+    assert.equal(remote.latest()?.id, previousLatest.id, 'Could not preserve the previous Latest release');
+  }
   return published;
 }
 
@@ -152,10 +157,23 @@ function releaseRemote(repository, repositoryUrl) {
       assert.ok(draft, 'Created draft cannot be read back');
       return draft;
     },
-    publishDraft(id) {
+    latest() {
+      try {
+        return api(`${releases}/latest`);
+      } catch (error) {
+        if (!error.message.includes('HTTP 404')) throw error;
+        return undefined;
+      }
+    },
+    publishDraft(id, plan) {
       // Stable macOS clients use the shared latest endpoint. This platform
       // release does not contain their signed updater archives.
-      return api('--method', 'PATCH', `${releases}/${id}`, '-F', 'draft=false', '-f', 'make_latest=false');
+      return api('--method', 'PATCH', `${releases}/${id}`,
+        '-f', `tag_name=${plan.tag}`, '-f', `target_commitish=${plan.sha}`,
+        '-F', 'draft=false', '-f', 'make_latest=false');
+    },
+    markLatest(tag) {
+      gh('release', 'edit', tag, '--repo', repository, '--latest');
     },
   };
 }

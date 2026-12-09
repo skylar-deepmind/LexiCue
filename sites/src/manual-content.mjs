@@ -8,7 +8,7 @@ export const manualContent={
           "id": "install",
           "title": "Version and installation",
           "body": [
-            "Use the notarized macOS v0.4.7 installer for the reading workspace described here. The Windows and Android v0.4.5 downloads predate this workspace. iPhone testing is distributed through TestFlight."
+            "The download page has a notarized macOS installer and beta installers for Windows and Android. iPhone testing is distributed through TestFlight."
           ],
           "steps": [],
           "links": [
@@ -289,7 +289,7 @@ export const manualContent={
           "id": "installation",
           "title": "Which version can I download?",
           "body": [
-            "Get macOS v0.4.7 or Windows and Android v0.4.5 from the download page. The iOS beta is available through TestFlight."
+            "Get the macOS installer or Windows and Android beta installers from the download page. The iOS beta is available through TestFlight."
           ],
           "steps": [],
           "links": [
@@ -355,7 +355,7 @@ export const manualContent={
           "id": "install",
           "title": "版本与安装",
           "body": [
-            "本手册所示的阅读工作区可通过 macOS v0.4.7 公证安装包使用。Windows 与 Android 的 v0.4.5 早于新版工作区。iPhone 测试版通过 TestFlight 分发。"
+            "下载页提供 macOS 公证安装包，以及 Windows 与 Android 内测安装包。iPhone 测试版通过 TestFlight 分发。"
           ],
           "steps": [],
           "links": [
@@ -636,7 +636,7 @@ export const manualContent={
           "id": "installation",
           "title": "可以下载哪个版本？",
           "body": [
-            "下载页提供 macOS v0.4.7，以及 Windows 和 Android v0.4.5。iOS 测试版通过 TestFlight 分发。"
+            "下载页提供 macOS 安装包，以及 Windows 和 Android 内测安装包。iOS 测试版通过 TestFlight 分发。"
           ],
           "steps": [],
           "links": [
@@ -702,7 +702,7 @@ export const manualContent={
           "id": "install",
           "title": "バージョンと導入",
           "body": [
-            "このガイドの読書ワークスペースは、macOS v0.4.7 の公証済みインストーラーで利用できます。Windows と Android 向けの v0.4.5 は新しいワークスペースより前の版です。iPhone ベータ版は TestFlight で配布しています。"
+            "ダウンロードページでは、macOS の公証済みインストーラーと Windows・Android 向けのベータ版を入手できます。iPhone ベータ版は TestFlight で配布しています。"
           ],
           "steps": [],
           "links": [
@@ -983,7 +983,7 @@ export const manualContent={
           "id": "installation",
           "title": "どのバージョンを取得できますか？",
           "body": [
-            "ダウンロードページから macOS v0.4.7 と、Windows・Android 向けの v0.4.5 を入手できます。iOS ベータ版は TestFlight で配布しています。"
+            "ダウンロードページから macOS 版と Windows・Android 向けのベータ版を入手できます。iOS ベータ版は TestFlight で配布しています。"
           ],
           "steps": [],
           "links": [
@@ -1049,7 +1049,7 @@ export const manualContent={
           "id": "install",
           "title": "Version und Installation",
           "body": [
-            "Der hier beschriebene Lesearbeitsplatz ist im notarisierten macOS-Installer v0.4.7 enthalten. Die Version v0.4.5 für Windows und Android ist älter als der neue Lesearbeitsplatz. Die iPhone-Beta wird über TestFlight verteilt."
+            "Auf der Downloadseite findest du den notarisierten macOS-Installer und Betaversionen für Windows und Android. Die iPhone-Beta wird über TestFlight verteilt."
           ],
           "steps": [],
           "links": [
@@ -1330,7 +1330,7 @@ export const manualContent={
           "id": "installation",
           "title": "Welche Version kann ich herunterladen?",
           "body": [
-            "Auf der Downloadseite findest du macOS v0.4.7 und v0.4.5 für Windows und Android. Die iOS-Beta wird über TestFlight verteilt."
+            "Auf der Downloadseite findest du den macOS-Installer und Betaversionen für Windows und Android. Die iOS-Beta wird über TestFlight verteilt."
           ],
           "steps": [],
           "links": [

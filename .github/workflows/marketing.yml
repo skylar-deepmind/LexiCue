@@ -10,18 +10,44 @@ on:
       - 'src/**'
       - 'public/**'
       - '.github/workflows/marketing.yml'
+      - 'scripts/release-downloads*.mjs'
   pull_request:
     paths: *site-paths
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional published app release tag to verify'
+        type: string
+  workflow_call:
+    inputs:
+      release_tag:
+        type: string
+        required: true
+  release:
+    types: [published]
 permissions:
   contents: read
 concurrency:
   group: marketing-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  after-manual-release:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'v')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh workflow run marketing.yml --repo "$GITHUB_REPOSITORY" --ref main -f release_tag="$RELEASE_TAG"
   content-and-build:
+    if: github.event_name != 'release'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      download_tags: ${{ steps.downloads.outputs.tags }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +57,15 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             sites/package-lock.json
+      - id: downloads
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEXICUE_EXPECT_RELEASE: ${{ inputs.release_tag }}
+        run: |
+          tags=$(node scripts/release-downloads.mjs catalog)
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+          echo "LEXICUE_PUBLIC_DOWNLOADS=$tags" >> "$GITHUB_ENV"
       - run: npm ci
       - run: npm ci
         working-directory: sites
@@ -41,15 +76,32 @@ jobs:
       - run: npm test
         working-directory: sites
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
+        if: steps.downloads.outcome == 'success' && steps.downloads.outputs.tags != ''
         with:
           path: sites/dist
-  deploy:
-    if: github.ref == 'refs/heads/main'
+  sync-latest:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || inputs.release_tag)
     needs: content-and-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Sync GitHub Latest download links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEXICUE_EXPECT_RELEASE: ${{ inputs.release_tag }}
+        run: node scripts/release-downloads.mjs sync-latest
+  deploy:
+    if: always() && needs.content-and-build.result == 'success' && needs.content-and-build.outputs.download_tags != '' && (needs.sync-latest.result == 'success' || needs.sync-latest.result == 'skipped')
+    needs: [content-and-build, sync-latest]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -58,3 +110,11 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify public download links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEXICUE_PUBLIC_DOWNLOADS: ${{ needs.content-and-build.outputs.download_tags }}
+        run: node scripts/release-downloads.mjs verify-live

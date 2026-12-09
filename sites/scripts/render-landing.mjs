@@ -1,6 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {parseHTML} from 'linkedom';
 import {localizePage} from '../public/landing/page-copy.mjs';
+import {downloads} from './site-downloads.mjs';
 
 const load = name => readFile(new URL(`../landing/${name}.html`, import.meta.url), 'utf8');
 const [settings, home, download, experience] = await Promise.all(
@@ -17,7 +18,10 @@ export function renderLanding({page, locale, base, linkHome, metadata}) {
     <a class="lr-brand" href="${linkHome}"><img src="${base}lexicue-icon.png" alt="" width="28" height="28">LexiCue</a>
     ${settings}
   </header></div>`;
-  const content = templates[page].replaceAll('{{BASE}}', base).replaceAll('{{HOME}}', linkHome);
+  const content = templates[page].replaceAll('{{BASE}}', base).replaceAll('{{HOME}}', linkHome)
+    .replace('{{APPLE_INSTALLER}}', downloads.apple).replace('{{INTEL_INSTALLER}}', downloads.intel)
+    .replace('{{WINDOWS_INSTALLER}}', downloads.windows).replace('{{ANDROID_INSTALLER}}', downloads.android)
+    .replaceAll('{{MAC_VERSION}}', downloads.macVersion).replaceAll('{{BETA_VERSION}}', downloads.betaVersion);
   const resources = `<footer class="lv-resources lr-wrap">
     <a href="${linkHome}guide/quick-start/" data-guide-link>User guide</a>
     <a href="${linkHome}support/" data-support-link>Support</a>

@@ -99,3 +99,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_MODE: ${{ inputs.mode }}
         run: node scripts/publish-release.mjs write
+
+  downloads:
+    needs: release
+    if: github.ref == 'refs/heads/main' && inputs.mode == 'publish'
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/marketing.yml
+    with:
+      release_tag: v${{ inputs.version }}

@@ -55,17 +55,27 @@ test('staging verifies exact package names and bytes and preserves the Windows u
   assert.throws(() => stageRelease(request, config, paths, url, verify), /checksum/);
 });
 
-function scenario(existing, initialTag) {
+function scenario(existing, initialTag, latestAfterPublish) {
   const plan = { ...request, assets: [{ name: 'test.apk', digest: 'sha256:fixture' }] };
   const draft = { id: 4, tag_name: plan.tag, target_commitish: plan.sha, draft: true, prerelease: false,
     assets: plan.assets.map(asset => ({ state: 'uploaded', ...asset })) };
   const writes = [];
   let tag = initialTag;
+  const macRelease = { id: 2, tag_name: 'v0.4.7-macos' };
+  let latest = macRelease;
   const remote = {
     tagSha: () => tag,
     find: () => typeof existing === 'function' ? existing(draft) : existing,
     createDraft: input => { writes.push(['draft', input.sha]); return draft; },
-    publishDraft: id => { writes.push(['publish', id]); tag = request.sha; return { ...draft, draft: false }; },
+    latest: () => latest,
+    publishDraft: id => {
+      writes.push(['publish', id]);
+      tag = request.sha;
+      const publicRelease = { ...draft, draft: false };
+      latest = latestAfterPublish?.(publicRelease) ?? latest;
+      return publicRelease;
+    },
+    markLatest: tagName => { writes.push(['markLatest', tagName]); latest = macRelease; },
   };
   return { plan, remote, writes };
 }
@@ -79,6 +89,16 @@ test('draft creation is private and explicit publish reuses only a matching veri
   assert.deepEqual(repeat.writes, []);
   assert.equal(applyRelease(repeat.plan, 'publish', repeat.remote).draft, false);
   assert.deepEqual(repeat.writes, [['publish', 4]]);
+});
+
+test('publishing preserves the macOS updater release if GitHub changes Latest', () => {
+  const autoPromotion = scenario(draft => draft, undefined, published => published);
+  applyRelease(autoPromotion.plan, 'publish', autoPromotion.remote);
+  assert.deepEqual(autoPromotion.writes, [['publish', 4], ['markLatest', 'v0.4.7-macos']]);
+
+  const concurrent = scenario(draft => draft, undefined, () => ({ id: 3, tag_name: 'other-release' }));
+  applyRelease(concurrent.plan, 'publish', concurrent.remote);
+  assert.deepEqual(concurrent.writes, [['publish', 4]]);
 });
 
 test('public releases, mismatched drafts, tags, and check mode cannot call a write', () => {

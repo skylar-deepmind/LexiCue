@@ -34,7 +34,7 @@ export function localizePage(document, locale) {
   root.dataset.writing = strings.compactScript ? 'compact' : 'spaced';
   document.title = title;
   document.querySelector('meta[name="description"]').content = isHome ? strings.description
-    : isExperience ? utility.experienceNote : utility.macOnly;
+    : isExperience ? utility.experienceNote : utility.downloadNote;
 
   const set = (selector, value, attribute) => {
     for (const node of document.querySelectorAll(selector)) {

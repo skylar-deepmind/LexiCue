@@ -48,6 +48,7 @@ html, body { margin: 0; min-height: 100%; background: #f8f8f1; }
 .lv-platforms dl div:last-child { border-bottom: 1px solid var(--edge); }
 .lv-platforms dt { font-weight: 640; }
 .lv-platforms dd { color: var(--muted); text-align: end; }
+#lexicue-homepage-feature-demos .lv-platforms dd a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 body[data-page="experience"] #lexicue-homepage-feature-demos .lr-site {
   display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; min-height: 0;
 }

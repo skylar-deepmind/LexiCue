@@ -11,7 +11,7 @@ Android 需要 arm64、Android 9/API 28 或更新版本；模型还需约 2.6–
 
 ## macOS
 
-从 [macOS v0.4.7](https://github.com/skylar-deepmind/LexiCue/releases/tag/v0.4.7-macos) 下载对应的 DMG。安装包已使用 Developer ID 签名，并通过 Apple 公证。
+从 [官网下载页的 macOS 区域](https://skylar-deepmind.github.io/LexiCue/zh/download/#macos) 下载对应的 DMG。安装包已使用 Developer ID 签名，并通过 Apple 公证。
 
 1. 在「关于本机」查看芯片或处理器。Apple 芯片选 `aarch64.dmg`，Intel 处理器选 `x64.dmg`。
 2. 双击 DMG，把 LexiCue 拖到「应用程序」。已有应用可以直接覆盖更新。
@@ -20,6 +20,8 @@ Android 需要 arm64、Android 9/API 28 或更新版本；模型还需约 2.6–
 ---
 
 ## Windows
+
+从 [官网下载页](https://skylar-deepmind.github.io/LexiCue/zh/download/#windows-android) 下载 x64 安装程序。
 
 ### 现象
 
@@ -43,6 +45,8 @@ Android 需要 arm64、Android 9/API 28 或更新版本；模型还需约 2.6–
 ---
 
 ## Android
+
+从 [官网下载页](https://skylar-deepmind.github.io/LexiCue/zh/download/#windows-android) 下载 arm64 APK。
 
 ### 现象
 

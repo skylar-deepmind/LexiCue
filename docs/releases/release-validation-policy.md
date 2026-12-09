@@ -23,3 +23,9 @@
 涉及 UI 时，继续按 AGENTS.md 验收默认和 midnight 主题、桌面/移动端及 hover、selected、disabled、键盘焦点等状态。当前发布关卡没有宣称替代 UI 截图验收或真实设备操作。
 
 发布结果分别写明自动回归、平台打包、真实服务/设备操作哪些通过、哪些未执行。安装包构建成功不等同于云端全量同步成功，也不等同于所有旧数据组合都已覆盖。
+
+## 公开下载入口
+
+- Windows 和 Android 的 `publish` 模式在公开后执行 Marketing。手动公开应用发行也会触发 Marketing。草稿和仅检查模式不部署下载入口。
+- Marketing 从公开且包含完整安装工件的 Releases 取得实际版本，更新 GitHub 仓库首页 Latest 指向的下载说明，并部署官网。四语 README 使用对应语言的固定下载链接。
+- 公开发布的收尾以实际入口为准。部署任务检查 GitHub Latest、四语下载页和公开安装包 URL。同步失败时可从 `main` 重跑 Marketing。

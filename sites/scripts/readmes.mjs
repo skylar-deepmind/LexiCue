@@ -1,6 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {copy,locales,features,siteUrl,repoUrl,macReleaseUrl,windowsAndroidReleaseUrl} from '../src/catalogue.mjs';
+import {copy,locales,features,siteUrl,repoUrl} from '../src/catalogue.mjs';
 const root=resolve(import.meta.dirname,'../..');
 const media='sites/public/media/readme';
 const {source}=JSON.parse(await readFile(resolve(root,media,'manifest.json'),'utf8'));
@@ -20,7 +20,7 @@ for(const locale of locales){const c=copy[locale],r=c.readme;
 <p align="center">${locales.map(l=>`<a href="${files[l]}">${{en:'English',zh:'简体中文',ja:'日本語',de:'Deutsch'}[l]}</a>`).join(' · ')}</p>
 
 <p align="center">
-  <a href="${repoUrl}/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/skylar-deepmind/LexiCue?style=flat-square&color=2563eb"></a>
+  <a href="${home}download/"><img alt="Latest release" src="https://img.shields.io/github/v/release/skylar-deepmind/LexiCue?style=flat-square&color=2563eb"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2563eb?style=flat-square"></a>
   <a href="${repoUrl}/actions/workflows/ci.yml"><img alt="CI status" src="${repoUrl}/actions/workflows/ci.yml/badge.svg"></a>
   <a href="${repoUrl}/releases"><img alt="macOS, Windows, Android" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android-526177?style=flat-square"></a>
@@ -53,7 +53,7 @@ ${features.filter(feature=>!demos.some(demo=>demo.feature===feature.index)).map(
 
 ${c.installBody}
 
-[**macOS v0.4.7**](${macReleaseUrl}) · [**Windows / Android v0.4.5**](${windowsAndroidReleaseUrl})
+[**macOS**](${home}download/#macos) · [**Windows / Android**](${home}download/#windows-android)
 
 ${c.installNote} [${c.installGuide}](DISTRIBUTION.md).
 
