@@ -50,3 +50,8 @@
 - **公开发布**。按 2026-12-08 核对结果，Windows／Android 的 `v0.4.7` 仍为草稿。旧 Windows 构建曾短暂公开，已转回草稿。[公开 Latest](https://github.com/skylar-deepmind/LexiCue/releases/latest) 为 `v0.4.7-macos`。上面的安装和工件验证按各自的版本记录。
 
 当前状态为**待收尾**。连接并解锁 OnePlus 后，按仓库安装流程先核对同步后的 `main`、原签名和已验工件，补做日常包原位更新。随后用实际链接验证 YouTube 英文字幕预览、保存和重新打开，回填设备结果。原始安装回执留在本机。
+
+## 2026-12-09 真机补装与发布准备
+
+- 核对远端及本地 `main` 为 `4aa14ced61bd5674bd621acab13093e98a2ea889`，与工件来源 `2883a101` 的应用及打包输入一致。OnePlus 8 Pro 已从原签名 APK 原位升级到 0.4.7（4007）。复核安装副本校验值、应用标识、UID 及启动。升级前后导出比对，29 份资料、17,625 条片段、1 个标签与 1,000 条收藏均保留。回滚资料已轮换。
+- 当前 `main` 仍运行旧打包流程。发布准备恢复独立的 `Prepare or Publish Release`，从同一次成功的主分支构建核对 Windows 与 Android 工件，通过校验后才写入 Release。Windows 和 Android 的独立发行页保留 macOS 现有 Latest 及自动更新入口。

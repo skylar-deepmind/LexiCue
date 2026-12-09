@@ -1,11 +1,11 @@
 {
   "baseline": "41d476c74a6d",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "title": "Windows 与 Android 最新版适配",
   "summary": "Windows 与 Android 均支持直接分析公开网页和 YouTube 链接。Android 内置英文字幕下载运行时。",
   "status": "closing",
-  "verification": "PR #49 合入 2883a101，CI 通过。合并版 Windows 安装提示已复核，Mac 已更新，iPhone 后续已补装。OnePlus 同源签名 APK 已校验，日常版待补装。",
-  "next": "OnePlus 连接并解锁后，从已核对的 main 工件原位更新，复测真实 YouTube 字幕导入、保存与打开。",
+  "verification": "PR #49 已合入。OnePlus 8 Pro 原位升至 0.4.7（4007），签名、安装哈希、启动及资料保留核验通过。已准备独立的双端发布工作流。",
+  "next": "完成 OnePlus 日常包真实 YouTube 链接导入复测；发布工作流合入后，从同一次主分支构建核对双端安装包。",
   "detail": "T-005-windows-android-link-import.md",
   "reference": "https://github.com/skylar-deepmind/LexiCue/pull/49"
 }

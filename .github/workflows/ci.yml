@@ -30,6 +30,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node --test scripts/publish-release.test.mjs
       - run: npm run lint
       - run: npm test
       - run: npm run build
